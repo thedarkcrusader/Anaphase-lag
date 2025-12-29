@@ -76,5 +76,8 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
 
     //carmine specific
 
-    ResPath IChatBackgroundConfig.ChatBackgroundPath => new("chat_background.png");
+    ResPath IChatBackgroundConfig.ChatBackgroundPath => new("_Carmine/chat_background.png");
+    ResPath IPanelConfig.PanelBorderPath => new("_Carmine/panel_border.png");
+    ResPath IPanelConfig.OpenLeftPanelBorderPath => new("_Carmine/panel_border_open_left.png");
+    ResPath IPanelConfig.OpenRightPanelBorderPath => new("_Carmine/panel_border_open_right.png");
 }
