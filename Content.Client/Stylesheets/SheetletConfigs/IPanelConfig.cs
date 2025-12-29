@@ -9,4 +9,5 @@ public interface IPanelConfig : ISheetletConfig
     public ResPath PanelBorderPath { get; }
     public ResPath OpenLeftPanelBorderPath { get; }
     public ResPath OpenRightPanelBorderPath { get; }
+    public ResPath PanelInnerTexturePath { get; }
 }

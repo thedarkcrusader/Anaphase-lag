@@ -16,6 +16,8 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
         var boxLight = new StyleBoxFlat()
         {
             BackgroundColor = sheet.SecondaryPalette.BackgroundLight,
+            // Texture = sheet.GetTextureOr(stripebackCfg.StripebackPath, NanotrasenStylesheet.TextureRoot), //this does not work
+            // Mode = StyleBoxTexture.StretchMode.Tile,
         };
         var boxDark = new StyleBoxFlat()
         {
@@ -39,20 +41,19 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
                 .Class("BackgroundDark")
                 .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#25252A"))),
 
-            // panels that have the same corner bezels as buttons
+            // panels that have the same corner bezels as buttons //carmine edit: no the fuck they dont anymore
             E()
                 .Class(StyleClass.BackgroundPanel)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.BasePanel(sheet))
-                //.Prop(PanelContainer.StylePropertyPanel, StyleBoxHelpers.BaseStyleBox(sheet))
-                .Modulate(sheet.SecondaryPalette.Background),
+                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.BasePanel(sheet)),
+                //.Modulate(sheet.SecondaryPalette.Background), //CARMINE EDIT: remove modulation to keep sprites using their original colors
             E()
                 .Class(StyleClass.BackgroundPanelOpenLeft)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenLeftPanel(sheet))
-                .Modulate(sheet.SecondaryPalette.Background),
+                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenLeftPanel(sheet)),
+                //.Modulate(sheet.SecondaryPalette.Background),
             E()
                 .Class(StyleClass.BackgroundPanelOpenRight)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenRightPanel(sheet))
-                .Modulate(sheet.SecondaryPalette.Background),
+                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenRightPanel(sheet)),
+                //.Modulate(sheet.SecondaryPalette.Background),
         ];
     }
 }

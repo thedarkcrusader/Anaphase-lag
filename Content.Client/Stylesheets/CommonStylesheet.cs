@@ -80,4 +80,5 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IPanelConfig.PanelBorderPath => new("_Carmine/panel_border.png");
     ResPath IPanelConfig.OpenLeftPanelBorderPath => new("_Carmine/panel_border_open_left.png");
     ResPath IPanelConfig.OpenRightPanelBorderPath => new("_Carmine/panel_border_open_right.png");
+    ResPath IPanelConfig.PanelInnerTexturePath => new("_Carmine/panel_inner_texture.png");
 }
