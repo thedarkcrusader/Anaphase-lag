@@ -19,7 +19,7 @@ public static class StylePanelHelpers
         {
             Texture = sheet.GetTextureOr(sheet.PanelBorderPath, NanotrasenStylesheet.TextureRoot),
         };
-        basePanel.SetPatchMargin(StyleBox.Margin.All, 10);
+        basePanel.SetPatchMargin(StyleBox.Margin.All, 10); // THIS DECIDES WHAT PART IS THE "BORDER", AKA THE SPACE LEFT INSIDE IS STRETCHED ACROSS THE MIDDLE AND SHOULD BE PURE WHITE
         basePanel.SetPadding(StyleBox.Margin.All, 1);
         basePanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
         basePanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 14);
