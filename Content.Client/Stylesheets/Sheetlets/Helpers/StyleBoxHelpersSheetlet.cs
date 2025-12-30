@@ -18,11 +18,12 @@ public static class StyleBoxHelpers
         var baseBox = new StyleBoxTexture
         {
             Texture = sheet.GetTextureOr(sheet.BaseButtonPath, NanotrasenStylesheet.TextureRoot),
+            Mode = StyleBoxTexture.StretchMode.Tile
         };
-        baseBox.SetPatchMargin(StyleBox.Margin.All, 10);
+        baseBox.SetPatchMargin(StyleBox.Margin.All, 16);
         baseBox.SetPadding(StyleBox.Margin.All, 1);
-        baseBox.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
-        baseBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 14);
+        baseBox.SetContentMarginOverride(StyleBox.Margin.Vertical, 10);
+        baseBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
         return baseBox;
     }
 
