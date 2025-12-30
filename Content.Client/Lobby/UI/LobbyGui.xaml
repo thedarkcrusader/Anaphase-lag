@@ -68,7 +68,7 @@
             <!-- Right Panel -->
             <PanelContainer Name="RightSide" Access="Public" StyleClasses="BackgroundPanel" HorizontalAlignment="Right" VerticalExpand="True"
                             VerticalAlignment="Stretch">
-                <controls:ChatBackground>
+                <!-- <controls:ChatBackground> -->
                     <BoxContainer Orientation="Vertical" HorizontalExpand="True">
                         <!-- Top row -->
                         <BoxContainer Orientation="Horizontal" MinSize="0 40" Name="HeaderContainer" Access="Public"
@@ -105,7 +105,7 @@
                         <controls:HSpacer Spacing="10" />
                         <widgets:ChatBox Name="Chat" Access="Public" VerticalExpand="True" Margin="3 3 3 3" MinHeight="50" />
                     </BoxContainer>
-                </controls:ChatBackground>
+                <!-- </controls:ChatBackground> -->
                 <TextureButton Name="CollapseButton"
                                 TexturePath="filled_right_arrow.svg.192dpi"
                                 HorizontalAlignment="Right"
