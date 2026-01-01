@@ -105,7 +105,9 @@ public abstract partial class SharedGunSystem : EntitySystem
         SubscribeLocalEvent<GunComponent, CycleModeEvent>(OnCycleMode);
         SubscribeLocalEvent<GunComponent, HandSelectedEvent>(OnGunSelected);
         SubscribeLocalEvent<GunComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<GunComponent, MoveEvent>(OnHolderMove); // WWDP
     }
+
 
     private void OnMapInit(Entity<GunComponent> gun, ref MapInitEvent args)
     {
@@ -118,6 +120,53 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         RefreshModifiers((gun, gun));
     }
+
+    // WWDP EDIT START
+    private void OnHolderMove(EntityUid uid, GunComponent comp, ref MoveEvent args)
+    {
+        if (Timing.ApplyingState)
+            return;
+
+        var moveEvent = args; //readability ig
+
+        double posDiff = 0;
+
+        if (!moveEvent.ParentChanged)
+            posDiff = (moveEvent.OldPosition.Position - moveEvent.NewPosition.Position).Length();
+
+        var rotDiff = Math.Abs(Angle.ShortestDistance(moveEvent.NewRotation, moveEvent.OldRotation).Degrees);
+
+        UpdateBonusAngles(Timing.CurTime, comp, posDiff * comp.BonusAngleIncreaseMove + rotDiff * comp.BonusAngleIncreaseTurn);
+        Dirty(uid, comp);
+    }
+
+    /// <summary>
+    /// For "proper" recoil prediction
+    /// </summary>
+    protected void UpdateAngles(TimeSpan curTime, GunComponent component, double angleIncrease = 0)
+    {
+        var timeSinceLastFire = (curTime - component.CurrentAngleLastUpdate).TotalSeconds;
+        // Two clamps, because first we need to compute how much CurrentAngle has decreased since the last time we fired
+        // If we ignore the first clamp, CurrentAngle may "go" into negatives, making the first shot after a while have less or even no inaccuracy
+        var oldTheta = MathHelper.Clamp(component.CurrentAngle - component.AngleDecayModified * timeSinceLastFire, component.MinAngleModified, component.MaxAngleModified);
+        var newTheta = MathHelper.Clamp(oldTheta + angleIncrease, component.MinAngleModified, component.MaxAngleModified.Theta);
+        component.CurrentAngle = new Angle(newTheta);
+        component.CurrentAngleLastUpdate = curTime;
+
+    }
+
+    /// <summary>
+    /// For "proper" recoil prediction
+    /// </summary>
+    /// <param name="curTime"></param>
+    /// <param name="component"></param>
+    protected void UpdateBonusAngles(TimeSpan curTime, GunComponent component, double angleIncrease = 0)
+    {
+        var timeSinceBonusUpdate = (curTime - component.BonusAngleLastUpdate).TotalSeconds;
+        component.BonusAngle = MathHelper.Clamp(component.BonusAngle + angleIncrease - component.BonusAngleDecayModified * timeSinceBonusUpdate, 0, component.MaxBonusAngleModified);
+        component.BonusAngleLastUpdate = curTime;
+    }
+    // WWDP EDIT END
 
     private void OnGunMelee(EntityUid uid, GunComponent component, MeleeHitEvent args)
     {
@@ -387,12 +436,12 @@ public abstract partial class SharedGunSystem : EntitySystem
                 gun.BurstShotsCount = 0;
             }
         }
-
+        UpdateAngles(curTime, gun); // WWDP
         // Shoot confirmed - sounds also played here in case it's invalid (e.g. cartridge already spent).
         Shoot(gunUid, gun, ev.Ammo, fromCoordinates, toCoordinates.Value, out var userImpulse, user, throwItems: attemptEv.ThrowItems);
         var shotEv = new GunShotEvent(user, ev.Ammo);
         RaiseLocalEvent(gunUid, ref shotEv);
-
+        UpdateAngles(curTime, gun, gun.AngleIncreaseModified); // WWDP
         if (!userImpulse || !TryComp<PhysicsComponent>(user, out var userPhysics))
             return true;
 
@@ -560,6 +609,8 @@ public abstract partial class SharedGunSystem : EntitySystem
             comp.AngleDecay,
             comp.MaxAngle,
             comp.MinAngle,
+            comp.BonusAngleDecay,	// WWDP EDIT
+            comp.MaxBonusAngle,		// WWDP EDIT
             comp.ShotsPerBurst,
             comp.FireRate,
             comp.ProjectileSpeed
@@ -591,17 +642,32 @@ public abstract partial class SharedGunSystem : EntitySystem
             DirtyField(gun, nameof(GunComponent.AngleDecayModified));
         }
 
-        if (!comp.MaxAngleModified.EqualsApprox(ev.MaxAngle))
+        if (!comp.MaxAngleModified.EqualsApprox(ClampAngle(ev.MaxAngle))) // WWDP
         {
-            comp.MaxAngleModified = ev.MaxAngle;
+            comp.MaxAngleModified = ClampAngle(ev.MaxAngle); // WWDP
             DirtyField(gun, nameof(GunComponent.MaxAngleModified));
         }
 
-        if (!comp.MinAngleModified.EqualsApprox(ev.MinAngle))
+        if (!comp.MinAngleModified.EqualsApprox(ClampAngle(ev.MinAngle))) // WWDP
         {
-            comp.MinAngleModified = ev.MinAngle;
+            comp.MinAngleModified = ClampAngle(ev.MinAngle); // WWDP
             DirtyField(gun, nameof(GunComponent.MinAngleModified));
         }
+
+        // WWDP EDIT BEGIN
+        if (!comp.BonusAngleDecayModified.EqualsApprox(ev.BonusAngleDecay))
+        {
+            comp.BonusAngleDecayModified = ev.BonusAngleDecay;
+            DirtyField(gun, nameof(GunComponent.BonusAngleDecayModified));
+        }
+
+        if (!comp.MaxBonusAngleModified.EqualsApprox(ev.MaxBonusAngle))
+        {
+            comp.MaxBonusAngleModified = ClampAngle(ev.MaxBonusAngle);
+            DirtyField(gun, nameof(GunComponent.MaxBonusAngleModified));
+        }
+        // WWDP EDIT END
+
 
         if (comp.ShotsPerBurstModified != ev.ShotsPerBurst)
         {
@@ -621,6 +687,8 @@ public abstract partial class SharedGunSystem : EntitySystem
             DirtyField(gun, nameof(GunComponent.ProjectileSpeedModified));
         }
     }
+
+    Angle ClampAngle(Angle ang) => Math.Clamp(ang, 0, Math.Tau); // WWDP
 
     protected abstract void CreateEffect(EntityUid gunUid, MuzzleFlashEvent message, EntityUid? user = null);
 

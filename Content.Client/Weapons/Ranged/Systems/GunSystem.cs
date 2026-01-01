@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.Animations;
+using Content.Client.CombatMode;
 using Content.Client.Gameplay;
 using Content.Client.Items;
 using Content.Client.Weapons.Ranged.Components;
@@ -42,10 +43,20 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private readonly SharedMapSystem _maps = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private readonly CombatModeSystem _combatMode = default!;	// WWDP
 
     public static readonly EntProtoId HitscanProto = "HitscanEffect";
 
-    public bool SpreadOverlay
+    // WWDP EDIT START
+    public enum GunSpreadOverlayEnum
+    {
+        Off,
+        Partial,
+        Full
+    }
+
+    private GunSpreadOverlayEnum _spreadOverlay;
+    public GunSpreadOverlayEnum SpreadOverlay
     {
         get => _spreadOverlay;
         set
@@ -55,25 +66,55 @@ public sealed partial class GunSystem : SharedGunSystem
 
             _spreadOverlay = value;
 
-            if (_spreadOverlay)
-            {
-                _overlayManager.AddOverlay(new GunSpreadOverlay(
-                    EntityManager,
-                    _eyeManager,
-                    Timing,
-                    _inputManager,
-                    _player,
-                    this,
-                    TransformSystem));
-            }
-            else
-            {
-                _overlayManager.RemoveOverlay<GunSpreadOverlay>();
-            }
+            UpdateSpreadOverlay();
         }
     }
 
-    private bool _spreadOverlay;
+    private void UpdateSpreadOverlay()
+    {
+        var overlayManager = IoCManager.Resolve<IOverlayManager>();
+        overlayManager.RemoveOverlay<GunSpreadOverlay>();
+        overlayManager.RemoveOverlay<PartialGunSpreadOverlay>();
+
+        switch (_spreadOverlay)
+        {
+            case GunSpreadOverlayEnum.Off:
+                return;
+            case GunSpreadOverlayEnum.Partial:
+                AddPartialSpreadOverlay(overlayManager);
+                return;
+            case GunSpreadOverlayEnum.Full:
+                AddFullSpreadOverlay(overlayManager);
+                return;
+        }
+
+        void AddPartialSpreadOverlay(IOverlayManager overlayManager)
+        {
+            overlayManager.AddOverlay(new PartialGunSpreadOverlay(
+                EntityManager,
+                _eyeManager,
+                Timing,
+                _inputManager,
+                _player,
+                this,
+                TransformSystem,
+                _sprite));
+        }
+
+        void AddFullSpreadOverlay(IOverlayManager overlayManager)
+        {
+            overlayManager.AddOverlay(new GunSpreadOverlay(
+                EntityManager,
+                _eyeManager,
+                Timing,
+                _inputManager,
+                _player,
+                this,
+                TransformSystem
+                ));
+        }
+    }
+    // WWDP EDIT END
 
     public override void Initialize()
     {
@@ -87,7 +128,16 @@ public sealed partial class GunSystem : SharedGunSystem
 
         InitializeMagazineVisuals();
         InitializeSpentAmmo();
+        _combatMode.LocalPlayerCombatModeUpdated += OnCombatModeUpdated; // WWDP EDIT
     }
+
+    // WWDP EDIT START
+    private void OnCombatModeUpdated(bool enabled)
+    {
+        if (SpreadOverlay != GunSpreadOverlayEnum.Full)
+            SpreadOverlay = enabled ? GunSpreadOverlayEnum.Partial : GunSpreadOverlayEnum.Off;
+    }
+    // WWDP EDIT END
 
 
     private void OnMuzzleFlash(MuzzleFlashEvent args)
