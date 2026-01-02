@@ -9,7 +9,6 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared.Weapons.Ranged.Components;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true), AutoGenerateComponentPause]
-[Access(typeof(SharedGunSystem))]
 public sealed partial class GunComponent : Component
 {
     #region Sound
@@ -69,6 +68,13 @@ public sealed partial class GunComponent : Component
     [AutoNetworkedField]
     public TimeSpan LastFire = TimeSpan.Zero;
 
+    /// <summary>
+    /// What the current spread is for shooting. This gets changed every time the gun fires.
+    /// </summary>
+    [DataField]
+    [AutoNetworkedField]
+    public Angle CurrentAngle;
+
     // WWDP EDIT START
     [AutoNetworkedField]
     [ViewVariables(VVAccess.ReadWrite)]
@@ -105,13 +111,6 @@ public sealed partial class GunComponent : Component
     [DataField, AutoNetworkedField]
     public Angle BonusAngleIncreaseTurn = Angle.FromDegrees(0.25);
     // WWDP EDIT END
-
-    /// <summary>
-    /// What the current spread is for shooting. This gets changed every time the gun fires.
-    /// </summary>
-    [DataField]
-    [AutoNetworkedField]
-    public Angle CurrentAngle;
 
     /// <summary>
     /// The base value for how much the spread increases every time the gun fires.

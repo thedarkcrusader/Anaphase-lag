@@ -1,18 +1,32 @@
 using Content.Client.Weapons.Ranged.Systems;
 using Robust.Shared.Console;
+using Robust.Shared.Reflection;
+using System.Linq;
+using static Content.Client.Weapons.Ranged.Systems.GunSystem;
 
-namespace Content.Client.Weapons.Ranged.Commands;
+namespace Content.Client.Weapons.Ranged;
 
-public sealed class ShowSpreadCommand : LocalizedEntityCommands
+public sealed class ShowSpreadCommand : IConsoleCommand
 {
-    [Dependency] private readonly GunSystem _gunSystem = default!;
+    public string Command => "showgunspread";
+    public string Description => $"Switches gun spread overlay between normal and debug."; // wwdp edit
+    // WWDP EDIT START
+    public string Help => "Shows all the spread related values for currently held gun (or for the localEntity's gunComp, if no gun is held and the component is present.)"; // wwdp edit
 
-    public override string Command => "showgunspread";
-
-    public override void Execute(IConsoleShell shell, string argStr, string[] args)
+    public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        _gunSystem.SpreadOverlay ^= true;
+        var system = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<GunSystem>();
 
-        shell.WriteLine(Loc.GetString($"cmd-showgunspread-status", ("status", _gunSystem.SpreadOverlay)));
+        system.SpreadOverlay = system.SpreadOverlay switch
+        {
+            GunSpreadOverlayEnum.Off => GunSpreadOverlayEnum.Partial,
+            GunSpreadOverlayEnum.Partial => GunSpreadOverlayEnum.Full,
+            GunSpreadOverlayEnum.Full => GunSpreadOverlayEnum.Off,
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
+        shell.WriteLine($"Set spread overlay to \"{system.SpreadOverlay}\".");
     }
 }
+
+// WWDP EDIT END
