@@ -19,7 +19,7 @@
         <LayoutContainer Name="ViewportContainer" HorizontalExpand="True" VerticalExpand="True">
             <controls:MainViewport Name="MainViewport"/>
             <widgets:GhostGui Name="Ghost" Access="Protected" />
-            <PanelContainer Name="LefthandGargoyleMenu" StyleClasses="GargoylePanelLeft" MinWidth="300">
+            <PanelContainer Name="LefthandGargoyleMenu" StyleClasses="GargoylePanelLeft" MinWidth="256">
                 <BoxContainer Name="LefthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <inventory:InventoryGui Name="Inventory" Access="Protected"/>
                     <combatMode:CombatModeGui Name="CombatMode" Access="Protected"/>
