@@ -24,6 +24,8 @@ ui-options-general-cursor = Cursor
 ui-options-general-speech = Speech
 ui-options-general-storage = Storage
 ui-options-general-accessibility = Accessibility
+ui-options-detailed-examine = Show detailed examine text
+ui-options-log-in-chat = Log actions in the chat
 
 ## Audio menu
 
@@ -105,6 +107,9 @@ ui-options-ambient-occlusion = Show Ambient Occlusion
 ui-options-fps-counter = Show FPS counter
 ui-options-vp-width = Viewport width:
 ui-options-hud-layout = HUD layout:
+
+ui-options-film-grain = Film Grain Toggle
+ui-options-film-grain-strength = Film Grain Strength
 
 ## Controls menu
 
