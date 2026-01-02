@@ -99,27 +99,27 @@
       slotTexture: ears
       slotFlags: EARS
       stripTime: 3
-      uiWindowPos: 0,5
+      uiWindowPos: 0,6
       strippingWindowPos: 2,0
       displayName: Ears
     - name: eyes
       slotTexture: glasses
       slotFlags: EYES
       stripTime: 3
-      uiWindowPos: 2,5
+      uiWindowPos: 2,6
       strippingWindowPos: 0,0
       displayName: Eyes
     # MIDDLE ROW - GLOVES, ----, NECK
     - name: gloves
       slotTexture: gloves
       slotFlags: GLOVES
-      uiWindowPos: 0,4
+      uiWindowPos: 0,5
       strippingWindowPos: 2,2
       displayName: Gloves
     - name: neck
       slotTexture: neck
       slotFlags: NECK
-      uiWindowPos: 2,4
+      uiWindowPos: 2,5
       strippingWindowPos: 0,1
       displayName: Neck
     # BOTTOM ROW - ID, ----, OUTER CLOTHING
@@ -128,7 +128,7 @@
       fullTextureName: template_small
       slotFlags: IDCARD
       stripTime: 6
-      uiWindowPos: 0,3
+      uiWindowPos: 0,4
       strippingWindowPos: 2,4
       dependsOn: jumpsuit
       displayName: ID
@@ -136,6 +136,6 @@
       slotTexture: suit
       slotFlags: OUTERCLOTHING
       stripTime: 6
-      uiWindowPos: 2,3
+      uiWindowPos: 2,4
       strippingWindowPos: 1,2
       displayName: Suit

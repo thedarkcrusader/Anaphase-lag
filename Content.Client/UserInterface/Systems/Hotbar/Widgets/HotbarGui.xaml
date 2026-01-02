@@ -47,12 +47,24 @@
                 ExpandBackwards="True"
                 Columns="6"
                 HorizontalExpand="False"/>
+            <BoxContainer Name="GargoyleHandSpacer1"
+                      Access="Public"
+                      HorizontalAlignment="Center"
+                      HorizontalExpand="True"
+                      MinSize="32 32">
+            </BoxContainer>
             <hands:HandsContainer
                 Name="HandContainer"
                 Access="Public"
                 HorizontalAlignment="Center"
                 HorizontalExpand="False"
                 ColumnLimit="6"/>
+            <BoxContainer Name="GargoyleHandSpacer2"
+                      Access="Public"
+                      HorizontalAlignment="Center"
+                      HorizontalExpand="True"
+                      MinSize="32 32">
+            </BoxContainer>
             <inventory:ItemSlotButtonContainer
                 Name="Hotbar5"
                 SlotGroup="Hotbar5"
