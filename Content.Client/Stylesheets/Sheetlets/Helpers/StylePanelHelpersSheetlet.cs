@@ -53,4 +53,31 @@ public static class StylePanelHelpers
         openRightPanel.SetPadding(StyleBox.Margin.Right, 1);
         return openRightPanel;
     }
+    public static StyleBoxTexture GargoylePanelLeft<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
+    {
+        var gargoylePanelLeft = new StyleBoxTexture
+        {
+            Texture = sheet.GetTextureOr(sheet.GargoyleLeftPanelPath, NanotrasenStylesheet.TextureRoot),
+            Mode = StyleBoxTexture.StretchMode.Tile
+        };
+        gargoylePanelLeft.SetPatchMargin(StyleBox.Margin.All, 48); //test high fleet ui
+        gargoylePanelLeft.SetPadding(StyleBox.Margin.All, 1);
+        gargoylePanelLeft.SetContentMarginOverride(StyleBox.Margin.Vertical, 5); //these decide how far the "inner" content is offset from the border.
+        gargoylePanelLeft.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10); //you have to marco-polo this because its not offset like youd expect (equally top/bottom)
+        return gargoylePanelLeft;
+    }
+
+    public static StyleBoxTexture GargoylePanelRight<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
+    {
+        var gargoylePanelRight = new StyleBoxTexture
+        {
+            Texture = sheet.GetTextureOr(sheet.GargoyleRightPanelPath, NanotrasenStylesheet.TextureRoot),
+            Mode = StyleBoxTexture.StretchMode.Tile
+        };
+        gargoylePanelRight.SetPatchMargin(StyleBox.Margin.All, 48); //test high fleet ui
+        gargoylePanelRight.SetPadding(StyleBox.Margin.All, 1);
+        gargoylePanelRight.SetContentMarginOverride(StyleBox.Margin.Vertical, 5); //these decide how far the "inner" content is offset from the border.
+        gargoylePanelRight.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10); //you have to marco-polo this because its not offset like youd expect (equally top/bottom)
+        return gargoylePanelRight;
+    }
 }

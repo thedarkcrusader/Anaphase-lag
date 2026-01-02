@@ -54,6 +54,14 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
                 .Class(StyleClass.BackgroundPanelOpenRight)
                 .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenRightPanel(sheet)),
                 //.Modulate(sheet.SecondaryPalette.Background),
+            E()
+                .Class(StyleClass.GargoylePanelLeft)
+                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.GargoylePanelLeft(sheet)),
+                //.Modulate(sheet.SecondaryPalette.Background),
+            E()
+                .Class(StyleClass.GargoylePanelRight)
+                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.GargoylePanelRight(sheet)),
+                //.Modulate(sheet.SecondaryPalette.Background),
         ];
     }
 }

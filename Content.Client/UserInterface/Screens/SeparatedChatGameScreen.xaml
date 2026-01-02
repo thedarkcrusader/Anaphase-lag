@@ -19,19 +19,25 @@
         <LayoutContainer Name="ViewportContainer" HorizontalExpand="True" VerticalExpand="True">
             <controls:MainViewport Name="MainViewport"/>
             <widgets:GhostGui Name="Ghost" Access="Protected" />
-            <inventory:InventoryGui Name="Inventory" Access="Protected"/>
-            <hotbar:HotbarGui Name="Hotbar" Access="Protected"/>
-            <!-- WD EDIT START -->
-            <BoxContainer Name="BottomRightContainer" Access="Protected">
-                <combatMode:CombatModeGui Name="CombatMode" Access="Protected"/>
-                <!-- <targeting:TargetingControl Name="Targeting" Access="Protected"/> -->
-            </BoxContainer>
-            <!-- WD EDIT END -->
-            <BoxContainer Name="TopLeftContainer" Orientation="Vertical">
-                <actions:ActionsBar Name="Actions" Access="Protected" />
-                <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
-            </BoxContainer>
-            <alerts:AlertsUI Name="Alerts" Access="Protected" />
+            <PanelContainer Name="LefthandGargoyleMenu" StyleClasses="GargoylePanelLeft" MinWidth="300">
+                <LayoutContainer Name="LefthandGargoyleContents">
+                    <inventory:InventoryGui Name="Inventory" Access="Protected"/>
+                    <hotbar:HotbarGui Name="Hotbar" Access="Protected"/>
+                    <!-- WD EDIT START -->
+                    <BoxContainer Name="BottomRightContainer" Access="Protected">
+                        <combatMode:CombatModeGui Name="CombatMode" Access="Protected"/>
+                        <!-- <targeting:TargetingControl Name="Targeting" Access="Protected"/> -->
+                    </BoxContainer>
+                    <!-- WD EDIT END -->
+                </LayoutContainer>
+            </PanelContainer>
+            <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="GargoylePanelRight" MinWidth="100">
+                <BoxContainer Name="TopLeftContainer" Orientation="Vertical">
+                    <actions:ActionsBar Name="Actions" Access="Protected" />
+                </BoxContainer>
+                <alerts:AlertsUI Name="Alerts" Access="Protected" />
+            </PanelContainer>
+        <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
         </LayoutContainer>
         <PanelContainer Name="SeparatedChatPanel" MinWidth="300" StyleClasses="BackgroundPanel">
             <!-- <PanelContainer.PanelOverride>
