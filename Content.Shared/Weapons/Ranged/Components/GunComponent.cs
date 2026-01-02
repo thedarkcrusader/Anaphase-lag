@@ -58,12 +58,7 @@ public sealed partial class GunComponent : Component
     /// <summary>
     /// Last time the gun fired.
     /// Used for recoil purposes.
-    /// WWDP rename: formely "LastFire".
     /// </summary>
-    [DataField]
-    [AutoNetworkedField]
-    public TimeSpan CurrentAngleLastUpdate = TimeSpan.Zero;
-
     [DataField]
     [AutoNetworkedField]
     public TimeSpan LastFire = TimeSpan.Zero;

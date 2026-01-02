@@ -145,13 +145,13 @@ public abstract partial class SharedGunSystem : EntitySystem
     /// </summary>
     protected void UpdateAngles(TimeSpan curTime, GunComponent component, double angleIncrease = 0)
     {
-        var timeSinceLastFire = (curTime - component.CurrentAngleLastUpdate).TotalSeconds;
+        var timeSinceLastFire = (curTime - component.LastFire).TotalSeconds;
         // Two clamps, because first we need to compute how much CurrentAngle has decreased since the last time we fired
         // If we ignore the first clamp, CurrentAngle may "go" into negatives, making the first shot after a while have less or even no inaccuracy
         var oldTheta = MathHelper.Clamp(component.CurrentAngle - component.AngleDecayModified * timeSinceLastFire, component.MinAngleModified, component.MaxAngleModified);
         var newTheta = MathHelper.Clamp(oldTheta + angleIncrease, component.MinAngleModified, component.MaxAngleModified.Theta);
         component.CurrentAngle = new Angle(newTheta);
-        component.CurrentAngleLastUpdate = curTime;
+        component.LastFire = curTime;
 
     }
 
