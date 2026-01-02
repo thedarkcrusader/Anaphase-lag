@@ -22,13 +22,10 @@
             <PanelContainer Name="LefthandGargoyleMenu" StyleClasses="GargoylePanelLeft" MinWidth="300">
                 <BoxContainer Name="LefthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <inventory:InventoryGui Name="Inventory" Access="Protected"/>
+                    <combatMode:CombatModeGui Name="CombatMode" Access="Protected"/>
+                </BoxContainer>
+                <BoxContainer Name="LefthandGargoyleContentsOffset" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <hotbar:HotbarGui Name="Hotbar" Access="Protected"/>
-                    <!-- WD EDIT START -->
-                    <BoxContainer Name="BottomRightContainer" Access="Protected">
-                        <combatMode:CombatModeGui Name="CombatMode" Access="Protected"/>
-                        <!-- <targeting:TargetingControl Name="Targeting" Access="Protected"/> -->
-                    </BoxContainer>
-                    <!-- WD EDIT END -->
                 </BoxContainer>
             </PanelContainer>
             <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="GargoylePanelRight" MinWidth="100">

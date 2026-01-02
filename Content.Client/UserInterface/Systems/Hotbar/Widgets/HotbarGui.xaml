@@ -12,50 +12,65 @@
         </BoxContainer>
         <BoxContainer Orientation="Vertical" Name="Hotbar" HorizontalAlignment="Center">
             <inventory:ItemSlotButtonContainer
-                Name="SecondHotbar"
-                SlotGroup="SecondHotbar"
+                Name="Hotbar1"
+                SlotGroup="Hotbar1"
                 VerticalAlignment="Bottom"
                 HorizontalAlignment="Center"
                 VerticalExpand="False"
                 ExpandBackwards="True"
                 Columns="6"
                 HorizontalExpand="False"/>
-            <!-- <inventory:ItemStatusPanel
-                Name="StatusPanelRight"
-                HorizontalAlignment="Center" Margin="0 0 -2 2"
-                SetWidth="125"
-                SetHeight="60"/> -->
+            <inventory:ItemSlotButtonContainer
+                Name="Hotbar2"
+                SlotGroup="Hotbar2"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Center"
+                VerticalExpand="False"
+                ExpandBackwards="True"
+                Columns="6"
+                HorizontalExpand="False"/>
+            <inventory:ItemSlotButtonContainer
+                Name="Hotbar3"
+                SlotGroup="Hotbar3"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Center"
+                VerticalExpand="False"
+                ExpandBackwards="True"
+                Columns="6"
+                HorizontalExpand="False"/>
+            <inventory:ItemSlotButtonContainer
+                Name="Hotbar4"
+                SlotGroup="Hotbar4"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Center"
+                VerticalExpand="False"
+                ExpandBackwards="True"
+                Columns="6"
+                HorizontalExpand="False"/>
             <hands:HandsContainer
                 Name="HandContainer"
                 Access="Public"
                 HorizontalAlignment="Center"
                 HorizontalExpand="False"
                 ColumnLimit="6"/>
-            <!-- <inventory:ItemStatusPanel
-                Name="StatusPanelLeft"
-                HorizontalAlignment="Center" Margin="-2 0 0 2"
-                SetWidth="125"
-                SetHeight="60"/> -->
             <inventory:ItemSlotButtonContainer
-                Name="MainHotbar"
-                SlotGroup="MainHotbar"
-                VerticalExpand="False"
-                HorizontalAlignment="Left"
+                Name="Hotbar5"
+                SlotGroup="Hotbar5"
                 VerticalAlignment="Bottom"
-                HorizontalExpand="False"
-                ExpandBackwards="True"
-                Columns="6"
-                />
-            <inventory:ItemSlotButtonContainer
-                Name="ThirdHotbar"
-                SlotGroup="ThirdHotbar"
-                VerticalExpand="False"
                 HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                HorizontalExpand="False"
+                VerticalExpand="False"
                 ExpandBackwards="True"
                 Columns="6"
-                />
+                HorizontalExpand="False"/>
+            <inventory:ItemSlotButtonContainer
+                Name="Hotbar6"
+                SlotGroup="Hotbar6"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Center"
+                VerticalExpand="False"
+                ExpandBackwards="True"
+                Columns="6"
+                HorizontalExpand="False"/>
         </BoxContainer>
         <BoxContainer Name="SingleStorageContainer"
                       Access="Public"
