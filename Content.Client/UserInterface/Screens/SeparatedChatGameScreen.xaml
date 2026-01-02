@@ -20,7 +20,7 @@
             <controls:MainViewport Name="MainViewport"/>
             <widgets:GhostGui Name="Ghost" Access="Protected" />
             <PanelContainer Name="LefthandGargoyleMenu" StyleClasses="GargoylePanelLeft" MinWidth="300">
-                <LayoutContainer Name="LefthandGargoyleContents">
+                <BoxContainer Name="LefthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <inventory:InventoryGui Name="Inventory" Access="Protected"/>
                     <hotbar:HotbarGui Name="Hotbar" Access="Protected"/>
                     <!-- WD EDIT START -->
@@ -29,7 +29,7 @@
                         <!-- <targeting:TargetingControl Name="Targeting" Access="Protected"/> -->
                     </BoxContainer>
                     <!-- WD EDIT END -->
-                </LayoutContainer>
+                </BoxContainer>
             </PanelContainer>
             <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="GargoylePanelRight" MinWidth="100">
                 <BoxContainer Name="TopLeftContainer" Orientation="Vertical">

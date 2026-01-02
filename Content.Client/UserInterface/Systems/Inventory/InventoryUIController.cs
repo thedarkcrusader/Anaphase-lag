@@ -70,9 +70,9 @@ public sealed class InventoryUIController : UIController, IOnStateEntered<Gamepl
         LayoutContainer.SetAnchorPreset(_strippingWindow, LayoutContainer.LayoutPreset.Center);
 
         //bind open inventory key to OpenInventoryMenu;
-        CommandBinds.Builder
-            .Bind(ContentKeyFunctions.OpenInventoryMenu, InputCmdHandler.FromDelegate(_ => ToggleInventoryBar()))
-            .Register<ClientInventorySystem>();
+        // CommandBinds.Builder
+        //     .Bind(ContentKeyFunctions.OpenInventoryMenu, InputCmdHandler.FromDelegate(_ => ToggleInventoryBar()))
+        //     .Register<ClientInventorySystem>();
     }
 
     public void OnStateExited(GameplayState state)
