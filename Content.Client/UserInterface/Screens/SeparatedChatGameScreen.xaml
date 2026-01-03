@@ -33,8 +33,10 @@
                     <BoxContainer Name="RighthandGargoyleContentsTop" Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Center" VerticalExpand="True">
                         <actions:ActionsBar Name="Actions" Access="Protected" />
                     </BoxContainer>
-                    <BoxContainer Name="RighthandGargoyleContentsBottom" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Center" VerticalExpand="True">
+                    <BoxContainer Name="RighthandGargoyleContentsMiddle" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Center" VerticalExpand="True">
                         <alerts:AlertsUI Name="Alerts" Access="Protected" />
+                    </BoxContainer>
+                    <BoxContainer Name="RighthandGargoyleContentsBottom" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Center" VerticalExpand="True">
                     </BoxContainer>
                 </BoxContainer>
             </PanelContainer>
