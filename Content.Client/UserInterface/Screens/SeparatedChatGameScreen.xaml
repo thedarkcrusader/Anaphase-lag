@@ -29,9 +29,13 @@
                 </BoxContainer>
             </PanelContainer>
             <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="GargoylePanelRight" MinWidth="100">
-                <BoxContainer Name="RighthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <actions:ActionsBar Name="Actions" Access="Protected" />
-                    <alerts:AlertsUI Name="Alerts" Access="Protected" />
+                <BoxContainer Name="RighthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Stretch" HorizontalAlignment="Center">
+                    <BoxContainer Name="RighthandGargoyleContentsTop" Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Center" VerticalExpand="True">
+                        <actions:ActionsBar Name="Actions" Access="Protected" />
+                    </BoxContainer>
+                    <BoxContainer Name="RighthandGargoyleContentsBottom" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Center" VerticalExpand="True">
+                        <alerts:AlertsUI Name="Alerts" Access="Protected" />
+                    </BoxContainer>
                 </BoxContainer>
             </PanelContainer>
         <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
