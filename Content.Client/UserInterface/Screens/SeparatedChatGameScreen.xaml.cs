@@ -22,12 +22,8 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
         SetAnchorPreset(ScreenContainer, LayoutPreset.Wide);
         SetAnchorPreset(ViewportContainer, LayoutPreset.Wide);
         SetAnchorPreset(MainViewport, LayoutPreset.Wide);
-        //SetAnchorAndMarginPreset(Inventory, LayoutPreset.BottomLeft, margin: 5);
-        //SetAnchorAndMarginPreset(TopLeftContainer, LayoutPreset.TopLeft, margin: 10);
         SetAnchorAndMarginPreset(Ghost, LayoutPreset.BottomWide, margin: 80);
-        //SetAnchorAndMarginPreset(Hotbar, LayoutPreset.BottomWide, margin: 5);
         SetAnchorAndMarginPreset(Alerts, LayoutPreset.CenterRight, margin: 10);
-        //SetAnchorAndMarginPreset(BottomRightContainer, LayoutPreset.BottomRight, margin: 10);
         SetAnchorAndMarginPreset(LefthandGargoyleMenu, LayoutPreset.LeftWide, margin: 1);
         SetAnchorAndMarginPreset(RighthandGargoyleMenu, LayoutPreset.RightWide, margin: 1);
 
