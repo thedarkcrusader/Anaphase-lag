@@ -80,11 +80,11 @@ namespace Content.Shared.Movement.Components
         public const float WalkingSoundModifier = 1.5f;
 
         //WD edit begin (ported 4 carmine)
-        public bool Sprinting => DefaultSprinting
+        public bool Sprinting => DefaultWalking
             ? (HeldMoveButtons & MoveButtons.Walk) != 0x0
             : (HeldMoveButtons & MoveButtons.Walk) == 0x0;
 
-        public bool DefaultSprinting = true;
+        public bool DefaultWalking = false;
         //WD edit end (ported 4 carmine)
 
         [ViewVariables(VVAccess.ReadWrite)]

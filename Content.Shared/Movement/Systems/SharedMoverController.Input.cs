@@ -320,7 +320,7 @@ namespace Content.Shared.Movement.Systems
                 return;
             }
 
-            inputMover.DefaultSprinting = !inputMover.DefaultSprinting;
+            inputMover.DefaultWalking = !inputMover.DefaultWalking;
             Dirty(attached, inputMover);
 
             SprintingMovementUpdate((attached, inputMover));
