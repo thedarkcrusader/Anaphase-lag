@@ -14,6 +14,7 @@
             MaxSize="64 9999"
             Name="ActionsContainer"
             Access="Public"
-            Rows="1"/>
+            Columns="1"
+            ExpandBackwards="True"/>
     </BoxContainer>
 </widgets:ActionsBar>

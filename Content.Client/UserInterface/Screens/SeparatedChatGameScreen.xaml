@@ -29,10 +29,10 @@
                 </BoxContainer>
             </PanelContainer>
             <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="GargoylePanelRight" MinWidth="100">
-                <BoxContainer Name="TopLeftContainer" Orientation="Vertical">
+                <BoxContainer Name="RighthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <actions:ActionsBar Name="Actions" Access="Protected" />
+                    <alerts:AlertsUI Name="Alerts" Access="Protected" />
                 </BoxContainer>
-                <alerts:AlertsUI Name="Alerts" Access="Protected" />
             </PanelContainer>
         <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
         </LayoutContainer>

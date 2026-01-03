@@ -39,8 +39,9 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
 
     private void ResizeActionContainer()
     {
-        float indent = 20;
-        Actions.ActionsContainer.MaxGridWidth = ViewportContainer.Size.X - indent;
+        //carmine note: figure this out later
+        // float indent = 20;
+        // Actions.ActionsContainer.MaxGridHeight = 64 * 3; // carmine edit: 3 rows
     }
 
     public override ChatBox ChatBox => GetWidget<ChatBox>()!;
