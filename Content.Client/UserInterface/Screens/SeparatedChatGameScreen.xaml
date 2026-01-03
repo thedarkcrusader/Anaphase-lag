@@ -21,13 +21,16 @@
             <controls:MainViewport Name="MainViewport"/>
             <widgets:GhostGui Name="Ghost" Access="Protected" />
             <PanelContainer Name="LefthandGargoyleMenu" StyleClasses="GargoylePanelLeft" MinWidth="256">
-                <BoxContainer Name="LefthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <BoxContainer Name="LefthandGargoyleInventoryOffGrid" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <inventory:InventoryGui Name="Inventory" Access="Protected"/>
+                    <BoxContainer Name ="InventorySpacer" MinSize="64 64"/>
+                </BoxContainer>
+                <BoxContainer Name="LefthandGargoyleInventoryOnGrid" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <hotbar:HotbarGui Name="Hotbar" Access="Protected"/>
+                </BoxContainer>
+                <BoxContainer Name="LefthandGargoyleBottomBar" Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Center">
                     <combatMode:CombatModeGui Name="CombatMode" Access="Protected"/>
                     <movement:MovementGui Name="Movement" Access="Protected"/>
-                </BoxContainer>
-                <BoxContainer Name="LefthandGargoyleContentsOffset" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <hotbar:HotbarGui Name="Hotbar" Access="Protected"/>
                 </BoxContainer>
             </PanelContainer>
             <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="GargoylePanelRight" MinWidth="100">
