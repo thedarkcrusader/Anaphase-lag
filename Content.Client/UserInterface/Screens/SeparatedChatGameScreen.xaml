@@ -28,7 +28,7 @@
                 <BoxContainer Name="LefthandGargoyleInventoryOnGrid" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <hotbar:HotbarGui Name="Hotbar" Access="Protected"/>
                 </BoxContainer>
-                <BoxContainer Name="LefthandGargoyleBottomBar" Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                <BoxContainer Name="LefthandGargoyleBottomBar" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center">
                     <combatMode:CombatModeGui Name="CombatMode" Access="Protected"/>
                     <movement:MovementGui Name="Movement" Access="Protected"/>
                 </BoxContainer>
