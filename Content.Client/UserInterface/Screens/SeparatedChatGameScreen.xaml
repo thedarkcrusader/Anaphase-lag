@@ -23,8 +23,8 @@
             <PanelContainer Name="LefthandGargoyleMenu" StyleClasses="GargoylePanelLeft" MinWidth="256">
                 <TextureRect Name="LefthandGargoyleBackground" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left.png" MinWidth="256" MinHeight="1020" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <BoxContainer Name="LefthandGargoyleTargetInfo" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top">
-                        <TextureRect Name="LefthandGargoyleTargetDoll" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left_doll.png" MinWidth="256" MinHeight="100" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-                        <TextureRect Name="LefthandGargoyleStats" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left_stats.png" MinWidth="256" MinHeight="100" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextureRect Name="LefthandGargoyleStats" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left_stats.png" MinWidth="256" MinHeight="128" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextureRect Name="LefthandGargoyleTargetDoll" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left_doll.png" MinWidth="256" MinHeight="256" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                     </BoxContainer>
                     <BoxContainer Name="LefthandGargoyleInventoryOffGrid" Margin = "0 0 0 64" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Bottom">
                         <inventory:InventoryGui Name="Inventory" Access="Protected"/>
@@ -33,10 +33,10 @@
                     <BoxContainer Name="LefthandGargoyleInventoryOnGrid" Margin="0 0 0 64" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Bottom">
                         <hotbar:HotbarGui Name="Hotbar" Access="Protected"/>
                     </BoxContainer>
-                    <BoxContainer Name="LefthandGargoyleBottomBar" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center">
-                        <combatMode:CombatModeGui Name="CombatMode" Access="Protected"/>
-                    <movement:MovementGui Name="Movement" Access="Protected"/>
-                </BoxContainer>
+                    <BoxContainer Name="LefthandGargoyleBottomBar" Margin="0 0 0 32" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                        <combatMode:CombatModeGui Name="CombatMode" Access="Protected" Margin="0 0 64 0"/>
+                        <movement:MovementGui Name="Movement" Access="Protected"/>
+                    </BoxContainer>
                 </TextureRect>
             </PanelContainer>
             <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="GargoylePanelRight" MinWidth="100">
