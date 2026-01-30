@@ -1,4 +1,7 @@
-// CARMINE: PORT FROM MONOLITH BEGIN
+// Monolith - This file is licensed under AGPLv3
+// Copyright (c) 2025 Monolith
+// See AGPLv3.txt for details.
+
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._NF.Shuttles.Events
@@ -20,4 +23,3 @@ namespace Content.Shared._NF.Shuttles.Events
         public string TargetPort { get; set; } = string.Empty;
     }
 }
-// CARMINE: PORT FROM MONOLITH END
