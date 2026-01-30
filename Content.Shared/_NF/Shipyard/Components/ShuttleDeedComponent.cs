@@ -1,5 +1,5 @@
 // CARMINE: PORT FROM MONOLITH BEGIN
-using Content.Shared._NF.ShuttleRecords;
+//using Content.Shared._NF.ShuttleRecords; //carmine: disabled for now
 using Robust.Shared.GameStates;
 using Content.Shared.Shuttles.Systems;
 
@@ -8,7 +8,9 @@ namespace Content.Shared._NF.Shipyard.Components;
 /// <summary>
 /// Tied to an ID card when a ship is purchased. 1 ship per captain.
 /// </summary>
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedShipyardSystem), typeof(SharedShuttleRecordsSystem), typeof(SharedShuttleConsoleLockSystem))]
+[RegisterComponent, NetworkedComponent, Access(typeof(SharedShipyardSystem),
+//typeof(SharedShuttleRecordsSystem), //carmine: disabled for now
+typeof(SharedShuttleConsoleLockSystem))]
 public sealed partial class ShuttleDeedComponent : Component
 {
     public const int MaxNameLength = 30;
