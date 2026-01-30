@@ -3,7 +3,7 @@ using System.Numerics;
 using Content.Client._Mono.Radar;
 using Content.Client.Station; // Frontier
 using Content.Shared._Crescent.ShipShields;
-using Content.Shared._Mono.Company;
+// using Content.Shared._Mono.Company;
 using Content.Shared._Mono.Detection;
 using Content.Shared._Mono.Radar;
 using Content.Shared.Shuttles.BUIStates;
@@ -512,16 +512,16 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
                     // Get company color if entity has CompanyComponent
                     var displayColor = labelColor;
-                    if (!hideLabel && EntManager.TryGetComponent(gUid, out Shared._Mono.Company.CompanyComponent? companyComp) &&
-                        !string.IsNullOrEmpty(companyComp.CompanyName))
-                    {
-                        var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
-                        CompanyPrototype? prototype = null;
-                        if (prototypeManager.TryIndex(companyComp.CompanyName, out prototype) && prototype != null)
-                        {
-                            displayColor = prototype.Color;
-                        }
-                    }
+                    // if (!hideLabel && EntManager.TryGetComponent(gUid, out Shared._Mono.Company.CompanyComponent? companyComp) &&
+                    //     !string.IsNullOrEmpty(companyComp.CompanyName))
+                    // {
+                    //     var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
+                    //     CompanyPrototype? prototype = null;
+                    //     if (prototypeManager.TryIndex(companyComp.CompanyName, out prototype) && prototype != null)
+                    //     {
+                    //         displayColor = prototype.Color;
+                    //     }
+                    // }
 
                     // Split label text into lines
                     var lines = labelText.Split('\n');
