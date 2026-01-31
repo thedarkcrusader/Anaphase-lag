@@ -7,7 +7,7 @@ namespace Content.Shared.Weapons.Hitscan.Systems;
 
 public sealed class HitscanStunSystem : EntitySystem
 {
-    [Dependency] private readonly StaminaSystem _stamina = default!; // Mono - SharedStaminaSystem not ported yet
+    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
 
     public override void Initialize()
     {
