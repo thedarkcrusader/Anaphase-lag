@@ -18,6 +18,7 @@ using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using SpaceArtilleryComponent = Content.Server._Mono.SpaceArtillery.Components.SpaceArtilleryComponent;
+using Content.Shared.Power.Components;
 
 namespace Content.Server._Mono.SpaceArtillery;
 
@@ -72,7 +73,7 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
         if (!TryComp<ApcPowerReceiverComponent>(uid, out var apc) && !hasBattery)
             return;
 
-        if (apc is { Powered: true } || battery?.CurrentCharge >= component.PowerUseActive)
+        if (apc is { Powered: true } || battery?.LastCharge >= component.PowerUseActive) //CARMINE MONOPORT: batterycomp is now shared, use lastcharge instead of currentcharge
             TryFireArtillery(uid, Transform(uid), component);
         else
             OnMalfunction(uid, component);
@@ -85,12 +86,12 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
         {
             if (args.Powered)
             {
-                batteryCharger.AutoRecharge = true;
+                // batteryCharger.AutoRecharge = true; //CARMINE MONOPORT: this no longer exists and instead autorechargerate is set to 0 to disable
                 batteryCharger.AutoRechargeRate = component.PowerChargeRate;
             }
             else
             {
-                batteryCharger.AutoRecharge = true;
+                // batteryCharger.AutoRecharge = true; //CARMINE MONOPORT: this no longer exists and instead autorechargerate is set to 0 to disable
                 batteryCharger.AutoRechargeRate = component.PowerUsePassive * -1;
             }
         }
@@ -101,7 +102,7 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
     {
         if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPowerReceiver) && TryComp<BatteryComponent>(uid, out var battery))
         {
-            apcPowerReceiver.Load = battery.CurrentCharge >= battery.MaxCharge * 0.99 ? component.PowerUsePassive : component.PowerUsePassive + component.PowerChargeRate;
+            apcPowerReceiver.Load = battery.LastCharge >= battery.MaxCharge * 0.99 ? component.PowerUsePassive : component.PowerUsePassive + component.PowerChargeRate; //CARMINE MONOPORT: batterycomp is now shared, use lastcharge instead of currentcharge
         }
     }
 
@@ -135,7 +136,9 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
 
         // We need to set the ShootCoordinates for the gun component
         // This is important to ensure it uses the proper calculations in SharedGunSystem
-        gun.ShootCoordinates = targetCoordinates;
+        // gun.ShootCoordinates = targetCoordinates; //CARMINE MONOPORT: gunsystem got changed and you should only change this using the A.P.I.
+        // attemptshoot does this so i think it's ok for now.
+        // .2 | 2026
 
         // Call AttemptShoot with the correct signature that includes target coordinates
         // This will eventually call GunSystem.Shoot which correctly handles grid velocity
@@ -152,7 +155,8 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
 
         if (TryComp<BatteryComponent>(uid, out var battery))
         {
-            _battery.UseCharge(uid, component.PowerUseActive, battery);
+            _battery.UseCharge(uid, component.PowerUseActive);
+            // _battery.UseCharge(uid, component.PowerUseActive, battery); //carmine monoport: no need to pass the battery comp separately now
         }
     }
 
