@@ -10,6 +10,7 @@ using Content.Shared.Examine;
 using Content.Server.Explosion.Components;
 using Content.Shared.Explosion.Components;
 using Content.Shared.Trigger.Systems;
+using Content.Shared.Trigger.Components.Effects;
 
 namespace Content.Server._Crescent.ShipShields;
 public partial class ShipShieldsSystem
