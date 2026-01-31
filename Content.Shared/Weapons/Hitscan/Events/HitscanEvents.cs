@@ -1,3 +1,4 @@
+//CARMINE: MONOPORT: HITSCAN SYSTEM FULLY TRANSPLANTED
 using System.Numerics;
 using Content.Shared.Damage;
 using Robust.Shared.Map;
