@@ -123,7 +123,7 @@
   - type: ShuttleConsole
   - type: ShipNpcTarget # Mono
     needPower: true
-  - type: ShuttleConsoleLock
+  # - type: ShuttleConsoleLock # carmine: commented out because we havent ported this yet, and we might not want it at all
   - type: ActivatableUI
     key: enum.ShuttleConsoleUiKey.Key
   - type: UserInterface

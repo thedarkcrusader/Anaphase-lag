@@ -8,7 +8,7 @@ namespace Content.Shared.Shuttles.Components;
 /// Component that handles grid-level locking for ships with deeds.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-[Access(typeof(SharedShuttleConsoleLockSystem))]
+// [Access(typeof(SharedShuttleConsoleLockSystem))] //carmine: disabled for now
 public sealed partial class ShipGridLockComponent : Component
 {
     /// <summary>

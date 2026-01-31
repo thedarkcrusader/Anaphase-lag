@@ -8,9 +8,10 @@ namespace Content.Shared._NF.Shipyard.Components;
 /// <summary>
 /// Tied to an ID card when a ship is purchased. 1 ship per captain.
 /// </summary>
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedShipyardSystem),
+[RegisterComponent, NetworkedComponent, Access(typeof(SharedShipyardSystem))
 //typeof(SharedShuttleRecordsSystem), //carmine: disabled for now
-typeof(SharedShuttleConsoleLockSystem))]
+//typeof(SharedShuttleConsoleLockSystem)) //carmine: disabled for now
+]
 public sealed partial class ShuttleDeedComponent : Component
 {
     public const int MaxNameLength = 30;
