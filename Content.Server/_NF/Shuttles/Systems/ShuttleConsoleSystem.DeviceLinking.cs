@@ -1,4 +1,7 @@
-// CARMINE: PORT FROM MONOLITH BEGIN
+// Monolith - This file is licensed under AGPLv3
+// Copyright (c) 2025 Monolith
+// See AGPLv3.txt for details.
+
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Shuttles.Components;
 using Content.Shared._NF.Shuttles.Events;
@@ -31,4 +34,3 @@ public sealed partial class ShuttleConsoleSystem
         _deviceLink.SendSignal(uid, args.SourcePort, true);
     }
 }
-// CARMINE: PORT FROM MONOLITH END

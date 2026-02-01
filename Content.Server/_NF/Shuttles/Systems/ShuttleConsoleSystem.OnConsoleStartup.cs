@@ -1,4 +1,7 @@
-// CARMINE: PORT FROM MONOLITH BEGIN
+// Monolith - This file is licensed under AGPLv3
+// Copyright (c) 2025 Monolith
+// See AGPLv3.txt for details.
+
 using Content.Server.Shuttles.Components;
 using Content.Shared.Shuttles.BUIStates;
 
@@ -14,9 +17,12 @@ public sealed partial class ShuttleConsoleSystem
     /// <param name="args">Event arguments</param>
     private void OnConsoleStartup(EntityUid uid, ShuttleConsoleComponent component, ComponentStartup args)
     {
-        // Update the state when console starts up
+        // The implementation seems to be missing, but it's referenced in ShuttleConsoleSystem.cs
+        // We'll handle updating the state and ensuring device link components
         DockingInterfaceState? dockState = null;
         UpdateState(uid, ref dockState);
+
+        // Also ensure device link components are added for our port buttons
+        EnsureDeviceLinkComponents(uid, component);
     }
 }
-// CARMINE: PORT FROM MONOLITH END
