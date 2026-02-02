@@ -6,7 +6,7 @@
   - type: Tag
     tags:
     - Cartridge
-    - 20mmCartridge
+    - Cartridge20mm
   - type: CartridgeAmmo
     deleteOnSpawn: true
     proto: ProjectileShipgunBallistic
@@ -38,7 +38,7 @@
   - type: Tag
     tags:
     - Cartridge
-    - 70mmCartridge
+    - Cartridge70mm
   - type: CartridgeAmmo
     deleteOnSpawn: true
     proto: ProjectileShipgunExplosive

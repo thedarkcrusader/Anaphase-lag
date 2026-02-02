@@ -16,7 +16,7 @@
     mayTransfer: true
     whitelist:
       tags:
-      - 20mmCartridge
+      - Cartridge20mm
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -52,7 +52,7 @@
     mayTransfer: true
     whitelist:
       tags:
-      - 70mmCartridge
+      - Cartridge70mm
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container

@@ -40,7 +40,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: Magazine20mm
+        startingItem: ShipgunMagazine20mm
         insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
         priority: 2
@@ -115,7 +115,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: Magazine70mm
+        startingItem: ShipgunMagazine70mm
         insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
         priority: 2
@@ -258,7 +258,6 @@
     range: 500
   - type: Gun
     fireRate: 20
-    recoil: 0
     minAngle: 0
     maxAngle: 0
     shootThermalSignature: 5000000
@@ -323,8 +322,8 @@
     maxCharge: 50000
     startingCharge: 50000
   - type: BatterySelfRecharger
-    autoRechargePause: true
-    autoRechargePauseTime: 30
+    # autoRechargePause: true
+    # autoRechargePauseTime: 30
     autoRechargeRate: 50000
   - type: FireControlRotate
   - type: ExaminableBattery
