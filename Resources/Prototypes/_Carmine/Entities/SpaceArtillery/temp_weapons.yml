@@ -249,8 +249,6 @@
     maxCharge: 50000
     startingCharge: 50000
   - type: BatterySelfRecharger
-    autoRechargePause: true
-    autoRechargePauseTime: 30
     autoRechargeRate: 50000
   - type: FireControlRotate
   - type: ExaminableBattery
@@ -331,7 +329,6 @@
     range: 500
   - type: Gun
     fireRate: 20
-    recoil: 0
     minAngle: 0
     maxAngle: 0
     shootThermalSignature: 5000000
