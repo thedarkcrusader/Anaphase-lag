@@ -59,3 +59,9 @@
       state: cpu_command
     - type: ComputerBoard
       prototype: ComputerGunneryConsole
+      requirements:
+        Capacitor: 2
+        Manipulator: 2
+      stackRequirements:
+        Glass: 10
+        Steel: 10
