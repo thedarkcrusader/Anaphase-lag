@@ -60,10 +60,10 @@ public static class StylePanelHelpers
             Texture = sheet.GetTextureOr(sheet.GargoyleLeftPanelPath, NanotrasenStylesheet.TextureRoot),
             Mode = StyleBoxTexture.StretchMode.Tile
         };
-        gargoylePanelLeft.SetPatchMargin(StyleBox.Margin.All, 48); //test high fleet ui
+        gargoylePanelLeft.SetPatchMargin(StyleBox.Margin.All, 1); //test high fleet ui
         gargoylePanelLeft.SetPadding(StyleBox.Margin.All, 1);
-        gargoylePanelLeft.SetContentMarginOverride(StyleBox.Margin.Vertical, 5); //these decide how far the "inner" content is offset from the border.
-        gargoylePanelLeft.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10); //you have to marco-polo this because its not offset like youd expect (equally top/bottom)
+        gargoylePanelLeft.SetContentMarginOverride(StyleBox.Margin.Vertical, 1); //these decide how far the "inner" content is offset from the border.
+        gargoylePanelLeft.SetContentMarginOverride(StyleBox.Margin.Horizontal, 1); //you have to marco-polo this because its not offset like youd expect (equally top/bottom)
         return gargoylePanelLeft;
     }
 
