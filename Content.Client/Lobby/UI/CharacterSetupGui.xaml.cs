@@ -118,8 +118,17 @@ namespace Content.Client.Lobby.UI
 
                 Characters.AddChild(characterPickerButton);
 
+                HumanoidCharacterProfile profileOfCharacter = (HumanoidCharacterProfile) (character); //CARMINE
+
                 characterPickerButton.OnPressed += args =>
                 {
+                    // CARMINE BEGIN
+                    CharEditor.RemoveAllChildren();
+                    if (profileOfCharacter.Faction is null || profileOfCharacter?.Faction == "")
+                        CharEditor.AddChild(FactionSelector);
+                    else
+                        CharEditor.AddChild(_humanoidProfileEditor);
+                    // CARMINE END
                     SelectCharacter?.Invoke(slot);
                 };
 
