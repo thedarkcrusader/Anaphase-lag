@@ -1,6 +1,6 @@
 - type: faction
   name: "Iron Consolidat"
-  id: FactionConsolidat
+  id: IC
   descriptionPrefix: |
     CARMINETODO - WRITE DESCRPTION
   buttonColor: DarkSlateBlue
@@ -15,7 +15,7 @@
 
 - type: faction
   name: "Invern-Sykes"
-  id: FactionInvernSykes
+  id: IS
   descriptionPrefix: |
     CARMINETODO - WRITE DESCRPTION
   buttonColor: DarkSlateBlue
@@ -30,7 +30,7 @@
 
 - type: faction
   name: "Khandan Keyvan"
-  id: FactionKhandanKeyvan
+  id: KK
   descriptionPrefix: |
     CARMINETODO - WRITE DESCRPTION
   buttonColor: DarkSlateBlue
