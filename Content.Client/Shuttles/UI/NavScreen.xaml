@@ -4,18 +4,17 @@
               xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
               xmlns:controls1="clr-namespace:Content.Client.UserInterface.Controls"
               xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
-                <ui:ShuttleNavControl Name="NavRadar"
-                    MouseFilter="Stop"
-                    VerticalAlignment="Stretch"
+                <controls:BoxContainer
                     VerticalExpand="True"
                     HorizontalExpand="True"
                     Margin="5 4 10 5">
-
-                    <controls:TextureRect Name="RadarCover" TexturePath="/Textures/Interface/Nano/_Carmine/radar_cover.png"
+                    <ui:ShuttleNavControl Name="NavRadar"
+                        MouseFilter="Stop"/>
+                     <controls:TextureRect Name="RadarCover" TexturePath="/Textures/Interface/Nano/_Carmine/radar_cover.png"
                                 Stretch="Scale"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"/>
-                </ui:ShuttleNavControl>
+                </controls:BoxContainer>
                 <!-- Nav controls -->
                 <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
                     <controls:PanelContainer.PanelOverride>
