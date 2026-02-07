@@ -8,7 +8,10 @@
                     <ui:ShuttleNavControl Name="NavRadar"
                         MouseFilter="Stop"/>
                      <controls:TextureRect Name="RadarCover" TexturePath="/Textures/Interface/Nano/_Carmine/radar_cover.png"
-                                Stretch="Scale"
+                                Stretch="KeepAspectCentered"
+                                TextureScale="2 2"
+                                VerticalExpand="True"
+                                HorizontalExpand="True"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"/>
                 </controls:PanelContainer>
