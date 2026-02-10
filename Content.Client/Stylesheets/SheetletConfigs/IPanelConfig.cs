@@ -10,6 +10,10 @@ public interface IPanelConfig : ISheetletConfig
     public ResPath OpenLeftPanelBorderPath { get; }
     public ResPath OpenRightPanelBorderPath { get; }
     public ResPath PanelInnerTexturePath { get; }
-    public ResPath GargoyleLeftPanelPath { get; }
-    public ResPath GargoyleRightPanelPath { get; }
+    public ResPath GargoyleLeftPanelPath { get; } //CARMINE
+    public ResPath GargoyleRightPanelPath { get; } //CARMINE
+    public ResPath ShuttleConsolePanelPath { get; } //CARMINE
+    public ResPath GunneryConsolePanelPath { get; } //CARMINE
+    public ResPath GenericPanelAPath { get; } //CARMINE
+    public ResPath WindowHeadingBackgroundPath { get; } //CARMINE
 }

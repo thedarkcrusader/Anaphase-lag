@@ -49,6 +49,10 @@ public static class StyleClass
     public const string BackgroundPanelOpenRight = "BackgroundPanelOpenRight"; // replaces `BackgroundOpenRight`
     public const string GargoylePanelLeft = "GargoylePanelLeft"; // CARMINE: panel exclusively used for the lefthand menu
     public const string GargoylePanelRight = "GargoylePanelRight"; // CARMINE: panel exclusively used for the righthand menu
+    public const string ShuttleConsolePanel = "ShuttleConsolePanel"; // CARMINE: panel used for the shuttle console
+    public const string GunneryConsolePanel = "GunneryConsolePanel"; // CARMINE: panel used for the gunnery console
+    public const string GenericPanelA = "GenericPanelA"; // CARMINE: generic panel CARMINETODO
+    public const string WindowHeadingBackground = "WindowHeadingBackground"; // CARMINE: custom background for FancyWindow name headings
 
     public const string PanelDark = "PanelDark";
     public const string PanelLight = "PanelLight";

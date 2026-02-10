@@ -10,7 +10,7 @@ using static Content.Client.Stylesheets.StylesheetHelpers;
 namespace Content.Client.Stylesheets.Sheetlets;
 
 //[CommonSheetlet]
-public static class StylePanelHelpers
+public static class PanelHelpers
 {
     // TODO: Figure out a nicer way to store/represent these hardcoded margins. This is icky.
     public static StyleBoxTexture BasePanel<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
@@ -79,5 +79,61 @@ public static class StylePanelHelpers
         gargoylePanelRight.SetContentMarginOverride(StyleBox.Margin.Vertical, 5); //these decide how far the "inner" content is offset from the border.
         gargoylePanelRight.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10); //you have to marco-polo this because its not offset like youd expect (equally top/bottom)
         return gargoylePanelRight;
+    }
+
+    public static StyleBoxTexture ShuttleConsolePanel<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
+    {
+        var shuttleConsolePanel = new StyleBoxTexture
+        {
+            Texture = sheet.GetTextureOr(sheet.ShuttleConsolePanelPath, NanotrasenStylesheet.TextureRoot),
+            Mode = StyleBoxTexture.StretchMode.Tile
+        };
+        shuttleConsolePanel.SetPatchMargin(StyleBox.Margin.All, 32); // 32px corners/edges
+        shuttleConsolePanel.SetPadding(StyleBox.Margin.All, 1);
+        shuttleConsolePanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 5);
+        shuttleConsolePanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
+        return shuttleConsolePanel;
+    }
+
+    public static StyleBoxTexture GunneryConsolePanel<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
+    {
+        var gunneryConsolePanel = new StyleBoxTexture
+        {
+            Texture = sheet.GetTextureOr(sheet.GunneryConsolePanelPath, NanotrasenStylesheet.TextureRoot),
+            Mode = StyleBoxTexture.StretchMode.Tile
+        };
+        gunneryConsolePanel.SetPatchMargin(StyleBox.Margin.All, 32); // 32px corners/edges
+        gunneryConsolePanel.SetPadding(StyleBox.Margin.All, 1);
+        gunneryConsolePanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 5);
+        gunneryConsolePanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
+        return gunneryConsolePanel;
+    }
+
+    public static StyleBoxTexture GenericPanelA<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
+    {
+        var genericPanelA = new StyleBoxTexture
+        {
+            Texture = sheet.GetTextureOr(sheet.GenericPanelAPath, NanotrasenStylesheet.TextureRoot),
+            Mode = StyleBoxTexture.StretchMode.Tile
+        };
+        genericPanelA.SetPatchMargin(StyleBox.Margin.All, 30); // 30px corners/edges, temporary CARMINETODO
+        genericPanelA.SetPadding(StyleBox.Margin.All, 1);
+        genericPanelA.SetContentMarginOverride(StyleBox.Margin.Vertical, 5);
+        genericPanelA.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
+        return genericPanelA;
+    }
+
+    public static StyleBoxTexture WindowHeadingBackground<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
+    {
+        var windowHeadingBackground = new StyleBoxTexture
+        {
+            Texture = sheet.GetTextureOr(sheet.WindowHeadingBackgroundPath, NanotrasenStylesheet.TextureRoot),
+            Mode = StyleBoxTexture.StretchMode.Tile
+        };
+        windowHeadingBackground.SetPatchMargin(StyleBox.Margin.All, 30);
+        windowHeadingBackground.SetPadding(StyleBox.Margin.All, 1);
+        windowHeadingBackground.SetContentMarginOverride(StyleBox.Margin.Vertical, 5);
+        windowHeadingBackground.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
+        return windowHeadingBackground;
     }
 }

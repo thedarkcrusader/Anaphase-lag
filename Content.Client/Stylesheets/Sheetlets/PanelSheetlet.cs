@@ -43,24 +43,31 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
             // panels that have the same corner bezels as buttons //carmine edit: no the fuck they dont anymore
             E()
                 .Class(StyleClass.BackgroundPanel)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.BasePanel(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background), //CARMINE EDIT: remove modulation to keep sprites using their original colors
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.BasePanel(sheet)),
             E()
                 .Class(StyleClass.BackgroundPanelOpenLeft)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenLeftPanel(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.OpenLeftPanel(sheet)),
             E()
                 .Class(StyleClass.BackgroundPanelOpenRight)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenRightPanel(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.OpenRightPanel(sheet)),
             E()
                 .Class(StyleClass.GargoylePanelLeft)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.GargoylePanelLeft(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GargoylePanelLeft(sheet)),
             E()
                 .Class(StyleClass.GargoylePanelRight)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.GargoylePanelRight(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GargoylePanelRight(sheet)),
+            E()
+                .Class(StyleClass.ShuttleConsolePanel)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.ShuttleConsolePanel(sheet)),
+            E()
+                .Class(StyleClass.GunneryConsolePanel)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GunneryConsolePanel(sheet)),
+            E()
+                .Class(StyleClass.GenericPanelA)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GenericPanelA(sheet)),
+            E()
+                .Class(StyleClass.WindowHeadingBackground)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.WindowHeadingBackground(sheet)),
         ];
     }
 }

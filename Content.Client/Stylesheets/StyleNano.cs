@@ -1389,9 +1389,10 @@ namespace Content.Client.Stylesheets
                     .Prop("font", boxFont13)
                     .Prop("font-color", NanoGold),
 
-                Element<PanelContainer>().Class("WindowHeadingBackground")
-                    .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1F1F23")),
+                // CARMINE EDIT: moved to PanelHelpersSheetlet.cs
+                // Element<PanelContainer>().Class("WindowHeadingBackground")
+                //     .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default })
+                //     .Prop(Control.StylePropertyModulateSelf, Color.FromHex("#1F1F23")),
 
                 Element<PanelContainer>().Class("WindowHeadingBackgroundLight")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default }),

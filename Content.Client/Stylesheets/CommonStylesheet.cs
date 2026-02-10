@@ -84,6 +84,10 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IPanelConfig.PanelInnerTexturePath => new("_Carmine/panel_inner_texture.png");
     ResPath IPanelConfig.GargoyleLeftPanelPath => new("_Carmine/gargoyle_left_panel.png");
     ResPath IPanelConfig.GargoyleRightPanelPath => new("_Carmine/gargoyle_right_panel.png");
+    ResPath IPanelConfig.ShuttleConsolePanelPath => new("_Carmine/shuttle_console_panel.png");
+    ResPath IPanelConfig.GunneryConsolePanelPath => new("_Carmine/gunnery_console_panel.png");
+    ResPath IPanelConfig.GenericPanelAPath => new("_Carmine/generic_panel_a.png");
+    ResPath IPanelConfig.WindowHeadingBackgroundPath => new("_Carmine/window_heading_background.png");
 
     ResPath IButtonConfig.BaseButtonPath => new("_Carmine/button.png");
     ResPath IButtonConfig.OpenLeftButtonPath => new("_Carmine/button.png");
