@@ -60,7 +60,8 @@ public sealed class ButtonSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet
             E<Label>()
                 // ReSharper disable once AccessToStaticMemberViaDerivedType
                 .Class(Button.StyleClassButton)
-                .AlignMode(Label.AlignMode.Center),
+                .AlignMode(Label.AlignMode.Center)
+                .Prop(Label.StylePropertyFontColor, Color.Black), //CARMINE
 
             // Have disabled button's text be faded
             CButton().PseudoDisabled().ParentOf(E<Label>()).FontColor(Color.FromHex("#E5E5E581")),

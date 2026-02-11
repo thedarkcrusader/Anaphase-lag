@@ -59,7 +59,7 @@ public sealed class WindowSheetlet<T> : Sheetlet<T>
             // TODO: KILL DEFAULT WINDOW (in a bit)
             E<Label>()
                 .Class(DefaultWindow.StyleClassWindowTitle)
-                .FontColor(Color.FromHex("#270909"))
+                .FontColor(Color.FromHex("#270909")) //CARMINE
                 .Font(sheet.BaseFont.GetFont(14, FontKind.Bold)),
             E<Label>()
                 .Class("windowTitleAlert")
