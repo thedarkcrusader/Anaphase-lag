@@ -4,7 +4,7 @@ namespace Content.Client.Stylesheets.Stylesheets;
 
 public sealed partial class NanotrasenStylesheet
 {
-    public override ColorPalette PrimaryPalette => Palettes.Navy;
+    public override ColorPalette PrimaryPalette => Palettes.White; //CARMINE EDIT: this is used for most buttons and we don't want our buttons modulated
     public override ColorPalette SecondaryPalette => Palettes.Slate;
     public override ColorPalette PositivePalette => Palettes.Green;
     public override ColorPalette NegativePalette => Palettes.Red;

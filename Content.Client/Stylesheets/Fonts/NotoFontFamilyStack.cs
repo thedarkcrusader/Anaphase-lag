@@ -13,7 +13,7 @@ namespace Content.Client.Stylesheets.Fonts;
 /// <param name="resCache"></param>
 /// <param name="variant"></param>
 [PublicAPI]
-public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant = "")
+public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant = "") //carmine note: why the fuck is this hard-named NOTOFONT
 {
     /// <summary>
     ///     The primary font path, with string substitution markers.
@@ -23,7 +23,8 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
     ///     0 is the font kind.
     ///     1 is the font kind with BoldItalic replaced with Bold when it occurs.
     /// </remarks>
-    private string _fontPrimary = $"/Fonts/NotoSans{variant}/NotoSans{variant}-{{0}}.ttf";
+    // private string _fontPrimary = $"/Fonts/NotoSans{variant}/NotoSans{variant}-{{0}}.ttf"; //CARMINE EDIT: changing the damn font
+    private string _fontPrimary = $"/Fonts/Tourney{variant}/Tourney{variant}-{{0}}.ttf";
 
     /// <summary>
     ///     The symbols font path, with string substitution markers.
@@ -38,7 +39,7 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
     /// <summary>
     ///     The fallback font path, exactly. (no string substitutions.)
     /// </summary>
-    private string[] _extras = new[] { "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf" };
+    private string[] _extras = new[] { "/Fonts/Tourney/Tourney-Regular.ttf" };
 
     public HashSet<FontKind> AvailableKinds = [FontKind.Regular, FontKind.Bold, FontKind.Italic, FontKind.BoldItalic];
 

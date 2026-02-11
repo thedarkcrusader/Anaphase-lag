@@ -27,4 +27,7 @@ public static class Palettes
     // Intended to be used with `ModulateSelf` to darken / lighten something
     public static readonly ColorPalette AlphaModulate = ColorPalette.FromHexBase("#ffffff");
 
+    // CARMINE: pure white to prevent modulation
+    public static readonly ColorPalette White = ColorPalette.FromHexBase("#ffffff");
+
 }
