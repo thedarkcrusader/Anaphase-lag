@@ -109,18 +109,32 @@ public static class PanelHelpers
         return gunneryConsolePanel;
     }
 
-    public static StyleBoxTexture GenericPanelA<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
+    public static StyleBoxTexture DataPanel<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
     {
-        var genericPanelA = new StyleBoxTexture
+        var dataPanel = new StyleBoxTexture
         {
-            Texture = sheet.GetTextureOr(sheet.GenericPanelAPath, NanotrasenStylesheet.TextureRoot),
+            Texture = sheet.GetTextureOr(sheet.DataPanelPath, NanotrasenStylesheet.TextureRoot),
             Mode = StyleBoxTexture.StretchMode.Tile
         };
-        genericPanelA.SetPatchMargin(StyleBox.Margin.All, 30); // 30px corners/edges, temporary CARMINETODO
-        genericPanelA.SetPadding(StyleBox.Margin.All, 1);
-        genericPanelA.SetContentMarginOverride(StyleBox.Margin.Vertical, 5);
-        genericPanelA.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
-        return genericPanelA;
+        dataPanel.SetPatchMargin(StyleBox.Margin.All, 30); // 30px corners/edges, temporary CARMINETODO
+        dataPanel.SetPadding(StyleBox.Margin.All, 1);
+        dataPanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 5);
+        dataPanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
+        return dataPanel;
+    }
+
+    public static StyleBoxTexture EmbossedPanel<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
+    {
+        var embossedPanel = new StyleBoxTexture
+        {
+            Texture = sheet.GetTextureOr(sheet.EmbossedPanelPath, NanotrasenStylesheet.TextureRoot),
+            Mode = StyleBoxTexture.StretchMode.Tile
+        };
+        embossedPanel.SetPatchMargin(StyleBox.Margin.All, 30); // 30px corners/edges, temporary CARMINETODO
+        embossedPanel.SetPadding(StyleBox.Margin.All, 1);
+        embossedPanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 5);
+        embossedPanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
+        return embossedPanel;
     }
 
     public static StyleBoxTexture WindowHeadingBackground<T>(T sheet) where T : PalettedStylesheet, IPanelConfig

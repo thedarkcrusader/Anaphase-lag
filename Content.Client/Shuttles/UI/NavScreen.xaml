@@ -38,10 +38,10 @@
                                VerticalExpand="True"
                                HorizontalAlignment="Center"/>
                     </controls1:StripeBack>
-                    <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                        <controls:PanelContainer.PanelOverride>
+                    <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4" StyleClasses="DataPanel">
+                        <!-- <controls:PanelContainer.PanelOverride>
                             <graphics:StyleBoxFlat BorderThickness="4" BorderColor="#333333" BackgroundColor="#141414"/>
-                        </controls:PanelContainer.PanelOverride>
+                        </controls:PanelContainer.PanelOverride> -->
                     <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="8 8 8 8">
                         <controls:PanelContainer.PanelOverride>
                             <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#151515" BackgroundColor="#050505"/>

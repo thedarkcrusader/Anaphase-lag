@@ -14,6 +14,7 @@ public interface IPanelConfig : ISheetletConfig
     public ResPath GargoyleRightPanelPath { get; } //CARMINE
     public ResPath ShuttleConsolePanelPath { get; } //CARMINE
     public ResPath GunneryConsolePanelPath { get; } //CARMINE
-    public ResPath GenericPanelAPath { get; } //CARMINE
+    public ResPath DataPanelPath { get; } //CARMINE
+    public ResPath EmbossedPanelPath { get; } //CARMINE
     public ResPath WindowHeadingBackgroundPath { get; } //CARMINE
 }

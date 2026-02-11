@@ -63,8 +63,11 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
                 .Class(StyleClass.GunneryConsolePanel)
                 .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GunneryConsolePanel(sheet)),
             E()
-                .Class(StyleClass.GenericPanelA)
-                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GenericPanelA(sheet)),
+                .Class(StyleClass.DataPanel)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.DataPanel(sheet)),
+            E()
+                .Class(StyleClass.EmbossedPanel)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.EmbossedPanel(sheet)),
             E()
                 .Class(StyleClass.WindowHeadingBackground)
                 .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.WindowHeadingBackground(sheet)),

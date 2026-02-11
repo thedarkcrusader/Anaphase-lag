@@ -6,7 +6,7 @@
                       SetSize="1064 910"
                       MinSize="1064 910">
     <BoxContainer Orientation="Vertical">
-        <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="0 8 0 2" StyleClasses="ShuttleConsolePanel">
+        <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="0 8 0 2" StyleClasses="EmbossedPanel">
             <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
                 <PanelContainer.PanelOverride>
                     <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>
