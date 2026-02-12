@@ -90,18 +90,7 @@
       flatReductions:
         Heat: 10
   - type: Insulated
-  - type: Fiber
-    fiberMaterial: fibers-modular
-    fiberColor: fibers-black
   - type: FingerprintMask
-  # - type: SealableClothing
-  #   sealUpPopup: sealable-clothing-seal-up-gauntlets
-  #   sealDownPopup: sealable-clothing-seal-down-gauntlets
-  # - type: SealableClothingVisuals
-  #   spriteLayer: sealed
-  #   clothingVisuals:
-  #     gloves:
-  #     - state: equipped-HAND-sealed
 
 
 # HEAD
@@ -165,14 +154,6 @@
   # - type: HideLayerClothing # This helmet don't have sprite on unsealed state
   #   slots:
   #   - Snout
-  # - type: SealableClothing
-  #   sealUpPopup: sealable-clothing-seal-up-helmet
-  #   sealDownPopup: sealable-clothing-seal-down-helmet
-  # - type: SealableClothingVisuals
-  #   spriteLayer: sealed
-  #   clothingVisuals:
-  #     head:
-  #     - state: equipped-HEAD-sealed
   - type: Armor
     modifiers:
       coefficients:
@@ -202,37 +183,36 @@
   - type: ToggleableLightVisuals
   - type: PointLight
     enabled: false
-    radius: 3
-    energy: 2
     mask: /Textures/Effects/LightMasks/cone.png
     autoRot: true
-    netsync: false
+    radius: 7
+    netsync: true #hardhats work without this but for some inexplicable reason, modsuit helmets dont update the client PointLight without this.
   - type: HandheldLight
     addPrefix: true
     blinkingBehaviourId: blinking
     radiatingBehaviourId: radiating
   - type: LightBehaviour
     behaviours:
-      - !type:FadeBehaviour
-        id: radiating
-        interpolate: Linear
-        maxDuration: 2.0
-        startValue: 3.0
-        endValue: 2.0
-        isLooped: true
-        reverseWhenFinished: true
-      - !type:PulseBehaviour
-        id: blinking
-        interpolate: Nearest
-        maxDuration: 1.0
-        minValue: 0.1
-        maxValue: 2.0
-        isLooped: true
+    - !type:FadeBehaviour
+      id: radiating
+      interpolate: Linear
+      maxDuration: 2.0
+      startValue: 3.0
+      endValue: 2.0
+      isLooped: true
+      reverseWhenFinished: true
+    - !type:PulseBehaviour
+      id: blinking
+      interpolate: Nearest
+      maxDuration: 1.0
+      startValue: 0.1
+      endValue: 2.0
+      isLooped: true
+  - type: ItemTogglePointLight
   - type: Battery
     maxCharge: 600 #lights drain 3/s but recharge of 2 makes this 1/s. Therefore 600 is 10 minutes of light.
     startingCharge: 600
   - type: BatterySelfRecharger
-    autoRecharge: true
     autoRechargeRate: 2
 
 
