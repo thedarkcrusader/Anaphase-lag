@@ -270,8 +270,6 @@
     clothingVisuals:
       outerClothing:
       - state: equipped-OUTERCLOTHING-sealed
-  - type: StaminaDamageResistance
-    coefficient: 0.9
   - type: Armor
     modifiers:
       coefficients:

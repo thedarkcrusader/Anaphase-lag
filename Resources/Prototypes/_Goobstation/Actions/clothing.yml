@@ -7,6 +7,7 @@
   - type: ConfirmableAction
     confirmDelay: 0
     primeTime: 2
+    popup: CARMINETODO
   - type: InstantAction
     checkCanInteract: true
     checkConsciousness: true
