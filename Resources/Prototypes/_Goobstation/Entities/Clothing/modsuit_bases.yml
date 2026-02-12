@@ -173,8 +173,6 @@
     clothingVisuals:
       head:
       - state: equipped-HEAD-sealed
-      head-resomi:
-      - state: equipped-HEAD-sealed-resomi
   - type: Armor
     modifiers:
       coefficients:
@@ -272,8 +270,6 @@
     clothingVisuals:
       outerClothing:
       - state: equipped-OUTERCLOTHING-sealed
-      outerClothing-resomi:
-      - state: equipped-OUTERCLOTHING-sealed-resomi
   - type: StaminaDamageResistance
     coefficient: 0.9
   - type: Armor
