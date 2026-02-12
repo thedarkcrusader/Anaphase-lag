@@ -30,6 +30,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedStrippableSystem _strippable = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] private readonly SharedAppearanceSystem _appearance = default!; //CARMINE
 
     public override void Initialize()
     {
@@ -364,6 +365,8 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (!CanToggleClothing(user, toggleable))
             return;
 
+        _appearance.SetData(toggleable, ToggleableClothingVisuals.State, GetAttachedToggleStatus(toggleable, comp) >= ToggleableClothingAttachedStatus.PartlyToggled); //CARMINE 
+
         if (GetAttachedToggleStatus(toggleable, comp) == ToggleableClothingAttachedStatus.NoneToggled)
         {
             foreach (var clothing in attachedClothings)
@@ -591,4 +594,13 @@ public enum ToggleableClothingAttachedStatus : byte
     NoneToggled,
     PartlyToggled,
     AllToggled
+}
+
+/// <summary>
+/// CARMINE: used for foldsuits to change the control unit's sprite when it folds out/in
+/// </summary>
+[Serializable, NetSerializable]
+public enum ToggleableClothingVisuals : byte
+{
+    State
 }

@@ -10,9 +10,11 @@
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/standard.rsi
     layers:
     - state: chestplate
+      visible: true
+      map: [ "untoggledLayer" ]
     - state: chestplate-sealed
       visible: false
-      map: [ "sealed" ]
+      map: [ "toggledLayer" ]
   - type: Clothing
     equipSound: /Audio/Mecha/mechmove03.ogg
     unequipSound: /Audio/Mecha/mechmove03.ogg
@@ -60,3 +62,12 @@
       gloves: ClothingModsuitGauntletsStandard
       shoes: ClothingModsuitBootsStandard
   - type: DoAfter
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableClothingVisuals.State:
+        toggledLayer:
+          True: {visible: true}
+          False: {visible: false}
+        untoggledLayer:
+          True: {visible: false}
+          False: {visible: true}
