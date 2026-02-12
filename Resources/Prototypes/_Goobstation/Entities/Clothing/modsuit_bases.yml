@@ -54,12 +54,12 @@
       outerClothing: ClothingModsuitChestplateStandard
       shoes: ClothingModsuitBootsStandard
   - type: DoAfter
-  - type: SealableClothingControl
-  - type: SealableClothingVisuals
-    spriteLayer: sealed
-    clothingVisuals:
-      back:
-      - state: equipped-BACKPACK-sealed
+  # - type: SealableClothingControl
+  # - type: SealableClothingVisuals
+  #   spriteLayer: sealed
+  #   clothingVisuals:
+  #     back:
+  #     - state: equipped-BACKPACK-sealed
   # - type: Construction
   #   graph: Modsuit
   #   node: standard
@@ -94,14 +94,14 @@
     fiberMaterial: fibers-modular
     fiberColor: fibers-black
   - type: FingerprintMask
-  - type: SealableClothing
-    sealUpPopup: sealable-clothing-seal-up-gauntlets
-    sealDownPopup: sealable-clothing-seal-down-gauntlets
-  - type: SealableClothingVisuals
-    spriteLayer: sealed
-    clothingVisuals:
-      gloves:
-      - state: equipped-HAND-sealed
+  # - type: SealableClothing
+  #   sealUpPopup: sealable-clothing-seal-up-gauntlets
+  #   sealDownPopup: sealable-clothing-seal-down-gauntlets
+  # - type: SealableClothingVisuals
+  #   spriteLayer: sealed
+  #   clothingVisuals:
+  #     gloves:
+  #     - state: equipped-HAND-sealed
 
 
 # HEAD
@@ -165,14 +165,14 @@
   # - type: HideLayerClothing # This helmet don't have sprite on unsealed state
   #   slots:
   #   - Snout
-  - type: SealableClothing
-    sealUpPopup: sealable-clothing-seal-up-helmet
-    sealDownPopup: sealable-clothing-seal-down-helmet
-  - type: SealableClothingVisuals
-    spriteLayer: sealed
-    clothingVisuals:
-      head:
-      - state: equipped-HEAD-sealed
+  # - type: SealableClothing
+  #   sealUpPopup: sealable-clothing-seal-up-helmet
+  #   sealDownPopup: sealable-clothing-seal-down-helmet
+  # - type: SealableClothingVisuals
+  #   spriteLayer: sealed
+  #   clothingVisuals:
+  #     head:
+  #     - state: equipped-HEAD-sealed
   - type: Armor
     modifiers:
       coefficients:
@@ -262,14 +262,14 @@
   - type: ClothingSpeedModifier
     walkModifier: 1
     sprintModifier: 1
-  - type: SealableClothing
-    sealUpPopup: sealable-clothing-seal-up-chestplate
-    sealDownPopup: sealable-clothing-seal-down-chestplate
-  - type: SealableClothingVisuals
-    spriteLayer: sealed
-    clothingVisuals:
-      outerClothing:
-      - state: equipped-OUTERCLOTHING-sealed
+  # - type: SealableClothing
+  #   sealUpPopup: sealable-clothing-seal-up-chestplate
+  #   sealDownPopup: sealable-clothing-seal-down-chestplate
+  # - type: SealableClothingVisuals
+  #   spriteLayer: sealed
+  #   clothingVisuals:
+  #     outerClothing:
+  #     - state: equipped-OUTERCLOTHING-sealed
   - type: Armor
     modifiers:
       coefficients:
@@ -311,9 +311,9 @@
   - type: Tag
     tags:
     - WhitelistChameleon
-  - type: SealableClothing
-    sealUpPopup: sealable-clothing-seal-up-boots
-    sealDownPopup: sealable-clothing-seal-down-boots
+  # - type: SealableClothing
+  #   sealUpPopup: sealable-clothing-seal-up-boots
+  #   sealDownPopup: sealable-clothing-seal-down-boots
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -327,8 +327,8 @@
     components:
     - type: NoSlip
   - type: Magboots
-  - type: SealableClothingVisuals
-    spriteLayer: sealed
-    clothingVisuals:
-      shoes:
-      - state: equipped-FEET-sealed
+  # - type: SealableClothingVisuals
+  #   spriteLayer: sealed
+  #   clothingVisuals:
+  #     shoes:
+  #     - state: equipped-FEET-sealed
