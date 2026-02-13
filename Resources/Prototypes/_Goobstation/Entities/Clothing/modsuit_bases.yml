@@ -82,8 +82,8 @@
       visible: false
       map: [ "sealed" ]
   - type: Clothing
-    equipSound: /Audio/Weapons/telescopicoff.ogg
-    unequipSound: /Audio/Weapons/telescopicon.ogg
+    equipSound: /Audio/_Carmine/Foldsuits/airbag.ogg
+    unequipSound: /Audio/_Carmine/Foldsuits/airbag_reversed.ogg
     slots: [ gloves ]
   - type: DamageOnInteractProtection
     damageProtection:
@@ -107,8 +107,8 @@
   - type: InteractionOutline
   - type: GroupExamine
   - type: Clothing
-    equipSound: /Audio/Weapons/telescopicoff.ogg
-    unequipSound: /Audio/Weapons/telescopicon.ogg
+    equipSound: /Audio/_Carmine/Foldsuits/airbag.ogg
+    unequipSound: /Audio/_Carmine/Foldsuits/airbag_reversed.ogg
     quickEquip: false
     equippedPrefix: off
     slots: [ HEAD ]
@@ -285,8 +285,8 @@
     - state: boots-sealed
       map: [ "sealed" ]
   - type: Clothing
-    equipSound: /Audio/Weapons/telescopicoff.ogg
-    unequipSound: /Audio/Weapons/telescopicon.ogg
+    equipSound: /Audio/_Carmine/Foldsuits/airbag.ogg
+    unequipSound: /Audio/_Carmine/Foldsuits/airbag_reversed.ogg
     slots: [ feet ]
   - type: Tag
     tags:

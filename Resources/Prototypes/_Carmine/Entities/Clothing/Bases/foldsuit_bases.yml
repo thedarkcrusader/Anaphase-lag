@@ -52,8 +52,8 @@
   - type: ExplosionResistance
     damageCoefficient: 0.9
   - type: ToggleableClothing
-    unfoldSound: /Audio/Weapons/telescopicoff.ogg
-    foldSound: /Audio/Weapons/telescopicon.ogg
+    unfoldSound: /Audio/_Carmine/Foldsuits/airbag.ogg
+    foldSound: /Audio/_Carmine/Foldsuits/airbag_reversed.ogg
     requiredSlot: outerClothing
     blockUnequipWhenAttached: true
     replaceCurrentClothing: true

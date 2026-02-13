@@ -35,8 +35,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!; //CARMINE
     [Dependency] private readonly SharedAudioSystem _audioSystem = default!; //CARMINE
 
-    private TimeSpan _timeToFoldBase = TimeSpan.FromSeconds(0.5); //CARMINE - base time it takes to fold/unfold each piece of clothing
-    private TimeSpan _timeToFoldDifference = TimeSpan.FromSeconds(0.25); //CARMINE - time difference between each piece folding/unfolding, so the first piece starts at 0s, the second starts at 0.5s, the third starts at 1s, etc.
+    private TimeSpan _timeToFold = TimeSpan.FromSeconds(0.1); //time needed to unfold each piece after the initial do-after is done
 
     public override void Initialize()
     {
@@ -384,12 +383,12 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (toggleStatus == ToggleableClothingAttachedStatus.NoneToggled) //we are folding OUT
         {
             _audioSystem.PlayPredicted(toggleable.Comp.UnfoldSound, toggleable, user); //CARMINE
-            var foldTime = _timeToFoldBase; //carmine - we raise this by _timeToFoldDifference for each piece, so the first one is base time, the second one is base time + difference, etc, to get a cool staggered folding/unfolding effect
+            var foldTime = _timeToFold; //carmine - we raise this by _timeToFoldDifference for each piece, so the first one is base time, the second one is base time + difference, etc, to get a cool staggered folding/unfolding effect
             foreach (var clothing in attachedClothings)
             {
                 //EquipClothing(user, toggleable, clothing.Key, clothing.Value); //carmine
-                foldTime += _timeToFoldDifference; //carmine - increase fold time for next piece
-                var args = new DoAfterArgs(EntityManager, user, foldTime, new EquipClothingDoAfterEvent(clothing.Value), toggleable, user, clothing.Key, toggleable)
+                foldTime += _timeToFold; //carmine - increase fold time for next piece
+                var args = new DoAfterArgs(EntityManager, user, foldTime, new EquipClothingDoAfterEvent(clothing.Value, unfolding: true), toggleable, user, clothing.Key, toggleable)
                 {
                     BreakOnDamage = false,
                     BreakOnMove = false,
@@ -403,10 +402,23 @@ public sealed class ToggleableClothingSystem : EntitySystem
         else //we are folding IN
         {
             _audioSystem.PlayPredicted(toggleable.Comp.FoldSound, toggleable, user); //CARMINE
+            var foldTime = _timeToFold; //carmine - we raise this by _timeToFoldDifference for each piece, so the first one is base time, the second one is base time + difference, etc, to get a cool staggered folding/unfolding effect
             foreach (var clothing in attachedClothings)
             {
                 if (!container!.Contains(clothing.Key))
-                    UnequipClothing(user, toggleable, clothing.Key, clothing.Value);
+                {
+                    // UnequipClothing(user, toggleable, clothing.Key, clothing.Value); //carmine
+                    foldTime += _timeToFold; //carmine - increase fold time for next piece
+                    var args = new DoAfterArgs(EntityManager, user, foldTime, new EquipClothingDoAfterEvent(clothing.Value, unfolding: false), toggleable, user, clothing.Key, toggleable)
+                    {
+                        BreakOnDamage = false,
+                        BreakOnMove = false,
+                        DistanceThreshold = 2,
+                    };
+
+                    if (!_doAfter.TryStartDoAfter(args))
+                        return;
+                }
             }
         }
     }
@@ -439,10 +451,13 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        if (args.Used == null)
+        if (args.Used == null) //carmine : we use Used to store the entityuid of the clothing we wanna fold/unfold, ik this is not its intended use bad. .2 | 2026
             return;
 
-        EquipClothing(args.User, toggleable, (EntityUid)args.Used, args.Slot);
+        if (args.Unfolding)
+            EquipClothing(args.User, toggleable, (EntityUid)args.Used, args.Slot);
+        else
+            UnequipClothing(args.User, toggleable, (EntityUid)args.Used, args.Slot);
     }
 
     private void UnequipClothing(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid clothing, string slot)
@@ -612,17 +627,21 @@ public sealed partial class ToggleClothingEvent : InstantActionEvent
 public sealed partial class ToggleClothingDoAfterEvent : SimpleDoAfterEvent
 {
 }
-
-//CARMINE - used to make a do-after for each piece unfolding/folding
-// forgive me for this shitcode - i need to somehow pass Slot and also the entityuid of the clothing piece that needs to fold, and I'm using "used" for this.
-// even though its probably used for other stuff. .2 | 2026
+/// <summary>
+/// CARMINE - used to make a do-after for each piece unfolding/folding
+/// NOTE: this is used for both equip & unequip
+/// forgive me for this shitcode - i need to somehow pass Slot and also the entityuid of the clothing piece that needs to fold, and I'm using "used" for this.
+/// even though its probably used for other stuff. .2 | 2026
+/// </summary>
 [Serializable, NetSerializable]
 public sealed partial class EquipClothingDoAfterEvent : SimpleDoAfterEvent
 {
     public string Slot;
-    public EquipClothingDoAfterEvent(string slot) : base()
+    public bool Unfolding;
+    public EquipClothingDoAfterEvent(string slot, bool unfolding) : base()
     {
         Slot = slot;
+        Unfolding = unfolding;
     }
 }
 
