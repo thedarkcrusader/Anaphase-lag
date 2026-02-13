@@ -1,5 +1,6 @@
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Inventory;
+using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -97,6 +98,17 @@ public sealed partial class ToggleableClothingComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool UseRadialMenu = false;
+
+    /// <summary>
+    /// CARMINE: sound played when unfolding OUT the control-piece of a foldsuit.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? UnfoldSound;
+    /// <summary>
+    /// CARMINE: sound played when folding IN the control-piece of a foldsuit.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? FoldSound;
 }
 
 [Serializable, NetSerializable]

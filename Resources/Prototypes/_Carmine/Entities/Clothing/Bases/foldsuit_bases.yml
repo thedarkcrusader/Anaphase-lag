@@ -52,6 +52,8 @@
   - type: ExplosionResistance
     damageCoefficient: 0.9
   - type: ToggleableClothing
+    unfoldSound: /Audio/Weapons/telescopicoff.ogg
+    foldSound: /Audio/Weapons/telescopicon.ogg
     requiredSlot: outerClothing
     blockUnequipWhenAttached: true
     replaceCurrentClothing: true

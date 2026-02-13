@@ -9,6 +9,7 @@ using Content.Shared.Popups;
 using Content.Shared.Strip;
 using Content.Shared.Toggleable;
 using Content.Shared.Verbs;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
@@ -32,6 +33,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
     [Dependency] private readonly SharedStrippableSystem _strippable = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!; //CARMINE
+    [Dependency] private readonly SharedAudioSystem _audioSystem = default!; //CARMINE
 
     private TimeSpan _timeToFoldBase = TimeSpan.FromSeconds(0.5); //CARMINE - base time it takes to fold/unfold each piece of clothing
     private TimeSpan _timeToFoldDifference = TimeSpan.FromSeconds(0.25); //CARMINE - time difference between each piece folding/unfolding, so the first piece starts at 0s, the second starts at 0.5s, the third starts at 1s, etc.
@@ -342,6 +344,8 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
     /// <summary>
     ///     Toggle function for single clothing
+    ///     CARMINE: this is unsupported and does not have the cool behavior we want, use the function below instead.
+    ///     CARMINECODETODO refactor this system so this ToggleClothing isnt even present
     /// </summary>
     private void ToggleClothing(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid attachedUid)
     {
@@ -373,10 +377,13 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (!CanToggleClothing(user, toggleable))
             return;
 
-        _appearance.SetData(toggleable, ToggleableVisuals.Enabled, GetAttachedToggleStatus(toggleable, comp) < ToggleableClothingAttachedStatus.PartlyToggled); //CARMINE
+        var toggleStatus = GetAttachedToggleStatus(toggleable, comp);
 
-        if (GetAttachedToggleStatus(toggleable, comp) == ToggleableClothingAttachedStatus.NoneToggled)
+        _appearance.SetData(toggleable, ToggleableVisuals.Enabled, toggleStatus < ToggleableClothingAttachedStatus.PartlyToggled); //CARMINE
+
+        if (toggleStatus == ToggleableClothingAttachedStatus.NoneToggled) //we are folding OUT
         {
+            _audioSystem.PlayPredicted(toggleable.Comp.UnfoldSound, toggleable, user); //CARMINE
             var foldTime = _timeToFoldBase; //carmine - we raise this by _timeToFoldDifference for each piece, so the first one is base time, the second one is base time + difference, etc, to get a cool staggered folding/unfolding effect
             foreach (var clothing in attachedClothings)
             {
@@ -393,8 +400,9 @@ public sealed class ToggleableClothingSystem : EntitySystem
                     return;
             }
         }
-        else
+        else //we are folding IN
         {
+            _audioSystem.PlayPredicted(toggleable.Comp.FoldSound, toggleable, user); //CARMINE
             foreach (var clothing in attachedClothings)
             {
                 if (!container!.Contains(clothing.Key))
