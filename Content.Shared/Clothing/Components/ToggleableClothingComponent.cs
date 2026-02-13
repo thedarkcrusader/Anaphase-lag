@@ -109,6 +109,10 @@ public sealed partial class ToggleableClothingComponent : Component
     /// </summary>
     [DataField]
     public SoundSpecifier? FoldSound;
+    [DataField]
+    public float FoldDoAfterTime = 2f; //time needed to fold/unfold each piece after the initial do-after is done
+    [DataField]
+    public float TimeToFoldPerPiece = 0.1f; //time needed to fold/unfold each piece after the initial do-after is done
 }
 
 [Serializable, NetSerializable]

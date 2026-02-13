@@ -54,6 +54,8 @@
   - type: ToggleableClothing
     unfoldSound: /Audio/_Carmine/Foldsuits/airbag.ogg
     foldSound: /Audio/_Carmine/Foldsuits/airbag_reversed.ogg
+    timeToFoldPerPiece: 0.1
+    foldDoAfterTime: 2
     requiredSlot: outerClothing
     blockUnequipWhenAttached: true
     replaceCurrentClothing: true

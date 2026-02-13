@@ -35,8 +35,6 @@ public sealed class ToggleableClothingSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!; //CARMINE
     [Dependency] private readonly SharedAudioSystem _audioSystem = default!; //CARMINE
 
-    private TimeSpan _timeToFold = TimeSpan.FromSeconds(0.1); //time needed to unfold each piece after the initial do-after is done
-
     public override void Initialize()
     {
         base.Initialize();
@@ -114,9 +112,9 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (comp.StripDelay == null)
             return;
 
-        var (time, stealth) = _strippable.GetStripTimeModifiers(user, wearer, toggleable, comp.StripDelay.Value);
+        var time = comp.FoldDoAfterTime;
 
-        var args = new DoAfterArgs(EntityManager, user, time, new ToggleClothingDoAfterEvent(), toggleable, wearer, toggleable)
+        var args = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(time), new ToggleClothingDoAfterEvent(), toggleable, wearer, toggleable)
         {
             BreakOnDamage = false, //carmine -> false
             BreakOnMove = false, //carmine -> false
@@ -126,8 +124,8 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (!_doAfter.TryStartDoAfter(args))
             return;
 
-        if (!stealth && user != wearer) //CARMINE - added user != wearer because we reuse this for self-toggling and we dont want it to pup up when ur doing it urself
-        {
+        if (user != wearer) //CARMINE - changed !stealth to user != wearer because we reuse this for self-toggling and we dont want it to pup up when ur doing it urself
+        {   //and also we dont care about stealth
             var popup = Loc.GetString("strippable-component-alert-owner-interact", ("user", Identity.Entity(user, EntityManager)), ("item", toggleable));
             _popupSystem.PopupEntity(popup, wearer, wearer, PopupType.Large);
         }
@@ -383,12 +381,12 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (toggleStatus == ToggleableClothingAttachedStatus.NoneToggled) //we are folding OUT
         {
             _audioSystem.PlayPredicted(toggleable.Comp.UnfoldSound, toggleable, user); //CARMINE
-            var foldTime = _timeToFold; //carmine - we raise this by _timeToFoldDifference for each piece, so the first one is base time, the second one is base time + difference, etc, to get a cool staggered folding/unfolding effect
+            var foldTime = toggleable.Comp.TimeToFoldPerPiece; //carmine - we raise this by _timeToFoldDifference for each piece, so the first one is base time, the second one is base time + difference, etc, to get a cool staggered folding/unfolding effect
             foreach (var clothing in attachedClothings)
             {
                 //EquipClothing(user, toggleable, clothing.Key, clothing.Value); //carmine
-                foldTime += _timeToFold; //carmine - increase fold time for next piece
-                var args = new DoAfterArgs(EntityManager, user, foldTime, new EquipClothingDoAfterEvent(clothing.Value, unfolding: true), toggleable, user, clothing.Key, toggleable)
+                foldTime += toggleable.Comp.TimeToFoldPerPiece; //carmine - increase fold time for next piece
+                var args = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(foldTime), new EquipClothingDoAfterEvent(clothing.Value, unfolding: true), toggleable, user, clothing.Key, toggleable)
                 {
                     BreakOnDamage = false,
                     BreakOnMove = false,
@@ -402,14 +400,14 @@ public sealed class ToggleableClothingSystem : EntitySystem
         else //we are folding IN
         {
             _audioSystem.PlayPredicted(toggleable.Comp.FoldSound, toggleable, user); //CARMINE
-            var foldTime = _timeToFold; //carmine - we raise this by _timeToFoldDifference for each piece, so the first one is base time, the second one is base time + difference, etc, to get a cool staggered folding/unfolding effect
+            var foldTime = toggleable.Comp.TimeToFoldPerPiece; //carmine - we raise this by _timeToFoldDifference for each piece, so the first one is base time, the second one is base time + difference, etc, to get a cool staggered folding/unfolding effect
             foreach (var clothing in attachedClothings)
             {
                 if (!container!.Contains(clothing.Key))
                 {
                     // UnequipClothing(user, toggleable, clothing.Key, clothing.Value); //carmine
-                    foldTime += _timeToFold; //carmine - increase fold time for next piece
-                    var args = new DoAfterArgs(EntityManager, user, foldTime, new EquipClothingDoAfterEvent(clothing.Value, unfolding: false), toggleable, user, clothing.Key, toggleable)
+                    foldTime += toggleable.Comp.TimeToFoldPerPiece; //carmine - increase fold time for next piece
+                    var args = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(foldTime), new EquipClothingDoAfterEvent(clothing.Value, unfolding: false), toggleable, user, clothing.Key, toggleable)
                     {
                         BreakOnDamage = false,
                         BreakOnMove = false,
