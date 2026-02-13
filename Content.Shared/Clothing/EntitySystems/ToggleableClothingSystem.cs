@@ -91,7 +91,8 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
         if (user == wearer)
         {
-            verb.Act = () => ToggleClothing(user, toggleable);
+            // verb.Act = () => ToggleClothing(user, toggleable);
+            verb.Act = () => StartDoAfter(user, toggleable, user); //CARMINE - do-after for equipping from rclick context menu
         }
         else
         {
@@ -112,15 +113,15 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
         var args = new DoAfterArgs(EntityManager, user, time, new ToggleClothingDoAfterEvent(), toggleable, wearer, toggleable)
         {
-            BreakOnDamage = true,
-            BreakOnMove = true,
+            BreakOnDamage = false, //carmine -> false
+            BreakOnMove = false, //carmine -> false
             DistanceThreshold = 2,
         };
 
         if (!_doAfter.TryStartDoAfter(args))
             return;
 
-        if (!stealth)
+        if (!stealth && user != wearer) //CARMINE - added user != wearer because we reuse this for self-toggling and we dont want it to pup up when ur doing it urself
         {
             var popup = Loc.GetString("strippable-component-alert-owner-interact", ("user", Identity.Entity(user, EntityManager)), ("item", toggleable));
             _popupSystem.PopupEntity(popup, wearer, wearer, PopupType.Large);
@@ -326,11 +327,13 @@ public sealed class ToggleableClothingSystem : EntitySystem
         // If clothing have only one attached clothing (like helmets) action will just toggle it
         // If it have more attached clothings, it'll open radial menu
         if (comp.ClothingUids.Count == 1)
-            ToggleClothing(args.Performer, toggleable, comp.ClothingUids.First().Key);
+            //ToggleClothing(args.Performer, toggleable, comp.ClothingUids.First().Key);
+            StartDoAfter(args.Performer, toggleable, args.Performer); //CARMINE - we want to have the doafter for when ur self-using for balance reasons
         else if (toggleable.Comp.UseRadialMenu)
             _uiSystem.OpenUi(toggleable.Owner, ToggleClothingUiKey.Key, args.Performer);
         else
-            ToggleClothing(args.Performer, toggleable);
+            //ToggleClothing(args.Performer, toggleable);
+            StartDoAfter(args.Performer, toggleable, args.Performer); //CARMINE - we want to have the doafter for when ur self-using for balance reasons
     }
 
     /// <summary>
