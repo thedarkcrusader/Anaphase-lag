@@ -231,8 +231,8 @@
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/standard.rsi
     layers:
-    - state: chestplate
-    - state: chestplate-sealed
+    - state: icon
+    - state: icon-unfolded
       visible: false
       map: [ "sealed" ]
   - type: Clothing

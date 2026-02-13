@@ -9,12 +9,10 @@
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/standard.rsi
     layers:
-    - state: chestplate
+    - state: icon
       visible: true
-      map: [ "untoggledLayer" ]
-    - state: chestplate-sealed
+    - state: icon-unfolded
       visible: false
-      map: [ "toggledLayer" ]
   - type: Clothing
     equipSound: /Audio/Mecha/mechmove03.ogg
     unequipSound: /Audio/Mecha/mechmove03.ogg
@@ -62,12 +60,9 @@
       gloves: ClothingModsuitGauntletsStandard
       shoes: ClothingModsuitBootsStandard
   - type: DoAfter
-  - type: GenericVisualizer
-    visuals:
-      enum.ToggleableClothingVisuals.State:
-        toggledLayer:
-          True: {visible: true}
-          False: {visible: false}
-        untoggledLayer:
-          True: {visible: false}
-          False: {visible: true}
+  - type: ToggleableVisuals
+    spriteLayer: light #CARMINETODO this is probably wrong
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-unfolded
+

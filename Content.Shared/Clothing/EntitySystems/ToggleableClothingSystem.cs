@@ -7,6 +7,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Popups;
 using Content.Shared.Strip;
+using Content.Shared.Toggleable;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
@@ -365,7 +366,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (!CanToggleClothing(user, toggleable))
             return;
 
-        _appearance.SetData(toggleable, ToggleableClothingVisuals.State, GetAttachedToggleStatus(toggleable, comp) >= ToggleableClothingAttachedStatus.PartlyToggled); //CARMINE 
+        _appearance.SetData(toggleable, ToggleableVisuals.Enabled, GetAttachedToggleStatus(toggleable, comp) < ToggleableClothingAttachedStatus.PartlyToggled); //CARMINE
 
         if (GetAttachedToggleStatus(toggleable, comp) == ToggleableClothingAttachedStatus.NoneToggled)
         {
@@ -594,13 +595,4 @@ public enum ToggleableClothingAttachedStatus : byte
     NoneToggled,
     PartlyToggled,
     AllToggled
-}
-
-/// <summary>
-/// CARMINE: used for foldsuits to change the control unit's sprite when it folds out/in
-/// </summary>
-[Serializable, NetSerializable]
-public enum ToggleableClothingVisuals : byte
-{
-    State
 }
