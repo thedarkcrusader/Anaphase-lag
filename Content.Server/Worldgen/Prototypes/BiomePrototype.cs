@@ -9,7 +9,7 @@ namespace Content.Server.Worldgen.Prototypes;
 ///     This is a prototype for biome selection, allowing the component list of a chunk to be amended based on the output
 ///     of noise channels at that location.
 /// </summary>
-[Prototype("spaceBiome")]
+[Prototype("worldgenSpaceBiome")]
 public sealed partial class BiomePrototype : IPrototype, IInheritingPrototype
 {
     /// <inheritdoc />
