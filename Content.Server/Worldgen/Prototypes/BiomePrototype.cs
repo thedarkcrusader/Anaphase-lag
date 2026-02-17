@@ -44,6 +44,36 @@ public sealed partial class BiomePrototype : IPrototype, IInheritingPrototype
     [AlwaysPushInheritance]
     public ComponentRegistry ChunkComponents = new();
 
+    // Frontier: distances begin
+    /// <summary>
+    ///     The valid range of biome coordinate lengths (3000, 4000) => 5000
+    ///     Chunks with center points within this range may be generated with this biome.
+    /// </summary>
+    [ViewVariables]
+    private Vector2? _distanceRange;
+
+    /// <summary>
+    ///     Accessor for range
+    /// </summary>
+    [DataField]
+    public Vector2? DistanceRange
+    {
+        get { return _distanceRange; }
+        private set
+        {
+            _distanceRange = value;
+
+            if (value == null)
+                DistanceRangeSquared = null;
+            else
+                DistanceRangeSquared = value * value;
+        }
+    }
+
+    [ViewVariables]
+    public Vector2? DistanceRangeSquared { get; private set; }
+    // Frontier: distances end
+
     //TODO: Get someone to make this a method on componentregistry that does it Correctly.
     /// <summary>
     ///     Applies the worldgen config to the given target (presumably a map.)

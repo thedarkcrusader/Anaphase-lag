@@ -293,6 +293,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         DrawBacking(handle);
         DrawCircles(handle);
+        DrawZoneCircles(handle); // Corvax-Frontier-Zones
 
         // No data
         if (_coordinates == null || _rotation == null)
@@ -879,4 +880,24 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
             }
         }
     }
+    // Rat-start
+    private void DrawZoneCircles(DrawingHandleScreen handle)
+    {
+        if (_coordinates == null)
+            return;
+
+        var worldCenter = new MapCoordinates(Vector2.Zero, _transform.ToMapCoordinates(_coordinates.Value).MapId);
+        var currentPos = _transform.ToMapCoordinates(_coordinates.Value);
+
+        var offsetFromCenter = worldCenter.Position - currentPos.Position;
+
+        var radarCenterPos = MidPointVector + offsetFromCenter * MinimapScale;
+        radarCenterPos.Y = Height - radarCenterPos.Y;
+
+        handle.DrawCircle(radarCenterPos, 650 * MinimapScale, new Color(255, 0, 0, 50), false);
+
+        handle.DrawCircle(radarCenterPos, 3950 * MinimapScale, new Color(0, 255, 0, 50), false);
+        handle.DrawCircle(radarCenterPos, 4350 * MinimapScale, new Color(0, 255, 0, 50), false);
+    }
+    // Rat-end
 }
