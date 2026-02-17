@@ -24,10 +24,10 @@
 - type: worldgenSpaceBiome
   id: DebugTestAsteroidsB
   priority: 9000
-  minX: 2
-  maxX: 1
-  minY: 2
-  maxY: 1
+  minX: 1
+  maxX: 2
+  minY: 1
+  maxY: 2
   noiseRanges: {}
   chunkComponents:
   - type: DebrisFeaturePlacerController
