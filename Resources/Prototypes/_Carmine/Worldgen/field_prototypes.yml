@@ -19,3 +19,4 @@
       prob: 0.7
     - id: AsteroidDebrisLarger
       prob: 0.4
+  - type: PointSetDistanceCarver #this must be on all biomes for WorldGenDistanceCarver to appropriately carve out asteroids
