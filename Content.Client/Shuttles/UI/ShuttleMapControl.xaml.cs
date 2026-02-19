@@ -568,13 +568,10 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         //
 
         var biomeProtos = _prototypeManager.EnumeratePrototypes<SpaceBiomePrototype>();
-        //Logger.Info("---------BEGINNING BIOME HANDLING--------");
         foreach (var biome in biomeProtos) //TODO: cache triangles on mapload instead of doing it every frame
         {
-            //Logger.Info("BIOME BEING HANDLED: "+ biome.ID.ToString());
             if (biome.VertexCoordinates.Count == 0) //if the biome has no coords then we don't bother doing anything
                 continue;
-            //Logger.Info("VERTEXES: "+ biome.VertexCoordinates.Count.ToString());
             var flattenedCoords = new float[biome.VertexCoordinates.Count * 2];
             int i = 0;
             foreach (var coordPair in biome.VertexCoordinates)
@@ -584,8 +581,6 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 flattenedCoords[i * 2 + 1] = coordPair.Y;
                 i++;
             }
-            //Logger.Info("FLATTENED COORDS COUNT: " + i);
-            //Logger.Info("FLATTENED COORDS: " + flattenedCoords.ToString());
             // Get triangle indices from earcut
             var indices = Earcut.Tessellate(flattenedCoords.Select(f => (double)f).ToList(), []);   //this is in format like [ 1 0 2 2 2 4 1 2 3 ]
                                                                                                     //that is the indices of the POINTS forming a triangle. 1 0 2 | 0 2 3 | 1 2 3 being
@@ -595,66 +590,20 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                                                                                                     // 1st 2nd 3rd points - triangle 3
                                                                                                     // this example isnt a valid triangle set but you get the idea
 
-            // from the top info, convert indices back to a list of coordinates / vertices that TriangleList wants.
-            //Logger.Info("TRIANGLE COORDS COUNT: " + indices.Count.ToString());
-            //Logger.Info("TRIANGLE COORDS: " + indices.ToString());
+            // from the top info, convert indices back to a list of coordinates / vertices that TriangleList wants + do the matrix stuff to it
             var triangleVerts = new Vector2[indices.Count];
             for (i = 0; i < indices.Count; i++)
             {
                 int idx = indices[i];
-                // triangleVerts[i] = ScalePosition(Vector2.Transform(new Vector2
-                //                                         (
-                //                                         flattenedCoords[idx * 2] * MinimapScale,
-                //                                         flattenedCoords[idx * 2 + 1] * MinimapScale
-                //                                         ),
-                //                                         matty)).Floored();
                 var temp_pos = Vector2.Transform(new Vector2(flattenedCoords[idx * 2], flattenedCoords[idx * 2 + 1]), matty);
                 temp_pos = temp_pos with { Y = -temp_pos.Y };
                 var temp_pos_ui = ScalePosition(temp_pos);
                 triangleVerts[i] = temp_pos_ui;
-
-
-                /*
-                gridPos = Maps.GetGridPosition((gridUid, gridPhysics), gridPos, gridRot);
-
-                var gridRelativePos = Vector2.Transform(gridPos, matty);
-                gridRelativePos = gridRelativePos with { Y = -gridRelativePos.Y };
-                var gridUiPos = ScalePosition(gridRelativePos);
-
-                var range = _shuttles.GetFTLRange(gridUid);
-                range *= MinimapScale;
-                handle.DrawCircle(gridUiPos, range, Color.Gold, filled: false);
-                */
-                // transform isnt being handled correctly
-                //but the tirangulation alg works
-                // need to do:
-                // MINIMAP ZOOM (kinda works but wrong scale)
-                // X COORD PANNING (looks fine)
-                // Y COORD PANNING (goes too fast & inverted?)
-                // DOUBLE CHECK ITS LINED UP PROPERLY WITH YAML
             }
 
             Color biomeColor = biome.BiomeColor.WithAlpha(biome.BiomeAlpha);
             handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, triangleVerts, biomeColor);
         }
-
-        Logger.Info("---------ENDING BIOME HANDLING--------");
-
-
-        // var sourceEnumerator = _entManager.EntityQueryEnumerator<SpaceBiomeSourceComponent>();
-        // while (sourceEnumerator.MoveNext(out var uid, out var source)) //grab all the sources
-        // {
-        //     if (EntManager.TryGetComponent<TransformComponent>(uid, out var sourceXform) &&
-        //         _prototypeManager.TryIndex<SpaceBiomePrototype>(source.Id, out var biomePrototype)) //this should always have a transform comp
-        //     {
-        //         var biomeColor = biomePrototype.BiomeColor.WithAlpha(0.1f);
-        //         var position = _xformSystem.GetWorldPosition(sourceXform);
-        //         var range = source.SwapDistance ?? 1;
-
-        //         handle.DrawCircle(position, range/10, biomeColor, true);
-
-        //     }
-        // }
 
         // Draw the coordinates
         var mapOffset = MidPointVector;
