@@ -3,7 +3,7 @@ using System.Collections.Generic;
 #nullable disable //just trust me bro
 
 // taken from https://github.com/oberbichler/earcut.net
-namespace EarcutNet
+namespace Content.Client.EarcutNet
 {
     public class Earcut
     {
