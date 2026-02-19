@@ -90,6 +90,9 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     private readonly Dictionary<Color, List<(Vector2, string, bool)>> _strings = new();
     private readonly List<ShuttleExclusionObject> _viewportExclusions = new();
 
+    // CARMINE: for biome vertexes, cache the result of the earcut triangulation calculation in this so we don't do it per-frame. vertex data dont change midgame
+    Dictionary<string, List<int>> _biomeTriangulationCache = new();
+
     public ShuttleMapControl() : base(256f, 4096f, 512f)
     {
         RobustXamlLoader.Load(this);
@@ -568,7 +571,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         //
 
         var biomeProtos = _prototypeManager.EnumeratePrototypes<SpaceBiomePrototype>();
-        foreach (var biome in biomeProtos) //TODO: cache triangles on mapload instead of doing it every frame
+        foreach (var biome in biomeProtos)
         {
             if (biome.VertexCoordinates.Count == 0) //if the biome has no coords then we don't bother doing anything
                 continue;
@@ -582,19 +585,21 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 i++;
             }
             // Get triangle indices from earcut
-            var indices = Earcut.Tessellate(flattenedCoords.Select(f => (double)f).ToList(), []);   //this is in format like [ 1 0 2 2 2 4 1 2 3 ]
-                                                                                                    //that is the indices of the POINTS forming a triangle. 1 0 2 | 0 2 3 | 1 2 3 being
-                                                                                                    //3 triangles.
-                                                                                                    // 1st 0nd 2nd points - triangle 1
-                                                                                                    // 0nd 2nd 3rd points - triangle 2
-                                                                                                    // 1st 2nd 3rd points - triangle 3
-                                                                                                    // this example isnt a valid triangle set but you get the idea
+            if (!_biomeTriangulationCache.TryGetValue(biome.ID, out List<int>? cached)) //if we cached the tesselation result, don't calculate it again
+                _biomeTriangulationCache[biome.ID] = Earcut.Tessellate(flattenedCoords.Select(f => (double)f).ToList(), []);    //this is in format like [ 1 0 2 2 2 4 1 2 3 ]
+                                                                                                                                //that is the indices of the POINTS forming a triangle. 1 0 2 | 0 2 3 | 1 2 3 being
+                                                                                                                                //3 triangles.
+                                                                                                                                // 1st 0nd 2nd points - triangle 1
+                                                                                                                                // 0nd 2nd 3rd points - triangle 2
+                                                                                                                                // 1st 2nd 3rd points - triangle 3
+                                                                                                                                // this example isnt a valid triangle set but you get the idea
+
 
             // from the top info, convert indices back to a list of coordinates / vertices that TriangleList wants + do the matrix stuff to it
-            var triangleVerts = new Vector2[indices.Count];
-            for (i = 0; i < indices.Count; i++)
+            var triangleVerts = new Vector2[_biomeTriangulationCache[biome.ID].Count];
+            for (i = 0; i < _biomeTriangulationCache[biome.ID].Count; i++)
             {
-                int idx = indices[i];
+                int idx = _biomeTriangulationCache[biome.ID][i];
                 var temp_pos = Vector2.Transform(new Vector2(flattenedCoords[idx * 2], flattenedCoords[idx * 2 + 1]), matty);
                 temp_pos = temp_pos with { Y = -temp_pos.Y };
                 var temp_pos_ui = ScalePosition(temp_pos);
