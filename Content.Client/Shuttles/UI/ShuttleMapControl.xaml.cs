@@ -602,9 +602,18 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             for (i = 0; i < indices.Count; i++)
             {
                 int idx = indices[i];
-                triangleVerts[i] = Vector2.Transform(new Vector2(flattenedCoords[idx * 2], flattenedCoords[idx * 2 + 1]), matty);
+                triangleVerts[i] = ScalePosition(Vector2.Transform(new Vector2
+                                                        (
+                                                        flattenedCoords[idx * 2] * MinimapScale,
+                                                        flattenedCoords[idx * 2 + 1] * MinimapScale
+                                                        ),
+                                                        matty)).Floored();
                 // need to do transform here to apply the map matrix
                 // TODO: handle zooming in/out and panning (?)
+                // ok the matrix is being applied
+                // Y coord is flipped, goes up when it should go down
+                // X coord looks fine
+                // ` doesn't work at all. there's something i'm not getting
             }
 
             Color biomeColor = biome.BiomeColor.WithAlpha(biome.BiomeAlpha);
