@@ -580,7 +580,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             foreach (var coordPair in biome.VertexCoordinates)
             {
                 // Flatten markers into the [x0,y0, x1,y1, ...] format earcut expects
-                flattenedCoords[i * 2]     = coordPair.X;
+                flattenedCoords[i * 2] = coordPair.X;
                 flattenedCoords[i * 2 + 1] = coordPair.Y;
                 i++;
             }
