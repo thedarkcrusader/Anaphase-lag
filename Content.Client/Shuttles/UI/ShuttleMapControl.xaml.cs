@@ -568,12 +568,13 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         //
 
         var biomeProtos = _prototypeManager.EnumeratePrototypes<SpaceBiomePrototype>();
-
+        Logger.Info("---------BEGINNING BIOME HANDLING--------");
         foreach (var biome in biomeProtos) //TODO: cache triangles on mapload instead of doing it every frame
         {
+            Logger.Info("BIOME BEING HANDLED: "+ biome.ID.ToString());
             if (biome.VertexCoordinates.Count == 0) //if the biome has no coords then we don't bother doing anything
-                return;
-
+                continue;
+            Logger.Info("VERTEXES: "+ biome.VertexCoordinates.Count.ToString());
             var flattenedCoords = new float[biome.VertexCoordinates.Count * 2];
             int i = 0;
             foreach (var coordPair in biome.VertexCoordinates)
@@ -583,7 +584,8 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 flattenedCoords[i * 2 + 1] = coordPair.Y;
                 i++;
             }
-
+            Logger.Info("FLATTENED COORDS COUNT: " + i);
+            Logger.Info("FLATTENED COORDS: " + flattenedCoords.ToString());
             // Get triangle indices from earcut
             var indices = Earcut.Tessellate(flattenedCoords.Select(f => (double)f).ToList(), []);   //this is in format like [ 1 0 2 2 2 4 1 2 3 ]
                                                                 //that is the indices of the POINTS forming a triangle. 1 0 2 | 0 2 3 | 1 2 3 being
@@ -594,6 +596,8 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                                                                 // this example isnt a valid triangle set but you get the idea
 
             // from the top info, convert indices back to a list of coordinates / vertices that TriangleList wants.
+            Logger.Info("TRIANGLE COORDS COUNT: " + indices.Count.ToString());
+            Logger.Info("TRIANGLE COORDS: " + indices.ToString());
             var triangleVerts = new Vector2[indices.Count];
             for (i = 0; i < indices.Count; i++)
             {
@@ -606,7 +610,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                                                                                                     // just to verify that it works
         }
 
-
+        Logger.Info("---------ENDING BIOME HANDLING--------");
 
 
         // var sourceEnumerator = _entManager.EntityQueryEnumerator<SpaceBiomeSourceComponent>();
