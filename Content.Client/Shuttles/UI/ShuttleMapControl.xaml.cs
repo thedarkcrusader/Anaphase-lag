@@ -25,6 +25,7 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Robust.Shared.Random;
 
 namespace Content.Client.Shuttles.UI;
 
@@ -36,6 +37,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IEntityManager _entManager = default!; // Frontier
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!; //carmine
+    [Dependency] private readonly IRobustRandom _random = default!; //carmine
     private readonly DetectionSystem _detection; // Mono
     private readonly ShuttleSystem _shuttles;
     private readonly SharedTransformSystem _xformSystem;
@@ -95,6 +97,9 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     // flatCoords -> flattened coordinates obtained from the biome's vertex coordinate vector2 YAML
     // triangles -> indices of triangles in flatCoords, obtained from Earcut.Tesselate.
     Dictionary<string, (float[] flatCoords, List<int> triangles)> _biomeTriangulationCache = new();
+
+    // CARMINE: determines amount of wiggle for biome edges
+    private const float WiggleAmount = 10f;
 
     public ShuttleMapControl() : base(256f, 4096f, 512f)
     {
@@ -613,23 +618,40 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             for (int j = 0; j < tesselationResult.Count; j++)
             {
                 int idx = tesselationResult[j];
-                var temp_pos = Vector2.Transform(new Vector2(flattenedCoords[idx * 2], flattenedCoords[idx * 2 + 1]), matty);
-                temp_pos = temp_pos with { Y = -temp_pos.Y };
-                var temp_pos_ui = ScalePosition(temp_pos);
-                triangleVerts[j] = temp_pos_ui;
+                var triangle_pos = ApplyMatrixForMinimap(new Vector2(
+                                                        flattenedCoords[idx * 2],
+                                                        flattenedCoords[idx * 2 + 1]),
+                                                        matty);
+                triangleVerts[j] = triangle_pos;
             }
+
+            var wiggledBorder = new List<Vector2>();
+            foreach (var coordPair in biome.VertexCoordinates)
+            {
+                // Flatten markers into the [x0,y0, x1,y1, ...] format earcut expects
+                wiggledBorder.Add(
+                    ApplyMatrixForMinimap(
+                        new Vector2(
+                        coordPair.X + _random.NextFloat(-WiggleAmount / 2, WiggleAmount / 2),
+                        coordPair.Y + _random.NextFloat(-WiggleAmount / 2, WiggleAmount / 2)
+                        ), matty));
+            }
+            // wiggledBorder.Add( //for some reason it doesn't render the "last" line so we add this manually to render it
+            //         ApplyMatrixForMinimap(
+            //             new Vector2(
+            //             biome.VertexCoordinates.Last().X + _random.NextFloat(-WiggleAmount / 2, WiggleAmount / 2),
+            //             biome.VertexCoordinates.Last().Y + _random.NextFloat(-WiggleAmount / 2, WiggleAmount / 2)
+            //             ), matty));
 
             Color biomeColor = biome.BiomeColor.WithAlpha(biome.BiomeAlpha);
 
             //getting pos for drawing title of biome
             if (biome.TitleCoordinates != null)
             {
-                var temp_pos = Vector2.Transform((Vector2)biome.TitleCoordinates, matty);
-                temp_pos = temp_pos with { Y = -temp_pos.Y };
-                var title_pos = ScalePosition(temp_pos);
+                var title_pos = ApplyMatrixForMinimap((Vector2)biome.TitleCoordinates, matty);
                 handle.DrawString(_font, title_pos, biome.Name, biomeColor.WithAlpha(1f));
             }
-            handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, triangleVerts, biomeColor.WithAlpha(1f)); //draw outside line. this also draws the triangles inside but i think that looks badass .2 | 2026
+            handle.DrawPrimitives(DrawPrimitiveTopology.LineLoop, wiggledBorder, biomeColor.WithAlpha(1f)); //draw outside line. this also draws the triangles inside but i think that looks badass .2 | 2026
             handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, triangleVerts, biomeColor); //draw inside filling
         }
 
@@ -801,5 +823,18 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var dimensions = handle.GetDimensions(font, text, 1f);
         var position = new Vector2(margin, PixelHeight - dimensions.Y - margin);
         handle.DrawString(font, position, text, color);
+    }
+
+    /// <summary>
+    /// helper function to flip Y, apply matrix, and scale it for displaying coords on map screen. keeps code a little cleaner
+    /// </summary>
+    /// <param name="inputVector"></param>
+    /// <param name="matrix"></param>
+    private Vector2 ApplyMatrixForMinimap(Vector2 inputVector, Matrix3x2 matrix)
+    {
+        var temp_pos = Vector2.Transform(inputVector, matrix);
+        temp_pos = temp_pos with { Y = -temp_pos.Y };
+        var final_pos = ScalePosition(temp_pos);
+        return final_pos;
     }
 }
