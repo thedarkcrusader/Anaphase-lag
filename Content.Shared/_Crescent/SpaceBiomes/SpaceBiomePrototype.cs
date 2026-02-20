@@ -21,4 +21,6 @@ public sealed class SpaceBiomePrototype : IPrototype
     public float BiomeAlpha = 0.1f;
     [DataField(required: false)]
     public List<Vector2> VertexCoordinates = new List<Vector2>();
+    [DataField(required: false)]
+    public Vector2? TitleCoordinates;
 }

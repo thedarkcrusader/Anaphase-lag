@@ -620,7 +620,17 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             }
 
             Color biomeColor = biome.BiomeColor.WithAlpha(biome.BiomeAlpha);
-            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, triangleVerts, biomeColor);
+
+            //getting pos for drawing title of biome
+            if (biome.TitleCoordinates != null)
+            {
+                var temp_pos = Vector2.Transform((Vector2)biome.TitleCoordinates, matty);
+                temp_pos = temp_pos with { Y = -temp_pos.Y };
+                var title_pos = ScalePosition(temp_pos);
+                handle.DrawString(_font, title_pos, biome.Name, biomeColor.WithAlpha(1f));
+            }
+            handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, triangleVerts, biomeColor.WithAlpha(1f)); //draw outside line. this also draws the triangles inside but i think that looks badass .2 | 2026
+            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, triangleVerts, biomeColor); //draw inside filling
         }
 
         // Draw the coordinates
