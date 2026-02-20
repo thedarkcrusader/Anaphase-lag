@@ -25,44 +25,65 @@
 - type: ambientSpaceBiome
   id: BiomeFarReachesII
   name: Far Reaches II
-  description: "There's nothing this far out anymore. Or that's what you would find yourself wishing."
+  description: "wiggly"
+  biomeColor: Yellow
+  vertexCoordinates: #debug lightning
+    - 0, 400
+    - 150, 400
+    - 150, 250
+    - 0, 250
+    - -50, 250
+    - 100, 150
+    - 0, 150
+    - -100, 150
+    - -150, 0
 
 - type: ambientSpaceBiome
   id: BiomeFarReachesI
   name: Far Reaches I
-  description: "You feel like the asteroids are moving even while you aren't. Or watching you. Or both."
+  description: "hexagon"
+  biomeColor: Red
+  vertexCoordinates: #debug hexagon
+    - -150, 0
+    - -50,  0
+    - 0,    -100
+    - 0,    -200
+    - -50,  -300
+    - -150, -300
+    - -200, -200
+    - -200, -100
 
-# #actual biomes
-# - type: ambientSpaceBiome
-#   id: BiomeOuterRing
-#   name: Outer Ring
-#   description: "Far from radio range. Far from help. The stars here are dimmer."
-#   biomeColor: White
-#   vertexCoordinates: #debug pentagon
-#     - 100, 300
-#     - 385.3, 92.7
-#     - 276.3, -242.7
-#     - -76.3, -242.7
-#     - -185.3, 92.7
+#actual biomes
+- type: ambientSpaceBiome
+  id: BiomeOuterRing
+  name: Outer Ring
+  description: "Far from radio range. Far from help. The stars here are dimmer."
+  biomeColor: White
+  vertexCoordinates: #debug square
+    - 0, 0
+    - 0, 100
+    - 100, 100
+    - 100, 0
 
 
-# - type: ambientSpaceBiome
-#   id: BiomeMiddleRing
-#   name: Middle Ring
-#   description: "Stellar outskirts, often crawling with riches and danger."
-#   biomeColor: Gold
-#   vertexCoordinates: #debug square
-#     - -300, -200
-#     - -300, 200
-#     - 100, 200
-#     - 100, -200
+- type: ambientSpaceBiome
+  id: BiomeMiddleRing
+  name: Middle Ring
+  description: "Stellar outskirts, often crawling with riches and danger."
+  biomeColor: Gold
+  vertexCoordinates: #debug square
+    - 100, 0
+    - 100, 100
+    - 200, 100
+    - 200, 0
 
 - type: ambientSpaceBiome
   id: BiomeInnerRing
   name: Inner Ring
   description: "Civilised space. The constellations seen from here are burned into your memory."
   biomeColor: Blue
-  vertexCoordinates: #debug triangle
-    - -100, -200
-    - 100, -200
-    - 0, 0
+  vertexCoordinates: #debug square
+    - 200, 0
+    - 200, 100
+    - 300, 100
+    - 300, 0
