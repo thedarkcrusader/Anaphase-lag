@@ -30,12 +30,6 @@ public sealed class SpaceBiomeSystem : EntitySystem
     private ProtoId<SpaceBiomePrototype>? _cachedBiomeProto;
     private EntityUid? _cachedGrid;
     private EntityUid? _cachedMap;
-    // CARMINE: for biome vertexes, cache the result of the earcut triangulation calculation in this so we don't do it per-frame. vertex data dont change midgame
-    // string = biomeID
-    // flatCoords -> flattened coordinates obtained from the biome's vertex coordinate vector2 YAML
-    // triangles -> indices of triangles in flatCoords, obtained from Earcut.Tesselate.
-    Dictionary<string, (float[] flatCoords, List<int> triangles)> _biomeTriangulationCache = new();
-
 
     public override void Initialize()
     {
@@ -82,44 +76,8 @@ public sealed class SpaceBiomeSystem : EntitySystem
         {
             if (biome.VertexCoordinates.Count == 0) //if the biome has no coords then we don't bother doing anything
                 continue;
-            var flattenedCoords = new float[biome.VertexCoordinates.Count * 2];
-            var tesselationResult = new List<int>();
-            // Get triangle indices from earcut
-            // in ShuttleMapControl.xaml.cs we cache the triangulation result, because the actual coordinates we want
-            // are UI coordinates and those need to be live calculated (cuz transform + scalePosition)
-            // we also cache flattenedCoords, even if it's not much to calculate we might as well
-            if (!_biomeTriangulationCache.TryGetValue(biome.ID, out var cached)) //if we haven't previously calculated flattenedCoords & tesselation result, do it & cache
-            {
-                int i = 0;
-                foreach (var coordPair in biome.VertexCoordinates)
-                {
-                    // Flatten markers into the [x0,y0, x1,y1, ...] format earcut expects
-                    flattenedCoords[i * 2] = coordPair.X;
-                    flattenedCoords[i * 2 + 1] = coordPair.Y;
-                    i++;
-                }
-                tesselationResult = Earcut.Tessellate(flattenedCoords.Select(f => (double)f).ToList(), []);
-                _biomeTriangulationCache[biome.ID] = (flattenedCoords, tesselationResult);  //tesselationResult: this is in format like [ 1 0 2 2 2 4 1 2 3 ]
-                                                                                            //that is the indices of the POINTS forming a triangle. 1 0 2 | 0 2 3 | 1 2 3 being
-                                                                                            //3 triangles.
-                                                                                            // 1st 0nd 2nd points - triangle 1
-                                                                                            // 0nd 2nd 3rd points - triangle 2
-                                                                                            // 1st 2nd 3rd points - triangle 3
-                                                                                            // this example isnt a valid triangle set but you get the idea
-            }
-            else
-            {
-                flattenedCoords = cached.flatCoords;
-                tesselationResult = cached.triangles;
-            }
-            // from the top info, convert indices back to a list of coordinates / vertices that TriangleList wants + do the matrix stuff to it
-            var triangleVerts = new Vector2[tesselationResult.Count];
-            for (int j = 0; j < tesselationResult.Count; j++)
-            {
-                int idx = tesselationResult[j];
-                triangleVerts[j] = new Vector2(flattenedCoords[idx * 2], flattenedCoords[idx * 2 + 1]);
-            }
-            if (PointInPolygon(new Vector2(ourCoord.X, ourCoord.Y), triangleVerts.ToList()))
+
+            if (PointInPolygon(new Vector2(ourCoord.X, ourCoord.Y), biome.VertexCoordinates))
             {
                 newBiomeProto = biome.ID;
             }

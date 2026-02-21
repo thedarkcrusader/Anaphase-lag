@@ -32,8 +32,6 @@ public sealed class ParallaxOverlay : Overlay
 
     private TimeSpan _lastUpdate = TimeSpan.Zero;
 
-    public static readonly ProtoId<ParallaxPrototype> TestProto = "Sky";
-
     public ParallaxOverlay()
     {
         ZIndex = ParallaxSystem.ParallaxZIndex;
@@ -75,24 +73,18 @@ public sealed class ParallaxOverlay : Overlay
 
         float alpha = parallax.IsSwapping ? parallax.SwapTimer / parallax.SwapDuration : 1f;
         // _manager.LoadParallaxByName(parallax.Parallax); //its not this
-        DrawLayers(args, _parallax.GetParallaxLayers(
-            parallax.Parallax
-            //TestProto
-            //ParallaxSystem.Fallback
-            ),
-            //alpha
-            1f);
-        // if (parallax.IsSwapping)
-        // {
-        //     DrawLayers(args, _parallax.GetParallaxLayers(parallax.SwappedParallax!), 1f - alpha);
-        //     parallax.SwapTimer += deltaTime;
+        DrawLayers(args, _parallax.GetParallaxLayers(parallax.Parallax), alpha);
+        if (parallax.IsSwapping)
+        {
+            DrawLayers(args, _parallax.GetParallaxLayers(parallax.SwappedParallax!), 1f - alpha);
+            parallax.SwapTimer += deltaTime;
 
-        //     if (parallax.SwapTimer > parallax.SwapDuration)
-        //     {
-        //         parallax.SwappedParallax = null;
-        //         parallax.SwapTimer = parallax.SwapDuration = 0;
-        //     }
-        // }
+            if (parallax.SwapTimer > parallax.SwapDuration)
+            {
+                parallax.SwappedParallax = null;
+                parallax.SwapTimer = parallax.SwapDuration = 0;
+            }
+        }
     }
 
     private void DrawLayers(OverlayDrawArgs args, ParallaxLayerPrepared[] layers, float alpha)
