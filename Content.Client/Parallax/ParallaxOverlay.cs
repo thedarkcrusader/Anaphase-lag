@@ -1,9 +1,13 @@
 using System.Numerics;
+using Content.Client._Carmine.Parallax;
+using Content.Client.Parallax.Data;
 using Content.Client.Parallax.Managers;
 using Content.Shared.CCVar;
+using Content.Shared.Parallax;
 using Content.Shared.Parallax.Biomes;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
@@ -14,27 +18,33 @@ namespace Content.Client.Parallax;
 
 public sealed class ParallaxOverlay : Overlay
 {
+    [Dependency] private readonly IPlayerManager _playerManager = default!;
     [Dependency] private readonly IEntityManager _entManager = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IParallaxManager _manager = default!;
-    private readonly SharedMapSystem _mapSystem;
     private readonly ParallaxSystem _parallax;
+    private readonly MapSystem _map;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
+
+    private TimeSpan _lastUpdate = TimeSpan.Zero;
+
+    public static readonly ProtoId<ParallaxPrototype> TestProto = "Sky";
 
     public ParallaxOverlay()
     {
         ZIndex = ParallaxSystem.ParallaxZIndex;
         IoCManager.InjectDependencies(this);
-        _mapSystem = _entManager.System<SharedMapSystem>();
         _parallax = _entManager.System<ParallaxSystem>();
+        _map = _entManager.System<MapSystem>();
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (args.MapId == MapId.Nullspace || _entManager.HasComponent<BiomeComponent>(_mapSystem.GetMapOrInvalid(args.MapId)))
+        if (args.MapId == MapId.Nullspace || _entManager.HasComponent<BiomeComponent>(_mapManager.GetMapEntityId(args.MapId)))
             return false;
 
         return true;
@@ -42,20 +52,60 @@ public sealed class ParallaxOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (args.MapId == MapId.Nullspace)
+        TimeSpan lastUpdate = _lastUpdate == TimeSpan.Zero ? _timing.CurTime : _lastUpdate;
+        float deltaTime = (float) (_timing.CurTime - lastUpdate).TotalSeconds;
+        _lastUpdate = _timing.CurTime;
+
+        if (args.MapId == MapId.Nullspace || !_map.TryGetMap(args.MapId, out var mapUid))
             return;
 
         if (!_configurationManager.GetCVar(CCVars.ParallaxEnabled))
             return;
 
+        SpaceBiomeParallaxComponent? parallax = _entManager.GetComponentOrNull<SpaceBiomeParallaxComponent>(_playerManager.LocalEntity);
+        //parallax ??= _entManager.GetComponentOrNull<ParallaxComponent>(mapUid);
+
+        if (parallax == null)
+        {
+            Logger.Info("No parallax component found for player or map, drawing fallback parallax.");
+            DrawLayers(args, _parallax.GetParallaxLayers(ParallaxSystem.Fallback), 1);
+            return;
+        }
+        //Logger.Info("Drawing parallax with parallax field: " + parallax.Parallax.ToString());
+
+        float alpha = parallax.IsSwapping ? parallax.SwapTimer / parallax.SwapDuration : 1f;
+        // _manager.LoadParallaxByName(parallax.Parallax); //its not this
+        DrawLayers(args, _parallax.GetParallaxLayers(
+            parallax.Parallax
+            //TestProto
+            //ParallaxSystem.Fallback
+            ),
+            //alpha
+            1f);
+        // if (parallax.IsSwapping)
+        // {
+        //     DrawLayers(args, _parallax.GetParallaxLayers(parallax.SwappedParallax!), 1f - alpha);
+        //     parallax.SwapTimer += deltaTime;
+
+        //     if (parallax.SwapTimer > parallax.SwapDuration)
+        //     {
+        //         parallax.SwappedParallax = null;
+        //         parallax.SwapTimer = parallax.SwapDuration = 0;
+        //     }
+        // }
+    }
+
+    private void DrawLayers(OverlayDrawArgs args, ParallaxLayerPrepared[] layers, float alpha)
+    {
+        if (layers.Length == 0)
+            Logger.Debug("NO PARALLAX LAYERS FOUND");
         var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;
         var worldHandle = args.WorldHandle;
-
-        var layers = _parallax.GetParallaxLayers(args.MapId);
         var realTime = (float) _timing.RealTime.TotalSeconds;
 
         foreach (var layer in layers)
         {
+            //Logger.Info("Drawing parallax layer with texture: " + layer.Texture.ToString());
             ShaderInstance? shader;
 
             if (!string.IsNullOrEmpty(layer.Config.Shader))
@@ -104,13 +154,13 @@ public sealed class ParallaxOverlay : Overlay
                 {
                     for (var y = flooredBL.Y; y < args.WorldAABB.Top; y += size.Y)
                     {
-                        worldHandle.DrawTextureRect(tex, Box2.FromDimensions(new Vector2(x, y), size));
+                        worldHandle.DrawTextureRect(tex, Box2.FromDimensions(new Vector2(x, y), size), Color.White.WithAlpha(alpha));
                     }
                 }
             }
             else
             {
-                worldHandle.DrawTextureRect(tex, Box2.FromDimensions(originBL, size));
+                worldHandle.DrawTextureRect(tex, Box2.FromDimensions(originBL, size), Color.White.WithAlpha(alpha));
             }
         }
 

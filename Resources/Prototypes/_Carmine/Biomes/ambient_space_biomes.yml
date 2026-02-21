@@ -2,6 +2,7 @@
 - type: ambientSpaceBiome
   id: BiomeDefault
   name: Uncharted Space
+  parallax: UnchartedSpace
 
 #expedition biome - hardcoded in SpawnSalvageMissionJob.cs
 - type: ambientSpaceBiome

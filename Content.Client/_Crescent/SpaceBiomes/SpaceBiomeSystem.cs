@@ -9,6 +9,9 @@ using System.Numerics;
 using Content.Client.EarcutNet;
 using System.Linq;
 using Robust.Shared.Toolshed.TypeParsers;
+using Content.Client.Parallax;
+using Content.Shared.Parallax;
+using Content.Client._Carmine.Parallax;
 
 namespace Content.Client._Crescent.SpaceBiomes;
 
@@ -18,7 +21,8 @@ public sealed class SpaceBiomeSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _protMan = default!;
     [Dependency] private readonly TransformSystem _formSys = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
+    [Dependency] private readonly ParallaxSystem _parallaxSys = default!;
+    [Dependency] private readonly SharedMapSystem _mapSys = default!;
 
     private float _updTimer;
     private const float UpdateInterval = 0.5f; // in seconds - how often the checks for this system run
@@ -120,21 +124,6 @@ public sealed class SpaceBiomeSystem : EntitySystem
                 newBiomeProto = biome.ID;
             }
         }
-        // SpaceBiomeSourceComponent? newSource = null;
-        // var query = EntityQueryEnumerator<SpaceBiomeSourceComponent>();
-        // while (query.MoveNext(out var sourceUid, out var comp))
-        // {
-        //     var otherCoord = Transform(sourceUid).Coordinates;
-        //     if (!ourCoord.TryDistance(EntityManager, otherCoord, out var distance) || distance > (comp.SwapDistance ?? float.MaxValue)) //we're too far from this source, move on
-        //         continue;
-
-        //     if (newSource == null || //this whole shebang picks the highest priority source from the EQE
-        //             comp.Priority > newSource.Priority ||
-        //             comp.Priority == newSource.Priority && comp == _cachedSource)
-        //     {
-        //         newSource = comp;
-        //     }
-        // }
         // 3. check the mapid and check if its different than the cached mapid from the last update
         EntityUid? newMap = _formSys.GetMap(localPlayerUid);
         // 4. this is the actual checking bit
@@ -155,6 +144,8 @@ public sealed class SpaceBiomeSystem : EntitySystem
                 biome = _protMan.Index<SpaceBiomePrototype>(newBiomeProto ?? "BiomeDefault");
             //note: this is where the parallax should swap. eventually.
             var biomeSwapMsg = new SpaceBiomeSwapMessage(biome);
+            Logger.Info("LOCAL PLAYER UID: " + localPlayerUid.ToString());
+            _parallaxSys.SwapParallax(localPlayerUid, EnsureComp<SpaceBiomeParallaxComponent>(localPlayerUid), biome.Parallax, biome.SwapDuration); //carmine edit
             RaiseLocalEvent(localPlayerUid, ref biomeSwapMsg, true);
 
         }

@@ -23,4 +23,8 @@ public sealed class SpaceBiomePrototype : IPrototype
     public List<Vector2> VertexCoordinates = new List<Vector2>();
     [DataField(required: false)]
     public Vector2? TitleCoordinates;
+    [DataField(required: false)]
+    public string Parallax = "Default";
+    [DataField(required: false)]
+    public float SwapDuration = 2f; //in seconds
 }

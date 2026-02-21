@@ -636,12 +636,6 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                         coordPair.Y + _random.NextFloat(-WiggleAmount / 2, WiggleAmount / 2)
                         ), matty));
             }
-            // wiggledBorder.Add( //for some reason it doesn't render the "last" line so we add this manually to render it
-            //         ApplyMatrixForMinimap(
-            //             new Vector2(
-            //             biome.VertexCoordinates.Last().X + _random.NextFloat(-WiggleAmount / 2, WiggleAmount / 2),
-            //             biome.VertexCoordinates.Last().Y + _random.NextFloat(-WiggleAmount / 2, WiggleAmount / 2)
-            //             ), matty));
 
             Color biomeColor = biome.BiomeColor.WithAlpha(biome.BiomeAlpha);
 
