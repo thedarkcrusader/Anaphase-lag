@@ -1,11 +1,6 @@
 - type: parallax
-  id: UnchartedSpace
+  id: DebugParallaxStarsOnly
   layers:
-    - texture:
-        !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/layer1.png"
-      slowness: 0.998046875
-      scale: "1, 1"
     - texture:
         !type:GeneratedParallaxTextureSource
         id: "hq_wizard_stars"
@@ -21,7 +16,7 @@
 
 
 - type: parallax
-  id: OuterRing
+  id: DebugParallaxSquares
   layers:
     - texture:
         !type:ImageParallaxTextureSource

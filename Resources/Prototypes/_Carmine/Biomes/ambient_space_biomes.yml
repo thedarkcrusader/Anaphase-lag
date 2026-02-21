@@ -2,7 +2,7 @@
 - type: ambientSpaceBiome
   id: BiomeDefault
   name: Uncharted Space
-  parallax: UnchartedSpace
+  parallax: DebugParallaxSquares
 
 #expedition biome - hardcoded in SpawnSalvageMissionJob.cs
 - type: ambientSpaceBiome
@@ -60,6 +60,7 @@
   name: Outer Ring
   description: "Far from radio range. Far from help. The stars here are dimmer."
   biomeColor: White
+  parallax: DebugParallaxStarsOnly
   vertexCoordinates: #debug square
     - 0, 0
     - 0, 100
