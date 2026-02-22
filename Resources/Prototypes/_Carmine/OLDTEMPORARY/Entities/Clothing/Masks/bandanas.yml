@@ -50,55 +50,6 @@
 
 - type: entity
   parent: ClothingMaskBandanaBase
-  id: ClothingMaskBandBlue
-  name: blue bandana
-  description: A blue bandana to make you look cool.
-  components:
-  - type: Sprite
-    sprite: Clothing/Head/Bandanas/blue.rsi
-  - type: Clothing
-    sprite: Clothing/Head/Bandanas/blue.rsi
-
-- type: entity
-  parent: ClothingMaskBandanaBase
-  id: ClothingMaskBandBotany
-  name: botany bandana
-  description: A botany bandana to make you look cool, made from natural fibers.
-  components:
-  - type: Sprite
-    sprite: Clothing/Head/Bandanas/botany.rsi
-  - type: Clothing
-    sprite: Clothing/Head/Bandanas/botany.rsi
-  - type: Tag
-    tags:
-    - WhitelistChameleon
-    - ClothMade
-    - Recyclable
-
-- type: entity
-  parent: ClothingMaskBandanaBase
-  id: ClothingMaskBandGold
-  name: gold bandana
-  description: A gold bandana to make you look cool.
-  components:
-  - type: Sprite
-    sprite: Clothing/Head/Bandanas/gold.rsi
-  - type: Clothing
-    sprite: Clothing/Head/Bandanas/gold.rsi
-
-- type: entity
-  parent: ClothingMaskBandanaBase
-  id: ClothingMaskBandGreen
-  name: green bandana
-  description: A green bandana to make you look cool.
-  components:
-  - type: Sprite
-    sprite: Clothing/Head/Bandanas/green.rsi
-  - type: Clothing
-    sprite: Clothing/Head/Bandanas/green.rsi
-
-- type: entity
-  parent: ClothingMaskBandanaBase
   id: ClothingMaskBandGrey
   name: grey bandana
   description: A grey bandana to make you look cool.
@@ -140,14 +91,3 @@
     sprite: Clothing/Head/Bandanas/merc.rsi
   - type: Clothing
     sprite: Clothing/Head/Bandanas/merc.rsi
-
-- type: entity
-  parent: ClothingMaskBandanaBase
-  id: ClothingMaskBandBrown
-  name: brown bandana
-  description: A brown bandana to make you look cool.
-  components:
-  - type: Sprite
-    sprite: Clothing/Head/Bandanas/brown.rsi
-  - type: Clothing
-    sprite: Clothing/Head/Bandanas/brown.rsi
