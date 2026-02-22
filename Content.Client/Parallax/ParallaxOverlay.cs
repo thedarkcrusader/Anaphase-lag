@@ -1,9 +1,7 @@
 using System.Numerics;
 using Content.Client._Carmine.Parallax;
-using Content.Client.Parallax.Data;
 using Content.Client.Parallax.Managers;
 using Content.Shared.CCVar;
-using Content.Shared.Parallax;
 using Content.Shared.Parallax.Biomes;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -16,6 +14,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Parallax;
 
+/// <summary>
+/// CARMINE: this entire file's been changed to accomodate for actual parallax swapping
+/// so if ur updating this for an upstream merge, just take this whole file
+/// </summary>
 public sealed class ParallaxOverlay : Overlay
 {
     [Dependency] private readonly IPlayerManager _playerManager = default!;

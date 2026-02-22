@@ -25,6 +25,7 @@ namespace Content.Client.Audio;
 
 /// <summary>
 /// This handles playing ambient music over time, and combat music per faction.
+/// This basically got changed entirely and you should assume this entire file is changed, compared to upstream. .2 | 2026
 /// </summary>
 public sealed partial class ContentAudioSystem
 {

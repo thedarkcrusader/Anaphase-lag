@@ -2,7 +2,6 @@ using System.Numerics;
 using Content.Client.Parallax.Managers;
 using Content.Client.Parallax;
 using Robust.Shared.Maths;
-using Microsoft.CodeAnalysis.Elfie.Diagnostics;
 
 namespace Content.IntegrationTests
 {

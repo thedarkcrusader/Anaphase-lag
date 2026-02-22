@@ -30,8 +30,7 @@ public sealed class ParallaxControl : Control
     private IRenderTexture? _buffer;
     private ShaderInstance _grainShader;
 
-    private string _parallaxPrototype = "FastSpace"; //WHATEVER THIS DOES MUST BE DONE TO ALL PARALLAX PROTOTYPES OTHERWISE THEY NEVER LOAD
-
+    private string _parallaxPrototype = "FastSpace";
     [ViewVariables(VVAccess.ReadWrite)] public Vector2 Offset { get; set; }
     [ViewVariables(VVAccess.ReadWrite)] public float SpeedX { get; set; } = 0.0f;
     [ViewVariables(VVAccess.ReadWrite)] public float SpeedY { get; set; } = 0.0f;

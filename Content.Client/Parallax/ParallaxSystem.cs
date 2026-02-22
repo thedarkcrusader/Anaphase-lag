@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client._Carmine.Parallax;
+using Content.Client._Carmine.Parallax; //carmine
 using Content.Client.Parallax.Data;
 using Content.Client.Parallax.Managers;
 using Content.Shared.Parallax;
@@ -15,7 +15,7 @@ public sealed class ParallaxSystem : SharedParallaxSystem
     [Dependency] private readonly IParallaxManager _parallax = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
 
-    public static readonly ProtoId<ParallaxPrototype> Fallback = "Default";
+    public static readonly ProtoId<ParallaxPrototype> Fallback = "Default"; //carmine: private -> public
 
     public const int ParallaxZIndex = 0;
 

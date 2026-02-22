@@ -7,6 +7,7 @@ namespace Content.Shared.Audio;
 
 /// <summary>
 /// Attaches a rules prototype to sound files to play ambience.
+/// CARMINE/MONO: this entire file has been changed to accomodate for dynamic music.
 /// </summary>
 [Prototype]
 public sealed partial class AmbientMusicPrototype : IPrototype

@@ -27,7 +27,6 @@ public sealed class ParallaxManager : IParallaxManager
 
     public ParallaxLayerPrepared[] GetParallaxLayers(string name)
     {
-        Logger.Info("Getting parallax layers for parallax: " + name);
         if (_configurationManager.GetCVar(CCVars.ParallaxLowQuality))
         {
             return !_parallaxesLQ.TryGetValue(name, out var lq) ? Array.Empty<ParallaxLayerPrepared>() : lq;
