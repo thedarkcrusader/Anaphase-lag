@@ -390,10 +390,39 @@
       effect: !type:PlantMutateHarvest
 
 - type: entity
+  parent: CrateBaseSecure
+  id: CrateSecure
+  name: secure crate
+  components:
+    - type: Icon
+      sprite: Structures/Storage/Crates/secure.rsi
+    - type: Sprite
+      sprite: Structures/Storage/Crates/secure.rsi
+
+- type: entity
   id: WindoorSecure
   parent: BaseSecureWindoor
   name: secure windoor
   description: It's a sturdy window and a sliding door. Wow!
+
+- type: entity
+  parent: CrateBaseWeldable
+  id: CrateGenericSteel
+  name: crate
+  components:
+  - type: Icon
+    sprite: Structures/Storage/Crates/generic.rsi
+  - type: Sprite
+    sprite: Structures/Storage/Crates/generic.rsi
+  - type: Reflect
+    reflects:
+    - Energy
+    reflectProb: 0.2
+    spread: 90
+  - type: Paintable
+    group: CrateSteel
+  - type: RadiationBlockingContainer
+    resistance: 2.5
 
 - type: entity
   parent: BaseItem
@@ -466,6 +495,9 @@
     guides:
     - Xenoarchaeology
   # gameplay interactions
+  - type: XenoArtifact
+    effectsTable: !type:NestedSelector
+      tableId: XenoArtifactEffectsDefaultTable
   - type: Damageable
   - type: Actions
   - type: Physics
@@ -602,6 +634,36 @@
       - !type:Emote
         emote: Scream
         probability: 0.25
+
+- type: entity
+  parent: BaseItem
+  id: WeaponMeleeNeedle
+  name: official security anti-inflatable armament
+  description: A specialty weapon used in the destruction of unique syndicate morale-boosting equipment.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/needle.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Piercing: 1
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 1
+  - type: EmbeddableProjectile
+    removalTime: 0
+  - type: Item
+    size: Tiny
+  - type: BalloonPopper
+  - type: ThrowingAngle
+    angle: -135
+  - type: LandAtCursor
+
+- type: Tag #ofc its hardcoded
+  id: Balloon
 
 - type: weightedRandomFillSolution
   id: RandomPickBotanyReagent
@@ -809,6 +871,46 @@
     prefix: random-sentience-event-strength-
     count: 8
 
+#FTLDiskCommand.cs and SalvageSystem.cs
+- type: entity
+  name: coordinates disk
+  parent: BaseItem
+  id: CoordinatesDisk
+  description: A disk containing the coordinates to a location in space. Necessary for any FTL-traversing vessel to reach their destination. Fits inside shuttle consoles.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/cd.rsi
+    state: icon
+  - type: StaticPrice
+    price: 100
+  - type: Tag
+    tags:
+    - CoordinatesDisk
+  - type: ShuttleDestinationCoordinates
+
+#FTLDiskCommand.cs
+- type: entity
+  name: diskcase
+  parent: BaseStorageItem
+  id: DiskCase
+  description: Case for storing a coordinates disk.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/diskcases.rsi
+    state: icon_base
+  - type: Storage
+    grid:
+    - 0,0,0,1
+    maxItemSize: Normal
+    whitelist:
+      tags:
+        - Document
+        - CoordinatesDisk
+    storageOpenSound: /Audio/Machines/screwdriveropen.ogg
+    storageCloseSound: /Audio/Machines/screwdriverclose.ogg
+    storageInsertSound: /Audio/Items/crowbar.ogg
+    storageRemoveSound: /Audio/Items/crowbar.ogg
+
 #AnomalySystem.cs
 - type: weightedRandom
   id: AnomalyBehaviorList
@@ -844,6 +946,47 @@
   pulseFrequencyModifier: 2
   earnPointModifier: 0.5
   description: anomaly-behavior-slow
+
+#GatewayGeneratorSystem.cs
+- type: localizedDataset
+  id: NamesBorer
+  values:
+    prefix: names-borer-dataset-
+    count: 69
+
+#GatewayGeneratorSystem.cs
+- type: biomeTemplate
+  id: Continental
+  # layers:
+  #   - !type:BiomeMetaLayer
+  #     template: Lava
+    # - !type:BiomeMetaLayer
+    #   template: Caves
+    #   threshold: -0.5
+    #   noise:
+    #     frequency: 0.001
+    #     noiseType: OpenSimplex2
+    #     fractalType: FBm
+    #     octaves: 2
+    #     lacunarity: 2
+    # - !type:BiomeMetaLayer
+    #   template: Grasslands
+    #   threshold: 0
+    #   noise:
+    #     frequency: 0.001
+    #     noiseType: OpenSimplex2
+    #     fractalType: FBm
+    #     octaves: 2
+    #     lacunarity: 2
+    # - !type:BiomeMetaLayer
+    #   template: Snow
+    #   threshold: 0.5
+    #   noise:
+    #     frequency: 0.001
+    #     noiseType: OpenSimplex2
+    #     fractalType: FBm
+    #     octaves: 2
+    #     lacunarity: 2
 
 - type: dungeonConfig
   id: Experiment

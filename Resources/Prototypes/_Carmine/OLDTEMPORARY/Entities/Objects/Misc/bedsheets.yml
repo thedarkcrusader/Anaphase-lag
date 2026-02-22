@@ -55,6 +55,16 @@
     sprite: Clothing/Neck/Bedsheets/brown.rsi
 
 - type: entity
+  id: BedsheetGreen
+  parent: BedsheetBase
+  name: green bedsheet
+  components:
+  - type: Sprite
+    state: sheetgreen
+  - type: Clothing
+    sprite: Clothing/Neck/Bedsheets/green.rsi
+
+- type: entity
   id: BedsheetGrey
   parent: BedsheetBase
   name: grey bedsheet
@@ -87,6 +97,17 @@
     sprite: Clothing/Neck/Bedsheets/mime.rsi
 
 - type: entity
+  id: BedsheetNT
+  parent: BedsheetBase
+  name: NT bedsheet
+  description: It has the Nanotrasen logo on it and an aura of duty.
+  components:
+  - type: Sprite
+    state: sheetNT
+  - type: Clothing
+    sprite: Clothing/Neck/Bedsheets/NT.rsi
+
+- type: entity
   id: BedsheetOrange
   parent: BedsheetBase
   name: orange bedsheet
@@ -95,6 +116,16 @@
     state: sheetorange
   - type: Clothing
     sprite: Clothing/Neck/Bedsheets/orange.rsi
+
+- type: entity
+  id: BedsheetPurple
+  parent: BedsheetBase
+  name: purple bedsheet
+  components:
+  - type: Sprite
+    state: sheetpurple
+  - type: Clothing
+    sprite: Clothing/Neck/Bedsheets/purple.rsi
 
 - type: entity
   id: BedsheetRed

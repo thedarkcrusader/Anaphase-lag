@@ -42,6 +42,22 @@
 
 - type: entity
   parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatBluesoft
+  name: blue cap
+  description: A blue baseball cap.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Soft/bluesoft.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Soft/bluesoft.rsi
+
+- type: entity
+  parent: [ClothingHeadHeadHatBaseFlipped, ClothingHeadHatBluesoft]
+  id: ClothingHeadHatBluesoftFlipped
+  name: blue cap
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
   id: ClothingHeadHatCorpsoft
   name: corporate cap
   description: A baseball cap in corporation colors.
@@ -55,6 +71,22 @@
   parent: [ClothingHeadHeadHatBaseFlipped, ClothingHeadHatCorpsoft]
   id: ClothingHeadHatCorpsoftFlipped
   name: corporate cap
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatGreensoft
+  name: green cap
+  description: A green baseball cap.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Soft/greensoft.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Soft/greensoft.rsi
+
+- type: entity
+  parent: [ClothingHeadHeadHatBaseFlipped, ClothingHeadHatGreensoft]
+  id: ClothingHeadHatGreensoftFlipped
+  name: green cap
 
 - type: entity
   parent: ClothingHeadHeadHatBaseFlippable
@@ -119,6 +151,35 @@
   parent: [ClothingHeadHeadHatBaseFlipped, ClothingHeadHatOrangesoft]
   id: ClothingHeadHatOrangesoftFlipped
   name: orange cap
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatPurplesoft
+  name: purple cap
+  description: A purple baseball cap.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Soft/purplesoft.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Soft/purplesoft.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - HamsterWearable
+    - WhitelistChameleon
+
+- type: entity
+  parent: [ClothingHeadHeadHatBaseFlipped, ClothingHeadHatPurplesoft]
+  id: ClothingHeadHatPurplesoftFlipped
+  name: purple cap
+  components:
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - HamsterWearable
+    - WhitelistChameleon
 
 - type: entity
   parent: ClothingHeadHeadHatBaseFlippable

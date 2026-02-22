@@ -24,6 +24,9 @@
 - type: Tag
   id: AllowGhostShownByEvent # Used by GhostSystem to show tagged ghosts (usually at round end).
 
+- type: Tag
+  id: Apron # ConstructionGraph: scraparmor
+
 ## B ##
 
 - type: Tag
@@ -57,6 +60,9 @@
   id: Bloodpack # Storage whitelist: ClothingBeltMedical
 
 - type: Tag
+  id: BlueprintAutolathe # Whitelist on BlueprintReceiverComponent on the autolate for linking tagged entity's BlueprintComponent.
+
+- type: Tag
   id: BodyBag # Storage whitelist: BoxBodyBag
 
 - type: Tag
@@ -64,6 +70,60 @@
 
 - type: Tag
   id: Book # Storage whitelist: BorgModuleService, BooksBag, Bookshelf. Blacklisting on various entities whitelisting PaperComponent
+
+- type: Tag
+  id: BorgArm # ConstructionGraphs for various bots
+
+- type: Tag
+  id: BorgHead # Used by PartAssemblyComponent on CyborgEndoskeleton. Also in ConstructionGraphs for various bots
+
+- type: Tag
+  id: BorgLeg # Used by PartAssemblyComponent on VimHarness
+
+- type: Tag
+  id: BorgLArm # Used by PartAssemblyComponent on CyborgEndoskeleton
+
+- type: Tag
+  id: BorgLLeg # Used by PartAssemblyComponent on CyborgEndoskeleton
+
+- type: Tag
+  id: BorgRArm # Used by PartAssemblyComponent on CyborgEndoskeleton
+
+- type: Tag
+  id: BorgRLeg # Used by PartAssemblyComponent on CyborgEndoskeleton
+
+- type: Tag
+  id: BorgTorso # Used by PartAssemblyComponent on CyborgEndoskeleton
+
+- type: Tag
+  id: BorgModuleCargo # Cyborg module category for salvage and cargo
+
+- type: Tag
+  id: BorgModuleEngineering # Cyborg module category for engineers and saboteurs
+
+- type: Tag
+  id: BorgModuleGeneric # Cyborg module category for general purpose
+
+- type: Tag
+  id: BorgModuleJanitor # Cyborg module category for janitors
+
+- type: Tag
+  id: BorgModuleMedical # Cyborg module category for doctors
+
+- type: Tag
+  id: BorgModuleScience # Cyborg module category for scientists
+
+- type: Tag
+  id: BorgModuleService # Cyborg module category for bartenders, botanists, and more
+
+- type: Tag
+  id: BorgModuleSyndicate # Cyborg module category for evil red robots
+
+- type: Tag
+  id: BorgModuleSyndicateAssault # Cyborg module category for extra evil red robots (nukies)
+
+- type: Tag
+  id: Bot # Targeting whitelist: ChameleonProjector
 
 - type: Tag
   id: BotanyHatchet # Storage whitelist: ClothingBeltPlant. ItemMapper: ClothingBeltPlant
@@ -144,7 +204,7 @@
                # Storage whitelist: BodyBag, MachineArtifactCrusher
 
 - type: Tag
-  id: Sabre # Storage whitelist: ClothingBeltSheath. ItemMapper: ClothingBeltSheath
+  id: CaptainSabre # Storage whitelist: ClothingBeltSheath. ItemMapper: ClothingBeltSheath
 
 - type: Tag
   id: Carp # CargoBounty: BountyCarp
@@ -418,6 +478,9 @@
   id: Duck # Reproductive partner key. MetamorphRecipe: FoodBurgerDuck
 
 ## E ##
+
+- type: Tag
+  id: Ectoplasm # ConstructionGraph: PlushieGhostRevenant
 
 - type: Tag
   id: Egg # Storage whitelist: FoodContainerEgg. ItemCounter: FoodContainerEgg
@@ -882,6 +945,9 @@
   id: MothershipCoreGhostrole # spawn whitelist : SpawnPointGhostRoleMothershipCore
 
 - type: Tag
+  id: MothershipModule # Cyborg module category for evil xenoborg core
+
+- type: Tag
   id: Mouse # CargoBounty: BountyMouse
 
 - type: Tag
@@ -930,6 +996,9 @@
 
 - type: Tag
   id: Paper # A writeable piece of paper. Subset of Document tag. SpecialDigestible: OrganMothStomach, OrganReptilianStomach. Storage whitelist: MailCart
+
+- type: Tag
+  id: ParadoxCloneObjectiveBlacklist # objective entities with this tag don't get copied to paradox clones
 
 - type: Tag
   id: ParcelWrapBlacklist # Tagged entities can't be wrapped in ParcelWrap.
@@ -1158,6 +1227,9 @@
   id: SilentStorageUser # used in SharedStorageSystem, so the entity will do all silently
 
 - type: Tag
+  id: SiliconEmotes # Whitelisted and blacklisted in various EmotePrototypes to create a silicon emote group.
+
+- type: Tag
   id: Skewer # Food sequence key
 
 - type: Tag # sliced fruit, vegetables, pizza etc.
@@ -1211,6 +1283,12 @@
 
 - type: Tag
   id: SpreaderIgnore # Used by SpreaderSystem to block spreading in a direction when a tagged airtight entity is on the same tile.
+
+- type: Tag
+  id: StationAi # Storage whitelist: AiHolder
+
+- type: Tag
+  id: StationAiCoreElectronics # ConstructionGraph: StationAiCore
 
 - type: Tag
   id: StationMapElectronics # ConstructionGraph: StationMap
@@ -1350,6 +1428,9 @@
            # .cs: SharedNavMapSystem, WallmountCondition, TileWallsCommand, DungeonJob
 
 - type: Tag
+  id: WallmountGeneratorAPUElectronics # ConstructionGraph: WallmountGenerator
+
+- type: Tag
   id: WallmountGeneratorElectronics # ConstructionGraph: WallmountGenerator
 
 - type: Tag
@@ -1418,6 +1499,25 @@
   id: WriteIgnoreStamps # Used by PaperSystem to allow tagged entity to bypass stamps.
 
 ## X ##
+
+- type: Tag
+  id: XenoborgGhostrole # spawn whitelist : SpawnPointGhostRoleXenoborg
+
+- type: Tag
+  id: XenoborgModuleEngi # Cyborg module category for evil engineer xenoborg
+
+- type: Tag
+  id: XenoborgModuleGeneric # Cyborg module category for evil xenoborg
+
+- type: Tag
+  id: XenoborgModuleHeavy # Cyborg module category for evil heavy xenoborg
+
+- type: Tag
+  id: XenoborgModuleScout # Cyborg module category for evil scout xenoborg
+
+- type: Tag
+  id: XenoborgModuleStealth # Cyborg module category for evil stealth xenoborg
+
 ## Y ##
 ## Z ##
 # ALPHABETICAL

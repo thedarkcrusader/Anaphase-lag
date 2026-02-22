@@ -23,13 +23,13 @@
         ejectSound: /Audio/Items/unsheath.ogg
         whitelist:
           tags:
-          - Sabre
+          - CaptainSabre
   - type: ItemMapper
     mapLayers:
       sheath-sabre:
         whitelist:
           tags:
-          - Sabre
+          - CaptainSabre
   - type: Appearance
 
 ## Belts without visualizers

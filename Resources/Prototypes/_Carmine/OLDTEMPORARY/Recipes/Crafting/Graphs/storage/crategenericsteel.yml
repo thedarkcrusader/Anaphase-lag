@@ -1,18 +1,18 @@
 - type: constructionGraph
-  id: CrateAluminium
+  id: CrateGenericSteel
   start: start
   graph:
     - node: start
       edges:
-        - to: CrateAluminium
+        - to: CrateGenericSteel
           steps:
             - material: Steel
               amount: 5
               doAfter: 5
 
 
-    - node: CrateAluminium
-      entity: CrateAluminium
+    - node: CrateGenericSteel
+      entity: CrateGenericSteel
       edges:
         - to: start
           steps:
