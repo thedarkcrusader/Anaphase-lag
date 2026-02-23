@@ -77,6 +77,7 @@ public sealed class GCQueueSystem : EntitySystem
     /// <param name="e">Entity to GC.</param>
     public void TryGCEntity(EntityUid e)
     {
+        Logger.Info("Attempting to GC entity " + e.Id.ToString());
         if (!TryComp<GCAbleObjectComponent>(e, out var comp))
         {
             QueueDel(e); // not our problem :)
