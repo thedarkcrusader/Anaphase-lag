@@ -398,28 +398,6 @@ public sealed class NPCUtilitySystem : EntitySystem
 
                     return temperature.CurrentTemperature <= con.MinTemp ? 1f : 0f;
                 }
-            // Mono - TODO: consider factions
-            case NearbyHostileShuttlesQuery shuttlesQuery:
-                {
-                    var xform = Transform(owner);
-                    var ownGrid = xform.GridUid;
-                    foreach (var (console, consoleComp) in _lookup.GetEntitiesInRange<ShuttleConsoleComponent>(_transform.GetMapCoordinates(xform), shuttlesQuery.Range))
-                    {
-                        var consoleXform = Transform(console);
-                        var consGrid = consoleXform.GridUid;
-                        if (consGrid == null ||
-                            consGrid == ownGrid ||
-                            (_transform.GetWorldPosition(consGrid.Value) - _transform.GetWorldPosition(xform)).Length() > shuttlesQuery.Range ||
-                            !this.IsPowered(console, EntityManager) ||
-                            _whitelistSystem.IsBlacklistPass(shuttlesQuery.Blacklist, consGrid.Value))
-                        {
-                            continue;
-                        }
-
-                        entities.Add(consGrid.Value);
-                    }
-                    break;
-                }
             default:
                 throw new NotImplementedException();
         }
@@ -520,6 +498,28 @@ public sealed class NPCUtilitySystem : EntitySystem
                 foreach (var ent in _npcFaction.GetNearbyHostiles(owner, vision))
                 {
                     entities.Add(ent);
+                }
+                break;
+            }
+            // Mono - TODO: consider factions
+            case NearbyHostileShuttlesQuery shuttlesQuery:
+            {
+                var xform = Transform(owner);
+                var ownGrid = xform.GridUid;
+                foreach (var (console, consoleComp) in _lookup.GetEntitiesInRange<ShuttleConsoleComponent>(_transform.GetMapCoordinates(xform), shuttlesQuery.Range))
+                {
+                    var consoleXform = Transform(console);
+                    var consGrid = consoleXform.GridUid;
+                    if (consGrid == null ||
+                        consGrid == ownGrid ||
+                        (_transform.GetWorldPosition(consGrid.Value) - _transform.GetWorldPosition(xform)).Length() > shuttlesQuery.Range ||
+                        !this.IsPowered(console, EntityManager) ||
+                        _whitelistSystem.IsBlacklistPass(shuttlesQuery.Blacklist, consGrid.Value))
+                    {
+                        continue;
+                    }
+
+                    entities.Add(consGrid.Value);
                 }
                 break;
             }
