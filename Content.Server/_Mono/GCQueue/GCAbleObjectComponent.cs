@@ -1,4 +1,5 @@
 using Content.Server.Worldgen.Prototypes;
+using Content.Shared._Mono.GCQueue;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server._Mono.GCQueue; //carmine: rename namespace

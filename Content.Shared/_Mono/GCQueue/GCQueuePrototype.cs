@@ -1,6 +1,6 @@
 ﻿using Robust.Shared.Prototypes;
 
-namespace Content.Server._Mono.GCQueue; //carmine: rename namespace
+namespace Content.Shared._Mono.GCQueue; //carmine: rename namespace
 
 /// <summary>
 ///     This is a prototype for a GC queue.
