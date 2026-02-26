@@ -60,17 +60,12 @@
     requiredSlot: outerClothing
     blockUnequipWhenAttached: true
     replaceCurrentClothing: true
-    unfoldedEquippedPrefix: unfolded #so this corresponds to "unfolded-equipped-OUTERCLOTHING"
+    unfoldedEquippedPrefix: unfolded #so this corresponds to "unfolded-equipped-OUTERCLOTHING". this is what changes the in-world sprite.
     clothingPrototypes:
       head: ClothingModsuitHelmetStandard
       gloves: ClothingModsuitGauntletsStandard
       shoes: ClothingModsuitBootsStandard
   - type: DoAfter
-  # - type: ToggleableVisuals # for the chestplate to change sprite in the world, when toggled
-  #   spriteLayer: light #CARMINETODO this is probably wrong but it works for now
-  #   clothingVisuals:
-  #     outerClothing:
-  #     - state: equipped-OUTERCLOTHING-unfolded
   - type: GenericVisualizer # for the chestplate to change sprite inhand/in in ventory, when toggled
     visuals:
       enum.ToggleableVisuals.Enabled:
