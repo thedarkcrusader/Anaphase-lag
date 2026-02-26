@@ -375,11 +375,12 @@ public sealed class HTNSystem : EntitySystem
                 foreach (var service in currentTask.Services)
                 {
                     var serviceResult = _utility.GetEntities(blackboard, service.Prototype);
+                    // Mono begin
                     var res = serviceResult.GetHighest();
                     blackboard.SetValue(service.Key, res);
-                    // Mono
                     if (service.CoordinatesKey != null)
                         blackboard.SetValue(service.CoordinatesKey, new EntityCoordinates(res, Vector2.Zero));
+                    // Mono end
                 }
 
                 component.CheckServices = false;
