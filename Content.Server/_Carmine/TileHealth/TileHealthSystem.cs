@@ -61,6 +61,7 @@ public sealed class TileHealthSystem : EntitySystem
 
     /// <summary>
     /// Post-initialization, we fill out the tile healths of the GridTileHealthComponent.
+    /// PART 2/2 OF TILE SETUP
     /// </summary>
     private void OnGridTileHealthStartup(EntityUid uid, GridTileHealthComponent component, ComponentStartup args)
     {
@@ -142,14 +143,27 @@ public sealed class TileHealthSystem : EntitySystem
         return tile;
     }
 
-    public void DamageTile(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices, int damage)
+    /// <summary>
+    /// Modify tile HP by the specified amount. Negative = repair, positive = damage.
+    /// </summary>
+    public void ModifyTileHealth(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices, int damage)
     {
         var tile = GetOrNewTile(grid, gridHealthComp, indices);
         tile.Health -= damage;
+    }
+    /// <summary>
+    /// Set the tile HP to this exact amount.
+    /// </summary>
+
+    public void SetTileHealth(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices, int newHealth)
+    {
+        var tile = GetOrNewTile(grid, gridHealthComp, indices);
+        tile.Health = newHealth;
     }
     public int GetTileHealth(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices)
     {
         var tile = GetOrNewTile(grid, gridHealthComp, indices);
         return tile.Health;
     }
+
 }

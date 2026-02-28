@@ -1,15 +1,8 @@
-using System.Collections.Concurrent;
-using Content.Server._Carmine.TileHealth;
-using Content.Server.Atmos.EntitySystems;
-using Content.Server.Atmos.Piping.Components;
-using Content.Server.Atmos.Serialization;
-using Content.Server.NodeContainer.NodeGroups;
-using Content.Shared.Atmos.Components;
-
 namespace Content.Server._Carmine.TileHealth
 {
     /// <summary>
     ///     Component used to store the HP of all tiles contained in a grid.
+    ///     CARMINE TODO: move all of this to a chunk-based storage for better performance. Check mono's ShipRepairSystem for an example how, thanks Ilya!
     /// </summary>
     [RegisterComponent, Serializable]
     public sealed partial class GridTileHealthComponent : Component

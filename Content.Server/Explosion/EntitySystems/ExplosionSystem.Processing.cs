@@ -522,38 +522,40 @@ public sealed partial class ExplosionSystem
 
         int tileBreakages = 0;
         //while (maxTileBreak > tileBreakages && _robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
-        while (maxTileBreak > tileBreakages)
+        // while (maxTileBreak > tileBreakages)
+        // {
+        if (!TryComp<GridTileHealthComponent>(tileRef.GridUid, out var gridTileHealth))
         {
-            if (!TryComp<GridTileHealthComponent>(tileRef.GridUid, out var gridTileHealth))
-            {
-                Logger.Warning("Failed to get GridTileHealthComponent for grid " + tileRef.GridUid);
-                break;
-            }
-            Logger.Info("TRYING TO BREAK TILE AT " + tileRef.GridIndices  + " GRID ID: " + tileRef.GridUid + " MAX HP: " + tileDef.TileMaxHealth);
-            Logger.Info("GRIDHEALTHCOMP: " + gridTileHealth);
-            Logger.Info("HP BEFORE: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices));
-            _tileHealthSystem.DamageTile(tileRef.GridUid, gridTileHealth, tileRef.GridIndices, (int)effectiveIntensity); // Damage the tile by 100 HP (assuming this is a full break)
-            Logger.Info("DAMAGE RESULT: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices));
-            Logger.Info("HP AFTER: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices));
-
-            tileBreakages++;
-            // effectiveIntensity -= type.TileBreakRerollReduction;
-
-            if (_tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices) > 0)
-                break;
-
-            // does this have a base-turf that we can break it down to?
-            if (string.IsNullOrEmpty(tileDef.BaseTurf))
-                break;
-
-            if (_tileDefinitionManager[tileDef.BaseTurf] is not ContentTileDefinition newDef)
-                break;
-
-            if (newDef.MapAtmosphere && !canCreateVacuum)
-                break;
-
-            tileDef = newDef;
+            Logger.Warning("Failed to get GridTileHealthComponent for grid " + tileRef.GridUid);
+            return;
         }
+        Logger.Info("TRYING TO BREAK TILE AT " + tileRef.GridIndices  + " GRID ID: " + tileRef.GridUid + " MAX HP: " + tileDef.TileMaxHealth);
+        _tileHealthSystem.ModifyTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices, (int)effectiveIntensity);
+        Logger.Info("HP AFTER: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices));
+
+        tileBreakages++;
+        // effectiveIntensity -= type.TileBreakRerollReduction;
+
+        if (_tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices) > 0)
+            return;
+
+        // does this have a base-turf that we can break it down to?
+        if (string.IsNullOrEmpty(tileDef.BaseTurf))
+            return;
+
+        if (_tileDefinitionManager[tileDef.BaseTurf] is not ContentTileDefinition newDef)
+            return;
+
+        Logger.Info("Tile at " + tileRef.GridIndices + " broke into " + newDef.Name.ToString());
+
+        if (newDef.MapAtmosphere && !canCreateVacuum)
+            return;
+
+        tileDef = newDef;
+        if (tileDef.ID != "Space")
+            _tileHealthSystem.SetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices, tileDef.TileMaxHealth); //reset the tile's health to the new max health
+        Logger.Info("HP AFTER RESET: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices));
+        //}
 
         if (tileDef.TileId == tileRef.Tile.TypeId)
             return;
