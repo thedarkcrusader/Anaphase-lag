@@ -142,21 +142,14 @@ public sealed class TileHealthSystem : EntitySystem
         return tile;
     }
 
-    public bool DamageTile(Entity<GridTileHealthComponent?> grid, Vector2i indices, int damage)
+    public void DamageTile(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices, int damage)
     {
-        if (grid.Comp == null)
-            return false;
-
-        var tile = GetOrNewTile(grid, grid.Comp, indices);
+        var tile = GetOrNewTile(grid, gridHealthComp, indices);
         tile.Health -= damage;
-        return true;
     }
-    public int GetTileHealth(Entity<GridTileHealthComponent?> grid, Vector2i indices)
+    public int GetTileHealth(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices)
     {
-        if (grid.Comp == null)
-            return -1;
-
-        var tile = GetOrNewTile(grid, grid.Comp, indices);
+        var tile = GetOrNewTile(grid, gridHealthComp, indices);
         return tile.Health;
     }
 }
