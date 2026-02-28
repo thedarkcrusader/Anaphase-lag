@@ -19,31 +19,33 @@ public sealed class TileHealthSystem : EntitySystem
     [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
     public override void Initialize()
     {
-        SubscribeLocalEvent<MapGridComponent, MassDataChangedEvent>(OnMassDataChanged);
+        // to avoid duplicate event subscription, we do this in AutomaticAtmosSystem.cs
+        // SubscribeLocalEvent<MapGridComponent, MassDataChangedEvent>(OnMassDataChanged);
         SubscribeLocalEvent<GridTileHealthComponent, ComponentInit>(OnGridTileHealthInit);
         SubscribeLocalEvent<GridTileHealthComponent, ComponentStartup>(OnGridTileHealthStartup);
         SubscribeLocalEvent<GridTileHealthComponent, GridSplitEvent>(OnGridSplit);
     }
 
+    //////// haha this is actually done in AutomaticAtmosSystem but leaving it here so you see what it does
     /// <summary>
     /// Adds a GridTileHealthComponent to any grid that doesn't have one already. Copies the functiojnality of AutomaticAtmosSystem.
     /// I don't know why it only does it above a certain mass threshold, but I assume we don't need it here because this system is featherweight compared to atmos.
     /// </summary>
     /// <param name="ent"></param>
     /// <param name="ev"></param>
-    private void OnMassDataChanged(Entity<MapGridComponent> ent, ref MassDataChangedEvent ev)
-    {
-        if (TryComp<GridTileHealthComponent>(ent, out var gridTileHealth))
-        {
-            // If the grid already has a GridTileHealthComponent, don't add another one.
-            return;
-        }
+    // private void OnMassDataChanged(Entity<MapGridComponent> ent, ref MassDataChangedEvent ev)
+    // {
+    //     if (!TryComp<GridTileHealthComponent>(ent, out var gridTileHealth))
+    //     {
+    //         AddComp<GridTileHealthComponent>(ent);
+    //         Log.Info($"Giving grid {ent} GridTileHealthComponent.");
+    //     }
 
-        AddComp<GridTileHealthComponent>(ent);
-        Log.Info($"Giving grid {ent} GridTileHealthComponent.");
+    //     AddComp<GridTileHealthComponent>(ent);
+    //     Log.Info($"Giving grid {ent} GridTileHealthComponent.");
 
-        return;
-    }
+    //     return;
+    // }
 
     /// <summary>
     /// When a new GridTileHealthComponent is init'd, we set the GridIndex of each TileHealth in its Tiles dict (to the grid's uid).
@@ -136,6 +138,25 @@ public sealed class TileHealthSystem : EntitySystem
 
         tile.GridIndex = owner;
         tile.GridIndices = index;
+        tile.Health = 100; //default health, just in case this ever returns a new tile.
         return tile;
+    }
+
+    public bool DamageTile(Entity<GridTileHealthComponent?> grid, Vector2i indices, int damage)
+    {
+        if (grid.Comp == null)
+            return false;
+
+        var tile = GetOrNewTile(grid, grid.Comp, indices);
+        tile.Health -= damage;
+        return true;
+    }
+    public int GetTileHealth(Entity<GridTileHealthComponent?> grid, Vector2i indices)
+    {
+        if (grid.Comp == null)
+            return -1;
+
+        var tile = GetOrNewTile(grid, grid.Comp, indices);
+        return tile.Health;
     }
 }

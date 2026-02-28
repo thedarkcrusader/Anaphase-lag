@@ -1,3 +1,4 @@
+using Content.Server._Carmine.TileHealth; //carmine
 using Content.Server.Atmos.Components;
 using Content.Server.Shuttles.Systems;
 using Robust.Shared.Map.Components;
@@ -21,6 +22,13 @@ public sealed class AutomaticAtmosSystem : EntitySystem
 
     private void OnMassDataChanged(Entity<MapGridComponent> ent, ref MassDataChangedEvent ev)
     {
+        ///CARMINE BEGIN - adding GridTileHealthComponent here to avoid duplicate event subscription
+        if (!TryComp<GridTileHealthComponent>(ent, out var gridTileHealth))
+        {
+            AddComp<GridTileHealthComponent>(ent);
+            Log.Info($"Giving grid {ent} GridTileHealthComponent.");
+        }
+        /// CARMINE END
         if (_atmosphereSystem.HasAtmosphere(ent))
             return;
 

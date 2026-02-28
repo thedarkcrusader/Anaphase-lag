@@ -1,3 +1,4 @@
+using Content.Server._Carmine.TileHealth;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -23,6 +24,8 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem
 {
+
+    [Dependency] private readonly TileHealthSystem _tileHealthSystem = default!; //CARMINE
     /// <summary>
     ///     Used to limit explosion processing time. See <see cref="MaxProcessingTime"/>.
     /// </summary>
@@ -518,10 +521,21 @@ public sealed partial class ExplosionSystem
             canCreateVacuum = true; // is already a vacuum.
 
         int tileBreakages = 0;
-        while (maxTileBreak > tileBreakages && _robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
+        //while (maxTileBreak > tileBreakages && _robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
+        while (maxTileBreak > tileBreakages)
         {
+            Logger.Info("TRYING TO BREAK TILE AT " + tileRef.GridIndices  + " GRID ID: " + tileRef.GridUid + " MAX HP: " + tileDef.TileMaxHealth);
+            Logger.Info("GRIDHEALTHCOMP: " + TryComp<GridTileHealthComponent>(tileRef.GridUid, out var gridTileHealth));
+            Logger.Info("HP BEFORE: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, tileRef.GridIndices));
+            var result = _tileHealthSystem.DamageTile(tileRef.GridUid, tileRef.GridIndices, (int)effectiveIntensity); // Damage the tile by 100 HP (assuming this is a full break)
+            Logger.Info("DAMAGE RESULT: " + result);
+            Logger.Info("HP AFTER: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, tileRef.GridIndices));
+
             tileBreakages++;
-            effectiveIntensity -= type.TileBreakRerollReduction;
+            // effectiveIntensity -= type.TileBreakRerollReduction;
+
+            if (_tileHealthSystem.GetTileHealth(tileRef.GridUid, tileRef.GridIndices) >= 0)
+                break;
 
             // does this have a base-turf that we can break it down to?
             if (string.IsNullOrEmpty(tileDef.BaseTurf))
