@@ -1,7 +1,7 @@
 namespace Content.Server._Carmine.TileHealth;
 
 /// <summary>
-/// Component that stores the health value of one SINGLE tile.
+/// Component that stores the health value of one SINGLE tile, stored per-grid as part of <see cref="GridTileHealthComponent"/>.
 /// </summary>
 public sealed class TileHealth
 {
@@ -24,21 +24,11 @@ public sealed class TileHealth
     public Vector2i GridIndices;
 
     /// <summary>
-    /// If true, this tile does not actually exist on the grid, it only exists to represent the map's atmosphere for
-    /// adjacent grid tiles.
-    /// This tile often has immutable air and is sitting off the edge of the grid, where there is no grid.
-    /// </summary>
-    [ViewVariables]
-    public bool NoGridTile;
-
-    /// <summary>
-    /// Creates a new TileAtmosphere.
+    /// Creates a new TileHealth.
     /// </summary>
     /// <param name="gridIndex">The grid entity this tile belongs to.</param>
     /// <param name="gridIndices">>The grid indices of this tile.</param>
-    /// <param name="mixture">The gas mixture of this tile.</param>
-    /// <param name="immutable">If true, the gas mixture will be marked immutable.</param>
-    /// <param name="space">If true, this tile is considered space.</param>
+    /// <param name="health">The health of this tile.</param>
     public TileHealth(EntityUid gridIndex, Vector2i gridIndices, int health = 100)
     {
         GridIndex = gridIndex;
@@ -47,19 +37,18 @@ public sealed class TileHealth
     }
 
     /// <summary>
-    /// Creates a copy of another TileAtmosphere.
+    /// Creates a copy of another TileHealth.
     /// </summary>
-    /// <param name="other">The TileAtmosphere to copy.</param>
+    /// <param name="other">The TileHealth to copy.</param>
     public TileHealth(TileHealth other)
     {
         GridIndex = other.GridIndex;
         GridIndices = other.GridIndices;
         Health = other.Health;
-        NoGridTile = other.NoGridTile;
     }
 
     /// <summary>
-    /// Creates a new empty TileAtmosphere.
+    /// Creates a new empty TileHealth.
     /// </summary>
     public TileHealth()
     {
