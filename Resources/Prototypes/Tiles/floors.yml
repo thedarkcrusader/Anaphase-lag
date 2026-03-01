@@ -635,6 +635,7 @@
     collection: FootstepHull
   itemDrop: PartRodMetal1
   heatCapacity: 10000
+  tileMaxHealth: 200
 
 - type: tile
   id: FloorMono

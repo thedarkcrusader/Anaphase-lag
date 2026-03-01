@@ -8,6 +8,7 @@
     collection: FootstepPlating
   friction: 1.5
   heatCapacity: 10000
+  tileMaxHealth: 100
 
 - type: tile
   id: PlatingDamaged
@@ -76,6 +77,7 @@
   itemDrop: PartRodMetal1
   heatCapacity: 10000
   mass: 200
+  tileMaxHealth: 25
 
 - type: tile
   id: TrainLattice

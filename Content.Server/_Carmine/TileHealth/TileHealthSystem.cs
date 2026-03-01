@@ -112,19 +112,9 @@ public sealed class TileHealthSystem : EntitySystem
         }
     }
 
-
-    private TileHealth GetOrNewTile(EntityUid owner, GridTileHealthComponent gridHealth, Vector2i index)
-    {
-        var tile = gridHealth.Tiles.GetOrNew(index, out var existing);
-        if (existing)
-            return tile;
-
-        tile.GridIndex = owner;
-        tile.GridIndices = index;
-        tile.Health = 100; //default health, just in case this ever returns a new tile.
-        return tile;
-    }
-
+    /// <summary>
+    /// this function handles the grid health stuff when a tile changes. look at the comments for the switch case to figure out which
+    /// </summary>
     private void OnTileChanged(EntityUid uid, GridTileHealthComponent gridHealth, ref TileChangedEvent args)
     {
         foreach (var change in args.Changes)
@@ -140,8 +130,8 @@ public sealed class TileHealthSystem : EntitySystem
                 case ({ } oldTile, { } newTile) when oldTile == Tile.Empty && newTile != Tile.Empty:
                     // empty, not empty - we have placed down a new tile.
                     Logger.Info($"Tile at {indices} on grid {uid} was empty and is now not empty.");
-                    //SetTileHealth(uid, gridHealth, indices, 100);
-                    gridHealth.Tiles.Add(indices, new TileHealth(uid, indices, 100)); //TODO: fix tile health
+                    var tileDefCase1 = (ContentTileDefinition)_tileDefinitionManager[change.NewTile.TypeId];
+                    gridHealth.Tiles.Add(indices, new TileHealth(uid, indices, tileDefCase1.TileMaxHealth)); //TODO: fix tile health
                     break;
 
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile == Tile.Empty:
@@ -153,12 +143,27 @@ public sealed class TileHealthSystem : EntitySystem
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile != Tile.Empty:
                     // not empty, not empty - tile has changed due to something being placed on top / getting destroyed and reverting to its BaseTurf.
                     Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now not empty.");
-                    SetTileHealth(uid, gridHealth, indices, 100); //TODO: fix tile health
+                    var tileDefCase2 = (ContentTileDefinition)_tileDefinitionManager[change.NewTile.TypeId];
+                    SetTileHealth(uid, gridHealth, indices, tileDefCase2.TileMaxHealth); //TODO: fix tile health
                     break;
             }
         }
     }
 
+    /// <summary>
+    /// helper function that grabs an existing tileHealth at those indices, and if not, adds that tile to the grid health component.
+    /// </summary>
+    private TileHealth GetOrNewTile(EntityUid owner, GridTileHealthComponent gridHealth, Vector2i index)
+    {
+        var tile = gridHealth.Tiles.GetOrNew(index, out var existing);
+        if (existing)
+            return tile;
+
+        tile.GridIndex = owner;
+        tile.GridIndices = index;
+        tile.Health = 999; //TODO: figure out what to do about this health value for getting NEW tiles, or figure out if we ever even get NEW tiles.
+        return tile;
+    }
     /// <summary>
     /// Modify tile HP by the specified amount. Negative = repair, positive = damage.
     /// </summary>
