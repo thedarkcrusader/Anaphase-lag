@@ -503,10 +503,11 @@ public sealed partial class ExplosionSystem
     /// <summary>
     ///     Tries to damage floor tiles. Not to be confused with the function that damages entities intersecting the
     ///     grid tile.
+    ///     CARMINE: almost entire function changed to work with TileHealthSystem.
     /// </summary>
     public void DamageFloorTile(TileRef tileRef,
         float effectiveIntensity,
-        int maxTileBreak,
+        int maxTileBreak, //TODO: remove this
         bool canCreateVacuum,
         List<(Vector2i GridIndices, Tile Tile)> damagedTiles,
         ExplosionPrototype type)
@@ -526,29 +527,29 @@ public sealed partial class ExplosionSystem
         else if (tileDef.MapAtmosphere)
             canCreateVacuum = true; // is already a vacuum.
 
-        int tileBreakages = 0;
         var intensityLeft = (int)effectiveIntensity; //CARMINE: keeps track of how much intensity we've used up. return when it's at 0 because theres no explosion juice left
-        var tileHealthLeft = _tileHealthSystem.GetTileHealth(gridTileHealth, tileRef.GridIndices); //CARMINE
-        //TODO: fix maxtilebreak
 
-        while (maxTileBreak > tileBreakages)
+        while (intensityLeft > 0)
         {
-            //ok this should all just be handled by TileHealthSystem rather than here
+            // ok this should all just be handled by TileHealthSystem rather than here
             // fucking everything related to damaging tiles should be there actually. what am i doing here. i dont belong here
 
-            Logger.Info("MODIFYING HEALTH: -" + intensityLeft);
+            //applying damage
             _tileHealthSystem.ModifyTileHealth(gridTileHealth, tileRef.GridIndices, (int)intensityLeft);
 
-            tileBreakages++;
-            tileHealthLeft = tileHealthLeft - intensityLeft;
-            Logger.Info("TILE HEALTH LEFT: " + tileHealthLeft.ToString());
+            var tileHealthLeft = _tileHealthSystem.GetTileHealth(gridTileHealth, tileRef.GridIndices);
+
+            //if we applied all our damage & we are over 0 hp, we're done here
             if (tileHealthLeft > 0)
                 return;
 
+            //if we did not deal all our damage,
+            // 1. setup the intensity leftover...
             intensityLeft = tileHealthLeft * -1;    // ok so logic time
                                                     // if you have plating with 100 hp, and you deal 300 damage to it, it has -200 hp left.
                                                     // so the leftover intensity is -200 * -1.
-            Logger.Info("ITENSITY LEFT: " + intensityLeft.ToString());
+
+            // 2. check this stuff that upstream was checking...
 
             // does this have a base-turf that we can break it down to?
             if (string.IsNullOrEmpty(tileDef.BaseTurf))
@@ -557,23 +558,23 @@ public sealed partial class ExplosionSystem
             if (_tileDefinitionManager[tileDef.BaseTurf] is not ContentTileDefinition newDef)
                 return;
 
-            Logger.Info("Tile at " + tileRef.GridIndices + " broke into " + newDef.Name.ToString());
-
             if (newDef.MapAtmosphere && !canCreateVacuum)
                 return;
 
+            //Logger.Info("Tile at " + tileRef.GridIndices + " broke into " + newDef.Name.ToString());
+
+            // 3. actually change the tile into its baseturf
             tileDef = newDef;
-            // commenting this breaks the loop because the sethealth happens AFTER this. god damnit
-            // i hate race conditions
+
+            // 4. if the baseturf is NOT space, then fix it's tile health so that we can continue our loop.
+            // (if it IS space, then TileHealthSystem catches it with OnTileChanged and puts its hp to EmptyTileHealth.)
             if (tileDef.ID != "Space")
-            {
-                Logger.Info("SETTING HEALTH: -" + tileDef.TileMaxHealth);
-                tileHealthLeft = tileDef.TileMaxHealth; //reset the tile's health to the new max health
-            }
-            if (tileDef.TileId == tileRef.Tile.TypeId)
+                _tileHealthSystem.SetTileHealth(gridTileHealth, tileRef.GridIndices, tileDef.TileMaxHealth);
+
+            if (tileDef.TileId == tileRef.Tile.TypeId) //TODO: this might need to be out of the intensity loop
                 return;
 
-            damagedTiles.Add((tileRef.GridIndices, new Tile(tileDef.TileId)));
+            damagedTiles.Add((tileRef.GridIndices, new Tile(tileDef.TileId))); //TODO: this might need to be out of the intensity loop
         }
     }
 }

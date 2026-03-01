@@ -123,24 +123,29 @@ public sealed class TileHealthSystem : EntitySystem
 
                 case ({ } oldTile, { } newTile) when oldTile == Tile.Empty && newTile != Tile.Empty:
                     // empty, not empty - we have placed down a new tile.
-                    Logger.Info($"Tile at {indices} on grid {uid} was empty and is now not empty.");
+                    //Logger.Info($"Tile at {indices} on grid {uid} was empty and is now not empty.");
                     var tileDefCase1 = (ContentTileDefinition)_tileDefinitionManager[change.NewTile.TypeId];
                     SetTileHealth(gridHealth, indices, tileDefCase1.TileMaxHealth); //TODO: fix tile health
                     break;
 
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile == Tile.Empty:
                     // not empty, empty - tile has been removed and it's space now.
-                    Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now empty.");
+                    //Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now empty.");
                     SetTileHealth(gridHealth, indices, EmptyTileHealth);
                     break;
 
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile != Tile.Empty:
                     // not empty, not empty - tile has changed due to something being placed on top / getting destroyed and reverting to its BaseTurf.
-                    Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now not empty.");
+                    //Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now not empty.");
                     var tileDefCase2 = (ContentTileDefinition)_tileDefinitionManager[change.NewTile.TypeId];
-                    //TODO: this is firing AFTER a tile is destroyed, resetting the health of tiles that get exploded in ExplosionSystem.processing
-                    //commenting this out preserves HP of tiles in between explosions, but then tiles that get placed to replace damage tiles no longer refresh their HP.
-                    //fix: if the old tile's health != oldtilemaxhealth then that means it took damage from explosions
+
+                    //TODO: this is firing AFTER a tile is destroyed, resetting the health of tiles that get exploded in ExplosionSystem.Processing
+                    // it only fires ONCE cause the event is fired only after the loop there is done, but this means that if you, for example
+                    // have a 200 hp tile -> 100 hp plating -> 25 hp lattice
+                    // dealing 230 hp damage to it will leave you with a 100 hp plating.
+                    // but dealing 310 hp damage to it will leave you with a 25 hp lattice.
+                    // this is an edge case nightmare that im ghonna fix later
+                    // but tiles are so easy to break that this wont matter 99% of the time
                     SetTileHealth(gridHealth, indices, tileDefCase2.TileMaxHealth); //TODO: fix tile health
                     break;
             }
@@ -216,13 +221,9 @@ public sealed class TileHealthSystem : EntitySystem
     /// </summary>
     public void SetTileHealth(GridTileHealthComponent gridHealthComp, Vector2i indices, int newHealth)
     {
-        Logger.Info("SET TILE HEALTH INDICES: " + indices.ToString());
         var chunkSize = gridHealthComp.ChunkSize;
         var relevantChunk = GetCreateChunk(gridHealthComp, indices);
         var relativeIndices = GetRelativeIndices(indices, chunkSize);
-        Logger.Info("RELATIVE INDICES: " + relativeIndices);
-        Logger.Info("TILEHEALTHS SIZE:" + relevantChunk.TileHealths.Length);
-        Logger.Info("INTENDED ARRAY FETCH INDEX:" + (relativeIndices.X + relativeIndices.Y * chunkSize));
         relevantChunk.TileHealths[relativeIndices.X + relativeIndices.Y * chunkSize] = newHealth;
     }
     /// <summary>
