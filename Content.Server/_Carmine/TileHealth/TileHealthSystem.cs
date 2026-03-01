@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Atmos.Components;
 using Content.Shared.Maps;
 using Robust.Server.GameObjects;
@@ -24,6 +25,7 @@ public sealed class TileHealthSystem : EntitySystem
         SubscribeLocalEvent<GridTileHealthComponent, ComponentInit>(OnGridTileHealthInit);
         SubscribeLocalEvent<GridTileHealthComponent, ComponentStartup>(OnGridTileHealthStartup);
         SubscribeLocalEvent<GridTileHealthComponent, GridSplitEvent>(OnGridSplit);
+        SubscribeLocalEvent<GridTileHealthComponent, TileChangedEvent>(OnTileChanged);
     }
 
     //////// haha this is actually done in AutomaticAtmosSystem but leaving it here so you see what it does
@@ -68,25 +70,10 @@ public sealed class TileHealthSystem : EntitySystem
         if (!TryComp(uid, out MapGridComponent? mapGrid)) //This should never happen, but just in case...!
             return;
 
-        // foreach (var indices in component.Tiles.Keys)
-        // {
-        //     component.InvalidatedCoords.Add(indices);
-        // }
-
         var enumerator = _mapSystem.GetAllTilesEnumerator(uid, mapGrid); //grab all tiles on this grid
         while (enumerator.MoveNext(out var tile))
         {
             var gridIndices = tile.Value.GridIndices;
-
-            //// ASS BACKWARDS WAY OF DOING THIS, uncomment if the clean version doesn't work.
-            //// this version is like a 1:1 copy of how atmos does it but we dont need all this
-            // if (!_mapSystem.TryGetTile(mapGrid, gridIndices, out var rawTile))  //try to grab the raw tile data. we need this to navigate to the ContentTileDefinition
-            // {                                                                   //but this might be an ass backwards way of doing it. i'm just copying what atmos does
-            //     Log.Warning($"Failed to get tile at {gridIndices} on grid {uid}");
-            //     continue;
-            // }
-            // var tileDef = (ContentTileDefinition)_tileDefinitionManager[rawTile.TypeId];
-
 
             var tileDef = (ContentTileDefinition)_tileDefinitionManager[tile.Value.Tile.TypeId];
 
@@ -141,6 +128,38 @@ public sealed class TileHealthSystem : EntitySystem
         tile.GridIndices = index;
         tile.Health = 100; //default health, just in case this ever returns a new tile.
         return tile;
+    }
+
+    private void OnTileChanged(EntityUid uid, GridTileHealthComponent gridHealth, ref TileChangedEvent args)
+    {
+        foreach (var change in args.Changes)
+        {
+            var indices = change.GridIndices;
+            switch ((change.OldTile, change.NewTile))
+            {
+                case ({ } oldTile, { } newTile) when oldTile == Tile.Empty && newTile == Tile.Empty:
+                    // empty, empty - this should never happen cuz it's space -> space.
+                    Logger.Warning($"TileChangedEvent for grid {uid} had a change where both the old and new tile were empty. This should never happen!");
+                    break;
+
+                case ({ } oldTile, { } newTile) when oldTile == Tile.Empty && newTile != Tile.Empty:
+                    // empty, not empty - we have placed down a new tile.
+                    Logger.Info($"Tile at {indices} on grid {uid} was empty and is now not empty.");
+                    //SetTileHealth(uid, gridHealth, indices, 100);
+                    break;
+
+                case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile == Tile.Empty:
+                    // not empty, empty - tile has been removed and it's space now.
+                    Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now empty.");
+                    break;
+
+                case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile != Tile.Empty:
+                    // not empty, not empty - tile has changed due to something being placed on top / getting destroyed and reverting to its BaseTurf.
+                    Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now not empty.");
+                    //SetTileHealth(uid, gridHealth, indices, 100);
+                    break;
+            }
+        }
     }
 
     /// <summary>
