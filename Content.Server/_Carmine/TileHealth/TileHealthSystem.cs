@@ -101,17 +101,12 @@ public sealed class TileHealthSystem : EntitySystem
             {
                 var indices = tile.Value.GridIndices;
 
-                // This split event happens *before* the spaced tiles have been invalidated, therefore we can still
-                // access their gas data. On the next atmos update tick, these tiles will be spaced. Poof!
                 if (!originalGridHealth.Tiles.TryGetValue(indices, out var tileHealth))
                     continue;
 
-                // The new grid atmosphere has been initialized, meaning it has all the needed TileAtmospheres...
-                if (!newGridHealth.Tiles.TryGetValue(indices, out var newTileHealth))
-                    // Let's be honest, this is really not gonna happen, but just in case...!
+                if (!newGridHealth.Tiles.TryGetValue(indices, out var newTileHealth)) //atmossystem does this. idk why and TODO: see if gridsplit works when removing this
                     continue;
 
-                // Copy a bunch of data over... Not great, maybe put this in TileAtmosphere?
                 newTileHealth.Health = tileHealth.Health;
             }
         }
@@ -146,17 +141,19 @@ public sealed class TileHealthSystem : EntitySystem
                     // empty, not empty - we have placed down a new tile.
                     Logger.Info($"Tile at {indices} on grid {uid} was empty and is now not empty.");
                     //SetTileHealth(uid, gridHealth, indices, 100);
+                    gridHealth.Tiles.Add(indices, new TileHealth(uid, indices, 100)); //TODO: fix tile health
                     break;
 
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile == Tile.Empty:
                     // not empty, empty - tile has been removed and it's space now.
                     Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now empty.");
+                    gridHealth.Tiles.Remove(indices);
                     break;
 
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile != Tile.Empty:
                     // not empty, not empty - tile has changed due to something being placed on top / getting destroyed and reverting to its BaseTurf.
                     Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now not empty.");
-                    //SetTileHealth(uid, gridHealth, indices, 100);
+                    SetTileHealth(uid, gridHealth, indices, 100); //TODO: fix tile health
                     break;
             }
         }
