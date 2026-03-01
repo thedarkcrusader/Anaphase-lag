@@ -22,7 +22,6 @@ public sealed class AutomaticAtmosSystem : EntitySystem
 
     private void OnMassDataChanged(Entity<MapGridComponent> ent, ref MassDataChangedEvent ev)
     {
-        Logger.Info($"Mass data changed for grid {ent}. New mass: {ev.NewMass}");
         ///CARMINE BEGIN - adding GridTileHealthComponent here to avoid duplicate event subscription
         if (!TryComp<GridTileHealthComponent>(ent, out var gridTileHealth))
         {

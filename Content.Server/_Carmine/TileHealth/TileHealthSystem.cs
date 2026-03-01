@@ -44,28 +44,12 @@ public sealed class TileHealthSystem : EntitySystem
     //         AddComp<GridTileHealthComponent>(ent);
     //         Log.Info($"Giving grid {ent} GridTileHealthComponent.");
     //     }
-
-    //     AddComp<GridTileHealthComponent>(ent);
-    //     Log.Info($"Giving grid {ent} GridTileHealthComponent.");
-
+    //     ... (unrelated atmos stuff)
     //     return;
     // }
 
     /// <summary>
-    /// When a new GridTileHealthComponent is init'd, we set the GridIndex of each TileHealth in its Tiles dict (to the grid's uid).
-    /// PART 1/2 OF TILE SETUP
-    /// </summary>
-    // private void OnGridTileHealthInit(EntityUid uid, GridTileHealthComponent component, ComponentInit args)
-    // {
-    //     foreach (var tile in component.Tiles.Values)
-    //     {
-    //         tile.GridIndex = uid;
-    //     }
-    // }
-
-    /// <summary>
     /// Post-initialization, we fill out the tile healths of the GridTileHealthComponent.
-    /// PART 2/2 OF TILE SETUP
     /// </summary>
     private void OnGridTileHealthStartup(EntityUid uid, GridTileHealthComponent component, ComponentStartup args)
     {
@@ -88,7 +72,9 @@ public sealed class TileHealthSystem : EntitySystem
         }
     }
 
-    //TODO: edge case check, see if damaged tiles on split grids have their HP refreshed or they stay damaged
+    /// <summary>
+    /// This handles transferring damage values to tiles, if grids split apart.
+    /// </summary>
     private void OnGridSplit(EntityUid uid, GridTileHealthComponent originalGridHealth, ref GridSplitEvent args)
     {
         foreach (var newGrid in args.NewGrids)
@@ -121,7 +107,7 @@ public sealed class TileHealthSystem : EntitySystem
     }
 
     /// <summary>
-    /// this function handles the grid health stuff when a tile changes. look at the comments for the switch case to figure out which
+    /// This function handles different behaviours related to GridTileHealthComponent, when a tile changes (destroyed/replaced).
     /// </summary>
     private void OnTileChanged(EntityUid uid, GridTileHealthComponent gridHealth, ref TileChangedEvent args)
     {
@@ -145,13 +131,16 @@ public sealed class TileHealthSystem : EntitySystem
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile == Tile.Empty:
                     // not empty, empty - tile has been removed and it's space now.
                     Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now empty.");
-                    SetTileHealth(gridHealth, indices, -1);
+                    SetTileHealth(gridHealth, indices, EmptyTileHealth);
                     break;
 
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile != Tile.Empty:
                     // not empty, not empty - tile has changed due to something being placed on top / getting destroyed and reverting to its BaseTurf.
                     Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now not empty.");
                     var tileDefCase2 = (ContentTileDefinition)_tileDefinitionManager[change.NewTile.TypeId];
+                    //TODO: this is firing AFTER a tile is destroyed, resetting the health of tiles that get exploded in ExplosionSystem.processing
+                    //commenting this out preserves HP of tiles in between explosions, but then tiles that get placed to replace damage tiles no longer refresh their HP.
+                    //fix: if the old tile's health != oldtilemaxhealth then that means it took damage from explosions
                     SetTileHealth(gridHealth, indices, tileDefCase2.TileMaxHealth); //TODO: fix tile health
                     break;
             }
@@ -236,6 +225,9 @@ public sealed class TileHealthSystem : EntitySystem
         Logger.Info("INTENDED ARRAY FETCH INDEX:" + (relativeIndices.X + relativeIndices.Y * chunkSize));
         relevantChunk.TileHealths[relativeIndices.X + relativeIndices.Y * chunkSize] = newHealth;
     }
+    /// <summary>
+    /// Returns the health of the tile at indices.
+    /// </summary>
     public int GetTileHealth(GridTileHealthComponent gridHealthComp, Vector2i indices)
     {
         var chunkSize = gridHealthComp.ChunkSize;

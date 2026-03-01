@@ -515,52 +515,66 @@ public sealed partial class ExplosionSystem
             || tileDef.Indestructible)
             return;
 
+        if (!TryComp<GridTileHealthComponent>(tileRef.GridUid, out var gridTileHealth))
+        {
+            Logger.Warning("Failed to get GridTileHealthComponent for grid " + tileRef.GridUid);
+            return;
+        }
+
         if (!CanCreateVacuum)
             canCreateVacuum = false;
         else if (tileDef.MapAtmosphere)
             canCreateVacuum = true; // is already a vacuum.
 
         int tileBreakages = 0;
-        //while (maxTileBreak > tileBreakages && _robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
-        // while (maxTileBreak > tileBreakages)
-        // {
-        if (!TryComp<GridTileHealthComponent>(tileRef.GridUid, out var gridTileHealth))
+        var intensityLeft = (int)effectiveIntensity; //CARMINE: keeps track of how much intensity we've used up. return when it's at 0 because theres no explosion juice left
+        var tileHealthLeft = _tileHealthSystem.GetTileHealth(gridTileHealth, tileRef.GridIndices); //CARMINE
+        //TODO: fix maxtilebreak
+
+        while (maxTileBreak > tileBreakages)
         {
-            Logger.Warning("Failed to get GridTileHealthComponent for grid " + tileRef.GridUid);
-            return;
+            //ok this should all just be handled by TileHealthSystem rather than here
+            // fucking everything related to damaging tiles should be there actually. what am i doing here. i dont belong here
+
+            Logger.Info("MODIFYING HEALTH: -" + intensityLeft);
+            _tileHealthSystem.ModifyTileHealth(gridTileHealth, tileRef.GridIndices, (int)intensityLeft);
+
+            tileBreakages++;
+            tileHealthLeft = tileHealthLeft - intensityLeft;
+            Logger.Info("TILE HEALTH LEFT: " + tileHealthLeft.ToString());
+            if (tileHealthLeft > 0)
+                return;
+
+            intensityLeft = tileHealthLeft * -1;    // ok so logic time
+                                                    // if you have plating with 100 hp, and you deal 300 damage to it, it has -200 hp left.
+                                                    // so the leftover intensity is -200 * -1.
+            Logger.Info("ITENSITY LEFT: " + intensityLeft.ToString());
+
+            // does this have a base-turf that we can break it down to?
+            if (string.IsNullOrEmpty(tileDef.BaseTurf))
+                return;
+
+            if (_tileDefinitionManager[tileDef.BaseTurf] is not ContentTileDefinition newDef)
+                return;
+
+            Logger.Info("Tile at " + tileRef.GridIndices + " broke into " + newDef.Name.ToString());
+
+            if (newDef.MapAtmosphere && !canCreateVacuum)
+                return;
+
+            tileDef = newDef;
+            // commenting this breaks the loop because the sethealth happens AFTER this. god damnit
+            // i hate race conditions
+            if (tileDef.ID != "Space")
+            {
+                Logger.Info("SETTING HEALTH: -" + tileDef.TileMaxHealth);
+                tileHealthLeft = tileDef.TileMaxHealth; //reset the tile's health to the new max health
+            }
+            if (tileDef.TileId == tileRef.Tile.TypeId)
+                return;
+
+            damagedTiles.Add((tileRef.GridIndices, new Tile(tileDef.TileId)));
         }
-        Logger.Info("TRYING TO BREAK TILE AT " + tileRef.GridIndices  + " GRID ID: " + tileRef.GridUid + " MAX HP: " + tileDef.TileMaxHealth);
-        _tileHealthSystem.ModifyTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices, (int)effectiveIntensity);
-        Logger.Info("HP AFTER: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices));
-
-        tileBreakages++;
-        // effectiveIntensity -= type.TileBreakRerollReduction;
-
-        if (_tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices) > 0)
-            return;
-
-        // does this have a base-turf that we can break it down to?
-        if (string.IsNullOrEmpty(tileDef.BaseTurf))
-            return;
-
-        if (_tileDefinitionManager[tileDef.BaseTurf] is not ContentTileDefinition newDef)
-            return;
-
-        Logger.Info("Tile at " + tileRef.GridIndices + " broke into " + newDef.Name.ToString());
-
-        if (newDef.MapAtmosphere && !canCreateVacuum)
-            return;
-
-        tileDef = newDef;
-        if (tileDef.ID != "Space")
-            _tileHealthSystem.SetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices, tileDef.TileMaxHealth); //reset the tile's health to the new max health
-        Logger.Info("HP AFTER RESET: " + _tileHealthSystem.GetTileHealth(tileRef.GridUid, gridTileHealth, tileRef.GridIndices));
-        //}
-
-        if (tileDef.TileId == tileRef.Tile.TypeId)
-            return;
-
-        damagedTiles.Add((tileRef.GridIndices, new Tile(tileDef.TileId)));
     }
 }
 
