@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Atmos.Components;
 using Content.Shared.Maps;
@@ -18,11 +19,12 @@ public sealed class TileHealthSystem : EntitySystem
 {
     [Dependency] private readonly MapSystem _mapSystem = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
+    private const int EmptyTileHealth = -1; //used to mark "empty" tiles and for comparescent purposes.
     public override void Initialize()
     {
         // to avoid duplicate event subscription, we do this in AutomaticAtmosSystem.cs
         // SubscribeLocalEvent<MapGridComponent, MassDataChangedEvent>(OnMassDataChanged);
-        SubscribeLocalEvent<GridTileHealthComponent, ComponentInit>(OnGridTileHealthInit);
+        // SubscribeLocalEvent<GridTileHealthComponent, ComponentInit>(OnGridTileHealthInit);
         SubscribeLocalEvent<GridTileHealthComponent, ComponentStartup>(OnGridTileHealthStartup);
         SubscribeLocalEvent<GridTileHealthComponent, GridSplitEvent>(OnGridSplit);
         SubscribeLocalEvent<GridTileHealthComponent, TileChangedEvent>(OnTileChanged);
@@ -53,13 +55,13 @@ public sealed class TileHealthSystem : EntitySystem
     /// When a new GridTileHealthComponent is init'd, we set the GridIndex of each TileHealth in its Tiles dict (to the grid's uid).
     /// PART 1/2 OF TILE SETUP
     /// </summary>
-    private void OnGridTileHealthInit(EntityUid uid, GridTileHealthComponent component, ComponentInit args)
-    {
-        foreach (var tile in component.Tiles.Values)
-        {
-            tile.GridIndex = uid;
-        }
-    }
+    // private void OnGridTileHealthInit(EntityUid uid, GridTileHealthComponent component, ComponentInit args)
+    // {
+    //     foreach (var tile in component.Tiles.Values)
+    //     {
+    //         tile.GridIndex = uid;
+    //     }
+    // }
 
     /// <summary>
     /// Post-initialization, we fill out the tile healths of the GridTileHealthComponent.
@@ -67,21 +69,26 @@ public sealed class TileHealthSystem : EntitySystem
     /// </summary>
     private void OnGridTileHealthStartup(EntityUid uid, GridTileHealthComponent component, ComponentStartup args)
     {
-        if (!TryComp(uid, out MapGridComponent? mapGrid)) //This should never happen, but just in case...!
+        if (!TryComp(uid, out MapGridComponent? mapGrid))
             return;
 
         var enumerator = _mapSystem.GetAllTilesEnumerator(uid, mapGrid); //grab all tiles on this grid
         while (enumerator.MoveNext(out var tile))
         {
+            if (tile == null)
+                continue;
             var gridIndices = tile.Value.GridIndices;
 
             var tileDef = (ContentTileDefinition)_tileDefinitionManager[tile.Value.Tile.TypeId];
 
-            component.Tiles.Add(gridIndices, new TileHealth(uid, gridIndices, tileDef.TileMaxHealth));
+            var chunk = GetCreateChunk(component, gridIndices);
+
+            var rel = GetRelativeIndices(gridIndices, component.ChunkSize);
+            chunk.TileHealths[rel.X + rel.Y * component.ChunkSize] = tileDef.TileMaxHealth; //they spawn with full hp
         }
     }
 
-
+    //TODO: edge case check, see if damaged tiles on split grids have their HP refreshed or they stay damaged
     private void OnGridSplit(EntityUid uid, GridTileHealthComponent originalGridHealth, ref GridSplitEvent args)
     {
         foreach (var newGrid in args.NewGrids)
@@ -97,17 +104,18 @@ public sealed class TileHealthSystem : EntitySystem
             // We assume the tiles on the new grid have the same coordinates as they did on the old grid...
             var enumerator = _mapSystem.GetAllTilesEnumerator(newGrid, mapGrid);
 
+            //purpose of this is to translate health & damage values to the new set
             while (enumerator.MoveNext(out var tile))
             {
                 var indices = tile.Value.GridIndices;
-
-                if (!originalGridHealth.Tiles.TryGetValue(indices, out var tileHealth))
+                var oldTileHealth = GetTileHealth(originalGridHealth, indices);//fetching it here so we don't fetch it twice
+                if (oldTileHealth == EmptyTileHealth)
                     continue;
 
-                if (!newGridHealth.Tiles.TryGetValue(indices, out var newTileHealth)) //atmossystem does this. idk why and TODO: see if gridsplit works when removing this
+                if (GetTileHealth(newGridHealth, indices) == EmptyTileHealth)
                     continue;
 
-                newTileHealth.Health = tileHealth.Health;
+                SetTileHealth(newGridHealth, indices, oldTileHealth);
             }
         }
     }
@@ -131,60 +139,108 @@ public sealed class TileHealthSystem : EntitySystem
                     // empty, not empty - we have placed down a new tile.
                     Logger.Info($"Tile at {indices} on grid {uid} was empty and is now not empty.");
                     var tileDefCase1 = (ContentTileDefinition)_tileDefinitionManager[change.NewTile.TypeId];
-                    gridHealth.Tiles.Add(indices, new TileHealth(uid, indices, tileDefCase1.TileMaxHealth)); //TODO: fix tile health
+                    SetTileHealth(gridHealth, indices, tileDefCase1.TileMaxHealth); //TODO: fix tile health
                     break;
 
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile == Tile.Empty:
                     // not empty, empty - tile has been removed and it's space now.
                     Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now empty.");
-                    gridHealth.Tiles.Remove(indices);
+                    SetTileHealth(gridHealth, indices, -1);
                     break;
 
                 case ({ } oldTile, { } newTile) when oldTile != Tile.Empty && newTile != Tile.Empty:
                     // not empty, not empty - tile has changed due to something being placed on top / getting destroyed and reverting to its BaseTurf.
                     Logger.Info($"Tile at {indices} on grid {uid} was not empty and is now not empty.");
                     var tileDefCase2 = (ContentTileDefinition)_tileDefinitionManager[change.NewTile.TypeId];
-                    SetTileHealth(uid, gridHealth, indices, tileDefCase2.TileMaxHealth); //TODO: fix tile health
+                    SetTileHealth(gridHealth, indices, tileDefCase2.TileMaxHealth); //TODO: fix tile health
                     break;
             }
         }
     }
 
     /// <summary>
-    /// helper function that grabs an existing tileHealth at those indices, and if not, adds that tile to the grid health component.
+    /// copied from mono's SharedShipRepairSystem. Returns the indices of the chunk that contains the specified gridIndices.
     /// </summary>
-    private TileHealth GetOrNewTile(EntityUid owner, GridTileHealthComponent gridHealth, Vector2i index)
+    /// <param name="gridIndices"></param>
+    /// <param name="chunkSize"></param>
+    /// <returns></returns>
+    private Vector2i GetTileHealthChunkIndices(Vector2i gridIndices, int chunkSize)
     {
-        var tile = gridHealth.Tiles.GetOrNew(index, out var existing);
-        if (existing)
-            return tile;
-
-        tile.GridIndex = owner;
-        tile.GridIndices = index;
-        tile.Health = 999; //TODO: figure out what to do about this health value for getting NEW tiles, or figure out if we ever even get NEW tiles.
-        return tile;
+        var xCoord = gridIndices.X < 0 ? 1 - chunkSize + gridIndices.X : gridIndices.X;
+        var yCoord = gridIndices.Y < 0 ? 1 - chunkSize + gridIndices.Y : gridIndices.Y;
+        var x = xCoord / chunkSize;
+        var y = yCoord / chunkSize;
+        return new Vector2i(x, y);
     }
+
+    /// <summary>
+    /// copied from mono's SharedShipRepairSystem. Returns the chunk-specific indices of these gridIndices.
+    /// </summary>
+    private Vector2i GetRelativeIndices(Vector2i gridIndices, int chunkSize)
+    {
+        var x = MathHelper.Mod(gridIndices.X, chunkSize);
+        var y = MathHelper.Mod(gridIndices.Y, chunkSize);
+        return new Vector2i(x, y);
+    }
+
+    /// <summary>
+    /// copied from mono's SharedShipRepairSystem. Gets OR creates & gets the chunk in the gridIndices of the GridTileHealthComp data.
+    /// </summary>
+    private TileHealthChunk GetCreateChunk(GridTileHealthComponent data, Vector2i gridIndices)
+    {
+        var chunkSize = data.ChunkSize;
+        var chunkIndices = GetTileHealthChunkIndices(gridIndices, chunkSize);
+
+        if (!data.Chunks.TryGetValue(chunkIndices, out var chunk))
+        {
+            chunk = new TileHealthChunk
+            {
+                TileHealths = new int[chunkSize * chunkSize]
+            };
+            Array.Fill<int>(chunk.TileHealths, EmptyTileHealth);
+            data.Chunks[chunkIndices] = chunk;
+        }
+        return chunk;
+    }
+    /// <summary>
+    /// copied from mono's SharedShipRepairSystem. Returns the chunk located at the specified gridIndices, inside data.
+    /// </summary>
+    private bool TryGetChunk(GridTileHealthComponent data, Vector2i gridIndices, [NotNullWhen(true)] out TileHealthChunk? chunk)
+    {
+        var chunkSize = data.ChunkSize;
+        var chunkIndices = GetTileHealthChunkIndices(gridIndices, chunkSize);
+        return data.Chunks.TryGetValue(chunkIndices, out chunk);
+    }
+
     /// <summary>
     /// Modify tile HP by the specified amount. Negative = repair, positive = damage.
     /// </summary>
-    public void ModifyTileHealth(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices, int damage)
+    public void ModifyTileHealth(GridTileHealthComponent gridHealthComp, Vector2i indices, int damage)
     {
-        var tile = GetOrNewTile(grid, gridHealthComp, indices);
-        tile.Health -= damage;
+        var chunkSize = gridHealthComp.ChunkSize;
+        var relevantChunk = GetCreateChunk(gridHealthComp, indices);
+        var relativeIndices = GetRelativeIndices(indices, chunkSize);
+        relevantChunk.TileHealths[relativeIndices.X + relativeIndices.Y * chunkSize] -= damage;
     }
     /// <summary>
     /// Set the tile HP to this exact amount.
     /// </summary>
-
-    public void SetTileHealth(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices, int newHealth)
+    public void SetTileHealth(GridTileHealthComponent gridHealthComp, Vector2i indices, int newHealth)
     {
-        var tile = GetOrNewTile(grid, gridHealthComp, indices);
-        tile.Health = newHealth;
+        Logger.Info("SET TILE HEALTH INDICES: " + indices.ToString());
+        var chunkSize = gridHealthComp.ChunkSize;
+        var relevantChunk = GetCreateChunk(gridHealthComp, indices);
+        var relativeIndices = GetRelativeIndices(indices, chunkSize);
+        Logger.Info("RELATIVE INDICES: " + relativeIndices);
+        Logger.Info("TILEHEALTHS SIZE:" + relevantChunk.TileHealths.Length);
+        Logger.Info("INTENDED ARRAY FETCH INDEX:" + (relativeIndices.X + relativeIndices.Y * chunkSize));
+        relevantChunk.TileHealths[relativeIndices.X + relativeIndices.Y * chunkSize] = newHealth;
     }
-    public int GetTileHealth(EntityUid grid, GridTileHealthComponent gridHealthComp, Vector2i indices)
+    public int GetTileHealth(GridTileHealthComponent gridHealthComp, Vector2i indices)
     {
-        var tile = GetOrNewTile(grid, gridHealthComp, indices);
-        return tile.Health;
+        var chunkSize = gridHealthComp.ChunkSize;
+        var relevantChunk = GetCreateChunk(gridHealthComp, indices);
+        var relativeIndices = GetRelativeIndices(indices, chunkSize);
+        return relevantChunk.TileHealths[relativeIndices.X + relativeIndices.Y * chunkSize];
     }
-
 }
