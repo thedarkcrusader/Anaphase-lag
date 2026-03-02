@@ -14,6 +14,11 @@ namespace Content.Server._Carmine.TileHealth;
 /// <summary>
 /// This handles everything relating to tiles having health. In CARMINE this is used for shipguns hitting tiles and not much else.
 /// This is mostly based of fof AtmosSystem + GridAtmosphereComponent + TileAtmosphere, but is a lot simpler because it only needs to store a mutable health value and not much else.
+/// TODO: handle making a new CanHitFloor component for projectiles & dealing damage to floors
+/// TODO: handle repairing floors with a welder
+/// TODO: look at DirectionalTilingSystem and make a decal appear on tiles that have been damaged, and remove it once repaired
+/// TODO: refactor ExplosionSystem.Processing so that it pings this system to deal damage & replace tiles, rather than doing the logic there.
+/// ideally this should handle everything regarding tiles being damaged, and other systems just do ModifyTileHealth.
 /// </summary>
 public sealed class TileHealthSystem : EntitySystem
 {

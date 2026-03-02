@@ -66,11 +66,17 @@ namespace Content.Shared.Maps
         public PrototypeFlags<ToolQualityPrototype> DeconstructTools { get; set; } = new();
 
         /// <summary>
-        /// .2 | 2025 - the maximum health of this tile prototype (and how much health it will SPAWN WITH).
+        /// CARMINE - the maximum health of this tile prototype (and how much health it will SPAWN WITH).
         /// Prototypes are immutable, but the actual health handling is done in TileHealthSystem.cs. This is just needed
         /// so that we can have different max HP per tile.
         /// </summary>
         [DataField("tileMaxHealth")] public int TileMaxHealth { get; private set; } = 100;
+
+        /// <summary>
+        /// CARMINE - tool quality used to repair a tile. This is almost always ghonna be welding, but set it to "null" for stuff like asteroids or grass I guess.
+        /// </summary>
+        [DataField]
+        public ProtoId<ToolQualityPrototype>? RepairToolQuality { get; set; } = "Welding";
 
         /// <summary>
         /// Effective mass of this tile for grid impacts.

@@ -571,10 +571,10 @@ public sealed partial class ExplosionSystem
             if (tileDef.ID != "Space")
                 _tileHealthSystem.SetTileHealth(gridTileHealth, tileRef.GridIndices, tileDef.TileMaxHealth);
 
-            if (tileDef.TileId == tileRef.Tile.TypeId) //TODO: this might need to be out of the intensity loop
+            if (tileDef.TileId == tileRef.Tile.TypeId) //this is out of the {} on upstream but its needed here
                 return;
 
-            damagedTiles.Add((tileRef.GridIndices, new Tile(tileDef.TileId))); //TODO: this might need to be out of the intensity loop
+            damagedTiles.Add((tileRef.GridIndices, new Tile(tileDef.TileId))); //this is out of the {} on upstream but its needed here
         }
     }
 }
