@@ -120,7 +120,7 @@ public abstract partial class SharedToolSystem
             {
                 Logger.Info("TILE FULL HEALTH");
                 //_popup.PopupClient(Loc.GetString("welder-repair-tile-full-health"), ent, user); //i have no idea why this doesn't work. this is how SharedToolSystem.Welder does it.
-                _popup.PopupPredicted(Loc.GetString("welder-repair-tile-full-health"), user, null);
+                _popup.PopupPredicted(Loc.GetString("welder-repair-tile-full-health"), user, null); //this shows it to everyone. when u figure out how popupclient works, use that instead
                 return false;
             }
         }
