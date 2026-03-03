@@ -76,7 +76,7 @@ namespace Content.Shared.Maps
         /// CARMINE - tool quality used to repair a tile. This is almost always ghonna be welding, but set it to "null" for stuff like asteroids or grass I guess.
         /// </summary>
         [DataField]
-        public ProtoId<ToolQualityPrototype>? RepairToolQuality { get; set; } = "Welding";
+        public PrototypeFlags<ToolQualityPrototype> RepairTools { get; set; } = new(["Welding"]);
 
         /// <summary>
         /// Effective mass of this tile for grid impacts.

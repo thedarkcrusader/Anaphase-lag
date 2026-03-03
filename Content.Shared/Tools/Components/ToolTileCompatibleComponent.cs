@@ -34,10 +34,11 @@ public sealed partial class TileToolDoAfterEvent : DoAfterEvent
     public Vector2i GridTile;
     public bool AreWeRepairing; //CARMINE: extend this to support repairing tiles too. true - fixing tileHP. false - deconstructing tile to its baseTurf
 
-    public TileToolDoAfterEvent(NetEntity grid, Vector2i gridTile)
+    public TileToolDoAfterEvent(NetEntity grid, Vector2i gridTile, bool areWeRepairing) //CARMINE
     {
         Grid = grid;
         GridTile = gridTile;
+        AreWeRepairing = areWeRepairing; //CARMINE
     }
 
     public override DoAfterEvent Clone()

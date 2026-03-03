@@ -1,9 +1,10 @@
-using Content.Shared._Carmine.TileHealth;
+using Content.Shared._Carmine.TileHealth; //carmine
 using Content.Shared.Database;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
+using Content.Shared.Popups; //carmine
 using Content.Shared.Tools.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -16,7 +17,7 @@ namespace Content.Shared.Tools.Systems;
 public abstract partial class SharedToolSystem
 {
     [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedTileHealthSystem _shTiHeSy = default!;
+    [Dependency] private readonly SharedTileHealthSystem _shTiHeSy = default!; //CARMINE
 
     public void InitializeTile()
     {
@@ -91,7 +92,7 @@ public abstract partial class SharedToolSystem
         var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
 
         //CARMINE: are we repairing a tile or deconstructing it?
-        if (tileDef.RepairToolQuality != null && tool.Qualities.ContainsAny(tileDef.RepairToolQuality))
+        if (tool.Qualities.ContainsAny(tileDef.RepairTools))
             areWeRepairing = true;
         else if (!tool.Qualities.ContainsAny(tileDef.DeconstructTools)) //CARMINE: only bother checking this if we aren't repairing
             return false;
@@ -106,7 +107,7 @@ public abstract partial class SharedToolSystem
         if (!InteractionSystem.InRangeUnobstructed(user, coordinates, popup: false))
             return false;
 
-        var args = new TileToolDoAfterEvent(GetNetEntity(gridUid), tileRef.GridIndices);
+        var args = new TileToolDoAfterEvent(GetNetEntity(gridUid), tileRef.GridIndices, areWeRepairing);
         UseTool(ent, user, ent, comp.Delay, tool.Qualities, args, out _, toolComponent: tool);
         return true;
     }
@@ -127,7 +128,7 @@ public abstract partial class SharedToolSystem
     {
         Logger.Info("TRY REPAIR WITH TOOL QUALITIES RUNNING");
         var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
-        if (tileDef.RepairToolQuality != null && withToolQualities.ContainsAny(tileDef.RepairToolQuality))
+        if (withToolQualities.ContainsAny(tileDef.RepairTools))
         {
             // don't do this on the client or else the tile entity spawn mispredicts and looks horrible
             return _net.IsClient || _shTiHeSy.RepairTile(tileRef);

@@ -91,6 +91,7 @@
     qualities: Welding
   - type: Welder
   - type: ToolTileCompatible #CARMINE
+    delay: 1
   - type: PointLight
     enabled: false
     radius: 1.5
