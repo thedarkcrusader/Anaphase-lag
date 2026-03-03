@@ -509,7 +509,7 @@ public sealed partial class ExplosionSystem
     public void DamageFloorTile(TileRef tileRef,
         float effectiveIntensity,
         int maxTileBreak, //TODO: remove this
-        bool canCreateVacuum,
+        bool canCreateVacuum, //TODO: remove this
         List<(Vector2i GridIndices, Tile Tile)> damagedTiles,
         ExplosionPrototype type)
     {
