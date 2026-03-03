@@ -57,13 +57,13 @@ public abstract partial class SharedToolSystem
 
         if (args.AreWeRepairing)
         {
-            Logger.Info("ATTEMPTING REPAIR");
+            //_popup.PopupClient(Loc.GetString("welder-repair-tile-repair-success"), args.User, args.User); //i have no idea why this doesn't work. this is how SharedToolSystem.Welder does it.
+            _popup.PopupPredicted(Loc.GetString("welder-repair-tile-repair-success"), args.User, null);
             if (!TryRepairWithToolQualities(tileRef, tool.Qualities))
                 return;
         }
         else
         {
-            Logger.Info("ATTEMPTING DECONSTRUCT");
             if (!TryDeconstructWithToolQualities(tileRef, tool.Qualities))
                 return;
         }
@@ -108,6 +108,22 @@ public abstract partial class SharedToolSystem
             return false;
 
         var args = new TileToolDoAfterEvent(GetNetEntity(gridUid), tileRef.GridIndices, areWeRepairing);
+        if (areWeRepairing)
+        {
+            //this is a bit more heavyweight than deconstructing, so:
+            Logger.Info("ATTEMPTING REPAIR");
+            // 1. check/grab gridtilehealthcomp. we do this here cuz we dont need to grab it if we aren't repairing
+            if (!TryComp<GridTileHealthComponent>(gridUid, out var gridHealth))
+                return false;
+            // 2. if the tile health is >= tileproto's max health, then no need to repair & inform player.
+            if (_shTiHeSy.GetTileHealth(gridHealth, tileRef.GridIndices) >= tileDef.TileMaxHealth)
+            {
+                Logger.Info("TILE FULL HEALTH");
+                //_popup.PopupClient(Loc.GetString("welder-repair-tile-full-health"), ent, user); //i have no idea why this doesn't work. this is how SharedToolSystem.Welder does it.
+                _popup.PopupEntity(Loc.GetString("welder-repair-tile-full-health"), user, user);
+                return false;
+            }
+        }
         UseTool(ent, user, ent, comp.Delay, tool.Qualities, args, out _, toolComponent: tool);
         return true;
     }
@@ -130,6 +146,7 @@ public abstract partial class SharedToolSystem
         var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
         if (withToolQualities.ContainsAny(tileDef.RepairTools))
         {
+            Logger.Info("SHOULD SHOW tile repaired! now");
             // don't do this on the client or else the tile entity spawn mispredicts and looks horrible
             return _net.IsClient || _shTiHeSy.RepairTile(tileRef);
         }
