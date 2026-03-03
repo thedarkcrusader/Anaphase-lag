@@ -1,10 +1,9 @@
-namespace Content.Server._Carmine.TileHealth
+namespace Content.Shared._Carmine.TileHealth
 {
     /// <summary>
     ///     Component used to store the HP of all tiles contained in a grid.
-    ///     CARMINE TODO: move all of this to a chunk-based storage for better performance. Check mono's ShipRepairSystem for an example how, thanks Ilya!
     /// </summary>
-    [RegisterComponent, Serializable]
+    [RegisterComponent, Serializable, AutoGenerateComponentState]
     public sealed partial class GridTileHealthComponent : Component
     {
         /// <summary>

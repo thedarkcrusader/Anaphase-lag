@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+using Content.Shared._Carmine.TileHealth;
 using Content.Shared.Database;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Interaction;
@@ -16,6 +16,7 @@ namespace Content.Shared.Tools.Systems;
 public abstract partial class SharedToolSystem
 {
     [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly SharedTileHealthSystem _shTiHeSy = default!;
 
     public void InitializeTile()
     {
@@ -33,6 +34,7 @@ public abstract partial class SharedToolSystem
 
     private void OnToolTileComplete(Entity<ToolTileCompatibleComponent> ent, ref TileToolDoAfterEvent args)
     {
+        Logger.Info("ON TOOL TILE COMPLETE");
         var comp = ent.Comp;
         if (args.Handled || args.Cancelled)
             return;
@@ -54,11 +56,13 @@ public abstract partial class SharedToolSystem
 
         if (args.AreWeRepairing)
         {
+            Logger.Info("ATTEMPTING REPAIR");
             if (!TryRepairWithToolQualities(tileRef, tool.Qualities))
                 return;
         }
         else
         {
+            Logger.Info("ATTEMPTING DECONSTRUCT");
             if (!TryDeconstructWithToolQualities(tileRef, tool.Qualities))
                 return;
         }
@@ -72,6 +76,7 @@ public abstract partial class SharedToolSystem
 
     private bool UseToolOnTile(Entity<ToolTileCompatibleComponent?, ToolComponent?> ent, EntityUid user, EntityCoordinates clickLocation)
     {
+        Logger.Info("USE TOOL ON TILE RUNNING AT START");
         if (!Resolve(ent, ref ent.Comp1, ref ent.Comp2, false))
             return false;
 
@@ -108,11 +113,24 @@ public abstract partial class SharedToolSystem
 
     public bool TryDeconstructWithToolQualities(TileRef tileRef, PrototypeFlags<ToolQualityPrototype> withToolQualities)
     {
+        Logger.Info("TRY DECONSTRUCT WITH TOOL QUALITIES RUNNING");
         var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
         if (withToolQualities.ContainsAny(tileDef.DeconstructTools))
         {
             // don't do this on the client or else the tile entity spawn mispredicts and looks horrible
             return _net.IsClient || _tiles.DeconstructTile(tileRef);
+        }
+        return false;
+    }
+
+    public bool TryRepairWithToolQualities(TileRef tileRef, PrototypeFlags<ToolQualityPrototype> withToolQualities)
+    {
+        Logger.Info("TRY REPAIR WITH TOOL QUALITIES RUNNING");
+        var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
+        if (tileDef.RepairToolQuality != null && withToolQualities.ContainsAny(tileDef.RepairToolQuality))
+        {
+            // don't do this on the client or else the tile entity spawn mispredicts and looks horrible
+            return _net.IsClient || _shTiHeSy.RepairTile(tileRef);
         }
         return false;
     }

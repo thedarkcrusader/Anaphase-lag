@@ -1,4 +1,5 @@
 using Content.Server._Carmine.TileHealth;
+using Content.Shared._Carmine.TileHealth;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -25,7 +26,7 @@ namespace Content.Server.Explosion.EntitySystems;
 public sealed partial class ExplosionSystem
 {
 
-    [Dependency] private readonly TileHealthSystem _tileHealthSystem = default!; //CARMINE
+    [Dependency] private readonly SharedTileHealthSystem _sharedTileHealthSystem = default!; //CARMINE
     /// <summary>
     ///     Used to limit explosion processing time. See <see cref="MaxProcessingTime"/>.
     /// </summary>
@@ -535,9 +536,9 @@ public sealed partial class ExplosionSystem
             // fucking everything related to damaging tiles should be there actually. what am i doing here. i dont belong here
 
             //applying damage
-            _tileHealthSystem.ModifyTileHealth(gridTileHealth, tileRef.GridIndices, (int)intensityLeft);
+            _sharedTileHealthSystem.ModifyTileHealth(gridTileHealth, tileRef.GridIndices, (int)intensityLeft);
 
-            var tileHealthLeft = _tileHealthSystem.GetTileHealth(gridTileHealth, tileRef.GridIndices);
+            var tileHealthLeft = _sharedTileHealthSystem.GetTileHealth(gridTileHealth, tileRef.GridIndices);
 
             //if we applied all our damage & we are over 0 hp, we're done here
             if (tileHealthLeft > 0)
@@ -566,10 +567,13 @@ public sealed partial class ExplosionSystem
             // 3. actually change the tile into its baseturf
             tileDef = newDef;
 
+            //TODO: make this delete all decals on top of the tile too, because otherwise decals will stick around floating in space after explosions.
+            // i think. unless this fixes it.
+
             // 4. if the baseturf is NOT space, then fix it's tile health so that we can continue our loop.
             // (if it IS space, then TileHealthSystem catches it with OnTileChanged and puts its hp to EmptyTileHealth.)
             if (tileDef.ID != "Space")
-                _tileHealthSystem.SetTileHealth(gridTileHealth, tileRef.GridIndices, tileDef.TileMaxHealth);
+                _sharedTileHealthSystem.SetTileHealth(gridTileHealth, tileRef.GridIndices, tileDef.TileMaxHealth);
 
             if (tileDef.TileId == tileRef.Tile.TypeId) //this is out of the {} on upstream but its needed here
                 return;

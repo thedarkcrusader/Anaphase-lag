@@ -90,6 +90,7 @@
       collection: Welder
     qualities: Welding
   - type: Welder
+  - type: ToolTileCompatible #CARMINE
   - type: PointLight
     enabled: false
     radius: 1.5
