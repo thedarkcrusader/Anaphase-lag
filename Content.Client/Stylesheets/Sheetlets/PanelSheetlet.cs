@@ -43,23 +43,23 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
             // panels that have the same corner bezels as buttons //carmine edit: no the fuck they dont anymore
             E()
                 .Class(StyleClass.BackgroundPanel)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.BasePanel(sheet)),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.BasePanel(sheet)),
                 //.Modulate(sheet.SecondaryPalette.Background), //CARMINE EDIT: remove modulation to keep sprites using their original colors
             E()
                 .Class(StyleClass.BackgroundPanelOpenLeft)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenLeftPanel(sheet)),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.OpenLeftPanel(sheet)),
                 //.Modulate(sheet.SecondaryPalette.Background),
             E()
                 .Class(StyleClass.BackgroundPanelOpenRight)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.OpenRightPanel(sheet)),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.OpenRightPanel(sheet)),
                 //.Modulate(sheet.SecondaryPalette.Background),
             E()
                 .Class(StyleClass.GargoylePanelLeft)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.GargoylePanelLeft(sheet)),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GargoylePanelLeft(sheet)),
                 //.Modulate(sheet.SecondaryPalette.Background),
             E()
                 .Class(StyleClass.GargoylePanelRight)
-                .Prop(PanelContainer.StylePropertyPanel, StylePanelHelpers.GargoylePanelRight(sheet)),
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GargoylePanelRight(sheet)),
                 //.Modulate(sheet.SecondaryPalette.Background),
         ];
     }

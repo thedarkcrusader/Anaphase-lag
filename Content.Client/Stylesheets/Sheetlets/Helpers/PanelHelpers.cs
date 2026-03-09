@@ -10,7 +10,7 @@ using static Content.Client.Stylesheets.StylesheetHelpers;
 namespace Content.Client.Stylesheets.Sheetlets;
 
 //[CommonSheetlet]
-public static class StylePanelHelpers
+public static class PanelHelpers
 {
     // TODO: Figure out a nicer way to store/represent these hardcoded margins. This is icky.
     public static StyleBoxTexture BasePanel<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
