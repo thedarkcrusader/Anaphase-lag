@@ -79,12 +79,23 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
 
     ResPath IChatBackgroundConfig.ChatBackgroundPath => new("_Carmine/chat_background.png");
     ResPath IPanelConfig.BasePanelBorderPath => new("_Carmine/panel_border.png");
+    ResPath IPanelConfig.PanelDark1Path => new("_Carmine/panel_dark_1.png");
+    ResPath IPanelConfig.PanelDark2Path => new("_Carmine/panel_dark_2.png");
+    ResPath IPanelConfig.PanelDark3Path => new("_Carmine/panel_dark_3.png");
+    ResPath IPanelConfig.PanelNametag1Path => new("_Carmine/panel_nametag_1.png");
+    ResPath IPanelConfig.PanelScreen1Path => new("_Carmine/panel_screen_1.png");
+    ResPath IPanelConfig.PanelScreen2Path => new("_Carmine/panel_screen_2.png");
     ResPath IPanelConfig.OpenLeftPanelBorderPath => new("_Carmine/panel_border_open_left.png");
     ResPath IPanelConfig.OpenRightPanelBorderPath => new("_Carmine/panel_border_open_right.png");
     ResPath IPanelConfig.PanelInnerTexturePath => new("_Carmine/panel_inner_texture.png");
     ResPath IPanelConfig.GargoyleLeftPanelPath => new("_Carmine/gargoyle_left_panel.png");
     ResPath IPanelConfig.GargoyleRightPanelPath => new("_Carmine/gargoyle_right_panel.png");
 
+    ResPath IButtonConfig.Button1Path => new("_Carmine/button_1.png");
+    ResPath IButtonConfig.Button2Path => new("_Carmine/button_2.png");
+    ResPath IButtonConfig.Button3Path => new("_Carmine/button_3.png");
+    ResPath IButtonConfig.Button4Path => new("_Carmine/button_4.png");
+    ResPath IButtonConfig.Button5Path => new("_Carmine/button_5.png");
     ResPath IButtonConfig.BaseButtonPath => new("_Carmine/button.png");
     ResPath IButtonConfig.OpenLeftButtonPath => new("_Carmine/button.png");
     ResPath IButtonConfig.OpenRightButtonPath => new("_Carmine/button.png");
