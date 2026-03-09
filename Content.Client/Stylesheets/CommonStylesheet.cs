@@ -16,7 +16,7 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath ICheckboxConfig.CheckboxUncheckedPath => new("checkbox_unchecked.svg.96dpi.png");
     ResPath ICheckboxConfig.CheckboxCheckedPath => new("checkbox_checked.svg.96dpi.png");
 
-    ResPath IStripebackConfig.StripebackPath => new("stripeback.svg.96dpi.png");
+    //ResPath IStripebackConfig.StripebackPath => new("stripeback.svg.96dpi.png"); //moved to carmine
 
     ResPath INanoHeadingConfig.NanoHeadingPath => new("nanoheading.svg.96dpi.png");
 
@@ -89,4 +89,5 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IButtonConfig.OpenLeftButtonPath => new("_Carmine/button.png");
     ResPath IButtonConfig.OpenRightButtonPath => new("_Carmine/button.png");
     ResPath IButtonConfig.OpenBothButtonPath => new("_Carmine/button.png");
+    ResPath IStripebackConfig.StripebackPath => new("_Carmine/stripeback.png");
 }
