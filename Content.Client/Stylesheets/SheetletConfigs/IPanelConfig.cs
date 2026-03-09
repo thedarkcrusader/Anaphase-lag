@@ -6,7 +6,7 @@ public interface IPanelConfig : ISheetletConfig
 {
     public ResPath GeometricPanelBorderPath { get; }
     public ResPath BlackPanelDarkThinBorderPath { get; }
-    public ResPath PanelBorderPath { get; }
+    public ResPath BasePanelBorderPath { get; }
     public ResPath OpenLeftPanelBorderPath { get; }
     public ResPath OpenRightPanelBorderPath { get; }
     public ResPath PanelInnerTexturePath { get; }
