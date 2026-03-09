@@ -1,15 +1,14 @@
 using System.Numerics;
-using Content.Client.Stylesheets.Palette;
 using Content.Client.Stylesheets.SheetletConfigs;
 using Content.Client.Stylesheets.Stylesheets;
 using Robust.Client.Graphics;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
-using static Content.Client.Stylesheets.StylesheetHelpers;
 
 namespace Content.Client.Stylesheets.Sheetlets;
 
 //[CommonSheetlet]
+/// <summary>
+/// CARMINE: defines helpers for various panels
+/// </summary>
 public static class PanelHelpers
 {
     // TODO: Figure out a nicer way to store/represent these hardcoded margins. This is icky.
@@ -17,14 +16,14 @@ public static class PanelHelpers
     {
         var basePanel = new StyleBoxTexture
         {
-            Texture = sheet.GetTextureOr(sheet.BasePanelBorderPath, NanotrasenStylesheet.TextureRoot),
+            Texture = sheet.GetTextureOr(sheet.PanelDark1Path, NanotrasenStylesheet.TextureRoot),
             Mode = StyleBoxTexture.StretchMode.Tile
         };
         //basePanel.SetPatchMargin(StyleBox.Margin.All, 10); // THIS DECIDES WHAT PART IS THE "BORDER", AKA THE SPACE LEFT INSIDE IS STRETCHED ACROSS THE MIDDLE AND SHOULD BE PURE WHITE
-        basePanel.SetPatchMargin(StyleBox.Margin.All, 48); //test high fleet ui
+        basePanel.SetPatchMargin(StyleBox.Margin.All, 24);
         basePanel.SetPadding(StyleBox.Margin.All, 1);
-        basePanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 5); //these decide how far the "inner" content is offset from the border.
-        basePanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10); //you have to marco-polo this because its not offset like youd expect (equally top/bottom)
+        basePanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 8); //these decide how far the "inner" content is offset from the border.
+        basePanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8); //you have to marco-polo this because its not offset like youd expect (equally top/bottom)
         return basePanel;
     }
 

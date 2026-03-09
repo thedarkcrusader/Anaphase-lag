@@ -71,9 +71,9 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IButtonConfig.MonotoneOpenRightButtonPath => new("Monotone/monotone_button_open_right.svg.96dpi.png");
     ResPath IButtonConfig.MonotoneOpenBothButtonPath => new("Monotone/monotone_button_open_both.svg.96dpi.png");
 
-    ColorPalette IButtonConfig.ButtonPalette => PrimaryPalette with { PressedElement = PositivePalette.PressedElement };
-    ColorPalette IButtonConfig.PositiveButtonPalette => PositivePalette;
-    ColorPalette IButtonConfig.NegativeButtonPalette => NegativePalette;
+    ColorPalette IButtonConfig.ButtonPalette => Palettes.ButtonStandard with { PressedElement = Color.Gold }; //kill me for this
+    ColorPalette IButtonConfig.PositiveButtonPalette => Palettes.ButtonPositive;
+    ColorPalette IButtonConfig.NegativeButtonPalette => Palettes.ButtonNegative;
 
     //carmine specific
 
@@ -96,9 +96,9 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IButtonConfig.Button3Path => new("_Carmine/button_3.png");
     ResPath IButtonConfig.Button4Path => new("_Carmine/button_4.png");
     ResPath IButtonConfig.Button5Path => new("_Carmine/button_5.png");
-    ResPath IButtonConfig.BaseButtonPath => new("_Carmine/button.png");
-    ResPath IButtonConfig.OpenLeftButtonPath => new("_Carmine/button.png");
-    ResPath IButtonConfig.OpenRightButtonPath => new("_Carmine/button.png");
-    ResPath IButtonConfig.OpenBothButtonPath => new("_Carmine/button.png");
+    ResPath IButtonConfig.BaseButtonPath => new("_Carmine/button_1.png");
+    ResPath IButtonConfig.OpenLeftButtonPath => new("_Carmine/button_1.png");
+    ResPath IButtonConfig.OpenRightButtonPath => new("_Carmine/button_1.png");
+    ResPath IButtonConfig.OpenBothButtonPath => new("_Carmine/button_1.png");
     ResPath IStripebackConfig.StripebackPath => new("_Carmine/stripeback.png");
 }
