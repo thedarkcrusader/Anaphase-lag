@@ -80,8 +80,13 @@ public static class StyleBoxHelpers
     {
         var smallBox = new StyleBoxTexture
         {
-            Texture = sheet.GetTextureOr(sheet.SmallButtonPath, NanotrasenStylesheet.TextureRoot),
+            Texture = sheet.GetTextureOr(sheet.Button3Path, NanotrasenStylesheet.TextureRoot),
         };
+        var margin = 8;
+        smallBox.SetPatchMargin(StyleBox.Margin.All, margin);
+        smallBox.SetPadding(StyleBox.Margin.All, 1);
+        smallBox.SetContentMarginOverride(StyleBox.Margin.Vertical, margin);
+        smallBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, margin);
         return smallBox;
     }
 

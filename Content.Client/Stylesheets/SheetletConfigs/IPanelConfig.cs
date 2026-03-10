@@ -13,9 +13,12 @@ public interface IPanelConfig : ISheetletConfig
     public ResPath PanelDark1Path { get; }
     public ResPath PanelDark2Path { get; }
     public ResPath PanelDark3Path { get; }
-    public ResPath PanelNametag1Path { get; }
+    public ResPath PanelDark1CleanPath { get; }
+    public ResPath PanelGrey1Path { get; }
+    public ResPath PanelGrey2Path { get; }
     public ResPath PanelScreen1Path { get; }
     public ResPath PanelScreen2Path { get; }
+    public ResPath PanelScreenCleanPath { get; }
     public ResPath OpenLeftPanelBorderPath { get; }
     public ResPath OpenRightPanelBorderPath { get; }
     public ResPath PanelInnerTexturePath { get; }

@@ -85,9 +85,12 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IPanelConfig.PanelDark1Path => new("_Carmine/panel_dark_1.png");
     ResPath IPanelConfig.PanelDark2Path => new("_Carmine/panel_dark_2.png");
     ResPath IPanelConfig.PanelDark3Path => new("_Carmine/panel_dark_3.png");
-    ResPath IPanelConfig.PanelNametag1Path => new("_Carmine/panel_nametag_1.png");
+    ResPath IPanelConfig.PanelDark1CleanPath => new("_Carmine/panel_dark_1_clean.png");
+    ResPath IPanelConfig.PanelGrey1Path => new("_Carmine/panel_grey_1.png");
+    ResPath IPanelConfig.PanelGrey2Path => new("_Carmine/panel_grey_2.png");
     ResPath IPanelConfig.PanelScreen1Path => new("_Carmine/panel_screen_1.png");
     ResPath IPanelConfig.PanelScreen2Path => new("_Carmine/panel_screen_2.png");
+    ResPath IPanelConfig.PanelScreenCleanPath => new("_Carmine/panel_screen_clean.png");
     ResPath IPanelConfig.OpenLeftPanelBorderPath => new("_Carmine/panel_border_open_left.png");
     ResPath IPanelConfig.OpenRightPanelBorderPath => new("_Carmine/panel_border_open_right.png");
     ResPath IPanelConfig.PanelInnerTexturePath => new("_Carmine/panel_inner_texture.png");
