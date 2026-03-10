@@ -11,7 +11,6 @@ namespace Content.Client.Stylesheets.Sheetlets;
 /// </summary>
 public static class PanelHelpers
 {
-    // TODO: Figure out a nicer way to store/represent these hardcoded margins. This is icky.
     public static StyleBoxTexture BasePanel<T>(T sheet) where T : PalettedStylesheet, IPanelConfig
     {
         var basePanel = new StyleBoxTexture

@@ -44,6 +44,22 @@ public sealed class ButtonSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet
                 .Class(StyleClass.ButtonSmall)
                 .ParentOf(E<Label>())
                 .Font(sheet.BaseFont.GetFont(8)),
+            //CARMINE BEGIN
+            CButton()
+                .Class(StyleClass.ButtonStyle1)
+                .Box(StyleBoxHelpers.ButtonStyle1(sheet)),
+            CButton()
+                .Class(StyleClass.ButtonStyle2)
+                .Box(StyleBoxHelpers.ButtonStyle2(sheet)),
+            CButton()
+                .Class(StyleClass.ButtonStyle3)
+                .Box(StyleBoxHelpers.ButtonStyle3(sheet)),
+            CButton()
+                .Class(StyleClass.ButtonStyle4)
+                .Box(StyleBoxHelpers.ButtonStyle4(sheet)),
+            CButton()
+                .Class(StyleClass.ButtonStyle5)
+                .Box(StyleBoxHelpers.ButtonStyle5(sheet)),
             CButton().Class(StyleClass.ButtonBig).ParentOf(E<Label>()).Font(sheet.BaseFont.GetFont(16)),
 
             // Cross Button (Red)
