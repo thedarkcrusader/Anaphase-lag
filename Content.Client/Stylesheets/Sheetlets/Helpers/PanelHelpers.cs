@@ -5,7 +5,6 @@ using Robust.Client.Graphics;
 
 namespace Content.Client.Stylesheets.Sheetlets;
 
-//[CommonSheetlet]
 /// <summary>
 /// CARMINE: defines helpers for various panels
 /// </summary>
@@ -16,13 +15,12 @@ public static class PanelHelpers
         var basePanel = new StyleBoxTexture
         {
             Texture = sheet.GetTextureOr(sheet.PanelDark1Path, NanotrasenStylesheet.TextureRoot),
-            Mode = StyleBoxTexture.StretchMode.Tile
+            Mode = StyleBoxTexture.StretchMode.Tile //sets our texture to tile as the panel expands, rather than stretching out the texture.
         };
-        //basePanel.SetPatchMargin(StyleBox.Margin.All, 10); // THIS DECIDES WHAT PART IS THE "BORDER", AKA THE SPACE LEFT INSIDE IS STRETCHED ACROSS THE MIDDLE AND SHOULD BE PURE WHITE
-        basePanel.SetPatchMargin(StyleBox.Margin.All, 24);
-        basePanel.SetPadding(StyleBox.Margin.All, 1);
-        basePanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 8); //these decide how far the "inner" content is offset from the border.
-        basePanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8); //you have to marco-polo this because its not offset like youd expect (equally top/bottom)
+        basePanel.SetPatchMargin(StyleBox.Margin.All, 24);//this defines how many pixels belong to each corner. anything outside of these corners will tile
+        basePanel.SetPadding(StyleBox.Margin.All, 1); //this is padding around the outside of the panel itself, and not needed ever. keep it at 1
+        basePanel.SetContentMarginOverride(StyleBox.Margin.Vertical, 8);
+        basePanel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8);
         return basePanel;
     }
 
@@ -35,7 +33,7 @@ public static class PanelHelpers
         };
         openLeftPanel.SetPatchMargin(StyleBox.Margin.Left, 0);
         openLeftPanel.SetContentMarginOverride(StyleBox.Margin.Left, 8);
-        // openLeftBox.SetPadding(StyleBox.Margin.Left, 1);
+        openLeftPanel.SetPadding(StyleBox.Margin.Left, 1);
         return openLeftPanel;
     }
 
