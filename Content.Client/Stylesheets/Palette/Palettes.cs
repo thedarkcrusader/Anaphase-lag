@@ -30,7 +30,11 @@ public static class Palettes
     // CARMINE SECTION
     //quick explanation:
     public static readonly ColorPalette DontModifyColor = ColorPalette.FromHexBase("#ffffff"); //same as above but more readable
-    public static readonly ColorPalette ButtonStandard = ColorPalette.FromHexBase("#c7c7c7");
+    public static readonly ColorPalette ButtonStandard = ColorPalette.FromHexBase("#ffffff") with //white ends up looking best, but setting this here for easily changing later
+    {
+        HoveredElement = Color.LightGoldenrodYellow,
+        PressedElement = Color.DarkGoldenrod
+    };
     public static readonly ColorPalette ButtonPositive = ColorPalette.FromHexBase("#4dfc93");
     public static readonly ColorPalette ButtonNegative = ColorPalette.FromHexBase("#fc4d4d");
 

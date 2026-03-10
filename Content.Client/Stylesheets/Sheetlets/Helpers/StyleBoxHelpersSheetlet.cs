@@ -41,10 +41,10 @@ public static class StyleBoxHelpers
         // return openLeftBox;
         var baseBox = new StyleBoxTexture
         {
-            Texture = sheet.GetTextureOr(sheet.BaseButtonPath, NanotrasenStylesheet.TextureRoot),
+            Texture = sheet.GetTextureOr(sheet.Button5Path, NanotrasenStylesheet.TextureRoot),
             Mode = StyleBoxTexture.StretchMode.Tile
         };
-        baseBox.SetPatchMargin(StyleBox.Margin.All, 10);
+        baseBox.SetPatchMargin(StyleBox.Margin.All, 12);
         baseBox.SetPadding(StyleBox.Margin.All, 1);
         baseBox.SetContentMarginOverride(StyleBox.Margin.Vertical, 10);
         baseBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
@@ -65,10 +65,10 @@ public static class StyleBoxHelpers
         // return openRightBox;
         var baseBox = new StyleBoxTexture
         {
-            Texture = sheet.GetTextureOr(sheet.BaseButtonPath, NanotrasenStylesheet.TextureRoot),
+            Texture = sheet.GetTextureOr(sheet.Button5Path, NanotrasenStylesheet.TextureRoot),
             Mode = StyleBoxTexture.StretchMode.Tile
         };
-        baseBox.SetPatchMargin(StyleBox.Margin.All, 10);
+        baseBox.SetPatchMargin(StyleBox.Margin.All, 12);
         baseBox.SetPadding(StyleBox.Margin.All, 1);
         baseBox.SetContentMarginOverride(StyleBox.Margin.Vertical, 10);
         baseBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
