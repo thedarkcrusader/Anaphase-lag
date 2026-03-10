@@ -11,10 +11,10 @@
                                  HorizontalExpand="True"
                                  Margin="5 4 10 5"/>
                 <!-- Nav controls -->
-                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
-                    <controls:PanelContainer.PanelOverride>
+                <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4" StyleClasses="PanelStyleGrey2">
+                    <!-- <controls:PanelContainer.PanelOverride>
                         <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#525252" BackgroundColor="#3d474d"/>
-                    </controls:PanelContainer.PanelOverride>
+                    </controls:PanelContainer.PanelOverride> -->
                     <controls:PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="2 2 2 2">
                         <controls:PanelContainer.PanelOverride>
                             <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#181818"/>

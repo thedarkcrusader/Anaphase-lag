@@ -53,7 +53,7 @@
             </PanelContainer>
         <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
         </LayoutContainer>
-        <PanelContainer Name="SeparatedChatPanel" MinWidth="300" StyleClasses="BackgroundPanel">
+        <PanelContainer Name="SeparatedChatPanel" MinWidth="300" StyleClasses="PanelStyleGrey1">
             <!-- <PanelContainer.PanelOverride>
                 <graphics:StyleBoxFlat BackgroundColor="#2B2C3B" />
             </PanelContainer.PanelOverride> -->
