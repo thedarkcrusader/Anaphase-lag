@@ -76,4 +76,13 @@ public static class StyleClass
     public const string ButtonStyle3 = "ButtonStyle3";
     public const string ButtonStyle4 = "ButtonStyle4";
     public const string ButtonStyle5 = "ButtonStyle5";
+    public const string PanelStyleDark1 = "PanelStyleDark1";
+    public const string PanelStyleDark2 = "PanelStyleDark2";
+    public const string PanelStyleDark3 = "PanelStyleDark3";
+    public const string PanelStyleDark1Clean = "PanelStyleDark1Clean";
+    public const string PanelStyleGrey1 = "PanelStyleGrey1";
+    public const string PanelStyleGrey2 = "PanelStyleGrey2";
+    public const string PanelStyleScreen1 = "PanelStyleScreen1";
+    public const string PanelStyleScreen2 = "PanelStyleScreen2";
+    public const string PanelStyleScreenClean = "PanelStyleScreenClean";
 }

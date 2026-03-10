@@ -7,6 +7,9 @@ using static Content.Client.Stylesheets.StylesheetHelpers;
 namespace Content.Client.Stylesheets.Sheetlets;
 
 [CommonSheetlet]
+/// <summary>
+/// CARMINE: entire file changed
+/// </summary>
 public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet, IPanelConfig
 {
     public override StyleRule[] GetRules(T sheet, object config)
@@ -39,28 +42,51 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
             E<PanelContainer>()
                 .Class("BackgroundDark")
                 .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#25252A"))),
-
-            // panels that have the same corner bezels as buttons //carmine edit: no the fuck they dont anymore
             E()
                 .Class(StyleClass.BackgroundPanel)
                 .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.BasePanel(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background), //CARMINE EDIT: remove modulation to keep sprites using their original colors
             E()
                 .Class(StyleClass.BackgroundPanelOpenLeft)
                 .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.OpenLeftPanel(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background),
             E()
                 .Class(StyleClass.BackgroundPanelOpenRight)
                 .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.OpenRightPanel(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background),
             E()
                 .Class(StyleClass.GargoylePanelLeft)
                 .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GargoylePanelLeft(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background),
             E()
                 .Class(StyleClass.GargoylePanelRight)
                 .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GargoylePanelRight(sheet)),
-                //.Modulate(sheet.SecondaryPalette.Background),
+            E()
+                .Class(StyleClass.GargoylePanelRight)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.GargoylePanelRight(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleDark1)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleDark1(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleDark2)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleDark2(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleDark3)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleDark3(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleDark1Clean)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleDark1Clean(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleGrey1)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleGrey1(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleGrey2)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleGrey2(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleScreen1)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleScreen1(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleScreen2)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleScreen2(sheet)),
+            E()
+                .Class(StyleClass.PanelStyleScreenClean)
+                .Prop(PanelContainer.StylePropertyPanel, PanelHelpers.PanelStyleScreenClean(sheet)),
         ];
     }
 }
