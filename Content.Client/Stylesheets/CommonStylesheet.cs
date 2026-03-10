@@ -71,11 +71,14 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IButtonConfig.MonotoneOpenRightButtonPath => new("Monotone/monotone_button_open_right.svg.96dpi.png");
     ResPath IButtonConfig.MonotoneOpenBothButtonPath => new("Monotone/monotone_button_open_both.svg.96dpi.png");
 
-    ColorPalette IButtonConfig.ButtonPalette => Palettes.ButtonStandard with { PressedElement = Color.Gold }; //kill me for this
+    //CARMINE SPECIFIC
+
+    //button palettes
+    //you can modify all of the hovered/highlighted/etc elements here by modifying ColorPalette arguments but
+    //because we have multiple buttons, just set One mostly clear palette and let the sprite use its color
+    ColorPalette IButtonConfig.ButtonPalette => Palettes.ButtonStandard;
     ColorPalette IButtonConfig.PositiveButtonPalette => Palettes.ButtonPositive;
     ColorPalette IButtonConfig.NegativeButtonPalette => Palettes.ButtonNegative;
-
-    //carmine specific
 
     ResPath IChatBackgroundConfig.ChatBackgroundPath => new("_Carmine/chat_background.png");
     ResPath IPanelConfig.BasePanelBorderPath => new("_Carmine/panel_border.png");

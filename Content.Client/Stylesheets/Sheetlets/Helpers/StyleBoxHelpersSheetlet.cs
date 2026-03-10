@@ -88,10 +88,10 @@ public static class StyleBoxHelpers
         // openBothBox.SetPadding(StyleBox.Margin.Horizontal, 1);
         var baseBox = new StyleBoxTexture
         {
-            Texture = sheet.GetTextureOr(sheet.BaseButtonPath, NanotrasenStylesheet.TextureRoot),
+            Texture = sheet.GetTextureOr(sheet.Button5Path, NanotrasenStylesheet.TextureRoot),
             Mode = StyleBoxTexture.StretchMode.Tile
         };
-        baseBox.SetPatchMargin(StyleBox.Margin.All, 10);
+        baseBox.SetPatchMargin(StyleBox.Margin.All, 12); //button 5 has slightly bigger corners
         baseBox.SetPadding(StyleBox.Margin.All, 1);
         baseBox.SetContentMarginOverride(StyleBox.Margin.Vertical, 10);
         baseBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);

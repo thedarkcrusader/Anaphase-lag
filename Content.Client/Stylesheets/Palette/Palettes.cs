@@ -28,10 +28,9 @@ public static class Palettes
     public static readonly ColorPalette AlphaModulate = ColorPalette.FromHexBase("#ffffff");
 
     // CARMINE SECTION
+    //quick explanation:
     public static readonly ColorPalette DontModifyColor = ColorPalette.FromHexBase("#ffffff"); //same as above but more readable
-    public static readonly ColorPalette ButtonStandard = ColorPalette.FromHexBase("#81b7ff");
-    public static readonly ColorPalette ButtonHover = ColorPalette.FromHexBase("#6bdada");
-    public static readonly ColorPalette ButtonPressed = ColorPalette.FromHexBase("#2d7249");
+    public static readonly ColorPalette ButtonStandard = ColorPalette.FromHexBase("#c7c7c7");
     public static readonly ColorPalette ButtonPositive = ColorPalette.FromHexBase("#4dfc93");
     public static readonly ColorPalette ButtonNegative = ColorPalette.FromHexBase("#fc4d4d");
 
