@@ -4,17 +4,17 @@
   name: cigarette autodealer
   description: A vendor.
   components:
-  - type: VendingMachine
-    pack: BoozeOMatInventory #CARMINETODO: MAKE ALL OF THESE FOR OURS
-    offState: off
-    brokenState: broken
-    normalState: normal-unshaded
-    denyState: deny-unshaded
-    loopDeny: false
-  - type: DatasetVocalizer #CARMINETODO: MAKE ALL OF THESE FOR OURS
-    dataset: BoozeOMatAds
-  - type: SpeakOnUIClosed #CARMINETODO: MAKE ALL OF THESE FOR OURS
-    pack: BoozeOMatGoodbyes
+#  - type: VendingMachine
+#    pack: BoozeOMatInventory #CARMINETODO: MAKE ALL OF THESE FOR OURS
+#    offState: off
+#    brokenState: broken
+#    normalState: normal-unshaded
+#    denyState: deny-unshaded
+#    loopDeny: false
+#  - type: DatasetVocalizer #CARMINETODO: MAKE ALL OF THESE FOR OURS
+#    dataset: BoozeOMatAds
+#  - type: SpeakOnUIClosed #CARMINETODO: MAKE ALL OF THESE FOR OURS
+#    pack: BoozeOMatGoodbyes
   - type: Sprite
     sprite: _Carmine/Turf/Props/vending.rsi
     state: cigarette

@@ -149,8 +149,6 @@
     anchored: true
   - type: Sprite # Sprite data is dynamically set in Client.HolopadSystem
   - type: Appearance
-  - type: TypingIndicator
-    proto: robot
     speechBubbleOffset: 0.45
   - type: HolopadHologram
     rsiPath: Structures/Machines/holopad.rsi

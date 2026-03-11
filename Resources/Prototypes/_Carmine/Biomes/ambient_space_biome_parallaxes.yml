@@ -1,16 +1,16 @@
 - type: parallax
-  id: DebugParallaxStarsOnly
+  id: DebugParallaxStarsOnly #CARMINETODO: look into unifying with the wizden parallaxes and diversifying this shit
   layers:
     - texture:
         !type:GeneratedParallaxTextureSource
         id: "hq_wizard_stars"
-        configPath: "/Prototypes/_Carmine/OLDTEMPORARY/Parallaxes/parallax_config_stars.toml"
+        configPath: "/Prototypes/_Carmine/Parallaxes/parallax_config_stars.toml"
       slowness: 0.996625
   layersLQ:
     - texture:
         !type:GeneratedParallaxTextureSource
         id: ""
-        configPath: "/Prototypes/_Carmine/OLDTEMPORARY/Parallaxes/parallax_config.toml"
+        configPath: "/Prototypes/_Carmine/Parallaxes/parallax_config.toml"
       slowness: 0.875
   layersLQUseHQ: false
 
@@ -27,27 +27,27 @@
     - texture:
         !type:GeneratedParallaxTextureSource
         id: "hq_wizard_stars"
-        configPath: "/Prototypes/_Carmine/OLDTEMPORARY/Parallaxes/parallax_config_stars.toml"
+        configPath: "/Prototypes/_Carmine/Parallaxes/parallax_config_stars.toml"
       slowness: 0.996625
     - texture:
         !type:GeneratedParallaxTextureSource
         id: "hq_wizard_stars_dim"
-        configPath: "/Prototypes/_Carmine/OLDTEMPORARY/Parallaxes/parallax_config_stars_dim.toml"
+        configPath: "/Prototypes/_Carmine/Parallaxes/parallax_config_stars_dim.toml"
       slowness: 0.989375
     - texture:
         !type:GeneratedParallaxTextureSource
         id: "hq_wizard_stars_faster"
-        configPath: "/Prototypes/_Carmine/OLDTEMPORARY/Parallaxes/parallax_config_stars-2.toml"
+        configPath: "/Prototypes/_Carmine/Parallaxes/parallax_config_stars-2.toml"
       slowness: 0.987265625
     - texture:
         !type:GeneratedParallaxTextureSource
         id: "hq_wizard_stars_dim_faster"
-        configPath: "/Prototypes/_Carmine/OLDTEMPORARY/Parallaxes/parallax_config_stars_dim-2.toml"
+        configPath: "/Prototypes/_Carmine/Parallaxes/parallax_config_stars_dim-2.toml"
       slowness: 0.984352
   layersLQ:
     - texture:
         !type:GeneratedParallaxTextureSource
         id: ""
-        configPath: "/Prototypes/_Carmine/OLDTEMPORARY/Parallaxes/parallax_config.toml"
+        configPath: "/Prototypes/_Carmine/Parallaxes/parallax_config.toml"
       slowness: 0.875
   layersLQUseHQ: false
