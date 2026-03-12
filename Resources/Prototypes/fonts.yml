@@ -4,15 +4,15 @@
 
 - type: font
   id: DefaultItalic
-  path: /Fonts/NotoSans/NotoSans-Italic.ttf
+  path: /Fonts/FontStack/FontStack-Italic.ttf
 
 - type: font
   id: DefaultBold
-  path: /Fonts/04B_03/04B_03.TTF
+  path: /Fonts/FontStack/FontStack-Bold.TTF
 
 - type: font
   id: DefaultBoldItalic
-  path: /Fonts/NotoSans/NotoSans-BoldItalic.ttf
+  path: /Fonts/FontStack/FontStack-BoldItalic.ttf
 
 - type: font
   id: NotoSansDisplay
