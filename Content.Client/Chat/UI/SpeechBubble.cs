@@ -20,8 +20,6 @@ namespace Content.Client.Chat.UI
         [Dependency] protected readonly IConfigurationManager ConfigManager = default!;
         private readonly SharedTransformSystem _transformSystem;
 
-        private const float LefthandGargoyleOffset = 260; //CARMINE: used to offset WorldToScreen because we shift the entire world right by this amount with our UI.
-
         public enum SpeechType : byte
         {
             Emote,
@@ -157,7 +155,7 @@ namespace Content.Client.Chat.UI
             var offset = (-_eyeManager.CurrentEye.Rotation).ToWorldVec() * -(EntityVerticalOffset + baseOffset);
             var worldPos = _transformSystem.GetWorldPosition(xform) + offset;
 
-            var lowerCenter = _eyeManager.WorldToScreen(worldPos) / UIScale + new Vector2(-LefthandGargoyleOffset, 0);
+            var lowerCenter = _eyeManager.WorldToScreen(worldPos) / UIScale;
             var screenPos = lowerCenter - new Vector2(ContentSize.X / 2, ContentSize.Y + _verticalOffsetAchieved);
             // Round to nearest 0.5
             screenPos = (screenPos * 2).Rounded() / 2;

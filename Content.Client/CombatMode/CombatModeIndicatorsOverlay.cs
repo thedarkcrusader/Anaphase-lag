@@ -81,7 +81,9 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         var limitedScale = uiScale > 1.25f ? 1.25f : uiScale;
 
         var sight = isHandGunItem ? (isGunBolted ? _gunSight : _gunBoltSight) : _meleeSight;
-        DrawSight(sight, args.ScreenHandle, mousePos, limitedScale * Scale);
+        DrawSight(sight, args.ScreenHandle, mousePos
+                                                    + new Vector2(-260, 0), //carmine: evil hack for lefthand gargoyle menu offset
+                                                    limitedScale * Scale);
     }
 
     private void DrawSight(Texture sight, DrawingHandleScreen screen, Vector2 centerPos, float scale)

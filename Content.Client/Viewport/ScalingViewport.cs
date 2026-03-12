@@ -311,7 +311,8 @@ namespace Content.Client.Viewport
 
             var matrix = GetLocalToScreenMatrix();
 
-            return Vector2.Transform(vpLocal, matrix);
+            return Vector2.Transform(vpLocal, matrix)
+                                                    + new Vector2(-260, 0); //carmine: evil hack for gargoyle lefthand menu offset
         }
 
         public Matrix3x2 GetWorldToScreenMatrix()
