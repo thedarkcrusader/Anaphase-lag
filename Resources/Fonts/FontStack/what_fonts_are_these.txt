@@ -1,4 +1,5 @@
 ok so due to how the stupid notosansfontfamily structure works these have to be named this way, but arent actually all the same font
 
 bold - /NokiaCellphone/nokiafc22.ttf
+italic - /04B_03/04B_03.ttf
 regular - /04B_03/04B_03.ttf

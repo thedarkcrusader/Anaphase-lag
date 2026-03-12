@@ -8,7 +8,7 @@
 
 - type: font
   id: DefaultBold
-  path: /Fonts/NokiaCellphone/nokiafc22.ttf
+  path: /Fonts/04B_03/04B_03.TTF
 
 - type: font
   id: DefaultBoldItalic
