@@ -1,3 +1,0 @@
-ok so due to how the stupid notosansfontfamily structure works these have to be named this way, but arent actually all 04b_03
-
-bold - /NokiaCellphone/nokiafc22.ttf

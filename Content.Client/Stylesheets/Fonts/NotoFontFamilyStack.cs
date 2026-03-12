@@ -26,7 +26,7 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
     ///     0 is the font kind.
     ///     1 is the font kind with BoldItalic replaced with Bold when it occurs.
     /// </remarks>
-    private string _fontPrimary = $"/Fonts/04B_03{variant}/04B_03{variant}-{{0}}.ttf";
+    private string _fontPrimary = $"/Fonts/FontStack{variant}/FontStack{variant}-{{0}}.ttf";
 
     /// <summary>
     ///     The symbols font path, with string substitution markers.

@@ -1,6 +1,6 @@
 - type: font
   id: Default
-  path: /Fonts/04B_03/04B_03-Regular.ttf
+  path: /Fonts/FontStack/FontStack-Regular.ttf
 
 - type: font
   id: DefaultItalic
