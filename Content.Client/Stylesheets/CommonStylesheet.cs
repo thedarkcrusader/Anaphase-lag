@@ -63,8 +63,8 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     // ResPath IButtonConfig.OpenRightButtonPath => new("button.svg.96dpi.png");
     // ResPath IButtonConfig.OpenBothButtonPath => new("button.svg.96dpi.png");
     ResPath IButtonConfig.SmallButtonPath => new("button_small.svg.96dpi.png");
-    ResPath IButtonConfig.RoundedButtonPath => new("rounded_button.svg.96dpi.png");
-    ResPath IButtonConfig.RoundedButtonBorderedPath => new("rounded_button_bordered.svg.96dpi.png");
+    // ResPath IButtonConfig.RoundedButtonPath => new("rounded_button.svg.96dpi.png");
+    // ResPath IButtonConfig.RoundedButtonBorderedPath => new("rounded_button_bordered.svg.96dpi.png");
 
     ResPath IButtonConfig.MonotoneBaseButtonPath => new("Monotone/monotone_button.svg.96dpi.png");
     ResPath IButtonConfig.MonotoneOpenLeftButtonPath => new("Monotone/monotone_button_open_left.svg.96dpi.png");
@@ -97,6 +97,8 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IPanelConfig.GargoyleLeftPanelPath => new("_Carmine/gargoyle_left_panel.png");
     ResPath IPanelConfig.GargoyleRightPanelPath => new("_Carmine/gargoyle_right_panel.png");
 
+    ResPath IButtonConfig.RoundedButtonPath => new("_Carmine/button_32x32.png");
+    ResPath IButtonConfig.RoundedButtonBorderedPath => new("_Carmine/button_32x32.png");
     ResPath IButtonConfig.Button1Path => new("_Carmine/button_1.png");
     ResPath IButtonConfig.Button2Path => new("_Carmine/button_2.png");
     ResPath IButtonConfig.Button3Path => new("_Carmine/button_3.png");
