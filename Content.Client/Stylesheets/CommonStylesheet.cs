@@ -76,8 +76,8 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     //button palettes
     //you can modify all of the hovered/highlighted/etc elements here by modifying ColorPalette arguments but
     //because we have multiple buttons, just set One mostly clear palette and let the sprite use its color
-    ResPath ISliderConfig.SliderFillPath => new("_Carmine/slider.png");
-    ResPath ISliderConfig.SliderOutlinePath => new("_Carmine/slider.png");
+    ResPath ISliderConfig.SliderFillPath => new("_Carmine/slider_fill.png");
+    ResPath ISliderConfig.SliderOutlinePath => new("_Carmine/slider_outline.png");
     ResPath ISliderConfig.SliderGrabber => new("_Carmine/slider.png");
 
     ColorPalette IButtonConfig.ButtonPalette => Palettes.ButtonStandard;
