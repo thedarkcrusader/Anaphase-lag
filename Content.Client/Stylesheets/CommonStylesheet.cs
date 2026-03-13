@@ -37,11 +37,11 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ResPath IRadialMenuConfig.BackNormalPath => new("Radial/back_normal.png");
     ResPath IRadialMenuConfig.BackHoverPath => new("Radial/back_hover.png");
 
-    ResPath ISliderConfig.SliderFillPath => new("slider_fill.svg.96dpi.png");
+    // ResPath ISliderConfig.SliderFillPath => new("slider_fill.svg.96dpi.png");
 
-    ResPath ISliderConfig.SliderOutlinePath => new("slider_outline.svg.96dpi.png");
+    // ResPath ISliderConfig.SliderOutlinePath => new("slider_outline.svg.96dpi.png");
 
-    ResPath ISliderConfig.SliderGrabber => new("slider_grabber.svg.96dpi.png");
+    // ResPath ISliderConfig.SliderGrabber => new("slider_grabber.svg.96dpi.png");
 
 
     ResPath ITabContainerConfig.TabContainerPanelPath => new("tabcontainer_panel.png");
@@ -76,6 +76,10 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     //button palettes
     //you can modify all of the hovered/highlighted/etc elements here by modifying ColorPalette arguments but
     //because we have multiple buttons, just set One mostly clear palette and let the sprite use its color
+    ResPath ISliderConfig.SliderFillPath => new("_Carmine/slider.png");
+    ResPath ISliderConfig.SliderOutlinePath => new("_Carmine/slider.png");
+    ResPath ISliderConfig.SliderGrabber => new("_Carmine/slider.png");
+
     ColorPalette IButtonConfig.ButtonPalette => Palettes.ButtonStandard;
     ColorPalette IButtonConfig.PositiveButtonPalette => Palettes.ButtonPositive;
     ColorPalette IButtonConfig.NegativeButtonPalette => Palettes.ButtonNegative;
