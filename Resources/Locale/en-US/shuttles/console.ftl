@@ -25,6 +25,7 @@ shuttle-console-exclusion = Exclusion area
 shuttle-console-nav-settings = Settings
 shuttle-console-iff-toggle = Show IFF
 shuttle-console-dock-toggle = Show docks
+shuttle-console-iffshuttles-toggle = Show Shuttles
 
 # MAP
 
