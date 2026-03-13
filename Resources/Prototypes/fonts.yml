@@ -1,18 +1,18 @@
 - type: font
   id: Default
-  path: /Fonts/FontStack/FontStack-Regular.ttf
+  path: /Fonts/NK57/NK57-Regular.otf
 
 - type: font
   id: DefaultItalic
-  path: /Fonts/FontStack/FontStack-Italic.ttf
+  path: /Fonts/NK57/NK57-Italic.otf
 
 - type: font
   id: DefaultBold
-  path: /Fonts/FontStack/FontStack-Bold.TTF
+  path: /Fonts/NK57/NK57-Bold.otf
 
 - type: font
   id: DefaultBoldItalic
-  path: /Fonts/FontStack/FontStack-BoldItalic.ttf
+  path: /Fonts/NK57/NK57-BoldItalic.otf
 
 - type: font
   id: NotoSansDisplay
