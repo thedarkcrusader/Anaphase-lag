@@ -46,10 +46,10 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
 
     ResPath ITabContainerConfig.TabContainerPanelPath => new("tabcontainer_panel.png");
 
-    ResPath IIconConfig.HelpIconPath => new("help.png");
-    ResPath IIconConfig.CrossIconPath => new("cross.svg.png");
-    ResPath IIconConfig.RefreshIconPath => new("circular_arrow.svg.96dpi.png");
-    ResPath IIconConfig.InvertedTriangleIconPath => new("inverted_triangle.svg.png");
+    // ResPath IIconConfig.HelpIconPath => new("help.png");
+    // ResPath IIconConfig.CrossIconPath => new("cross.svg.png");
+    // ResPath IIconConfig.RefreshIconPath => new("circular_arrow.svg.96dpi.png");
+    // ResPath IIconConfig.InvertedTriangleIconPath => new("inverted_triangle.svg.png");
 
     ResPath IWindowConfig.WindowHeaderTexturePath => new("window_header.png");
     ResPath IWindowConfig.WindowHeaderAlertTexturePath => new("window_header_alert.png");
@@ -79,6 +79,11 @@ public abstract class CommonStylesheet : PalettedStylesheet, IButtonConfig, IWin
     ColorPalette IButtonConfig.ButtonPalette => Palettes.ButtonStandard;
     ColorPalette IButtonConfig.PositiveButtonPalette => Palettes.ButtonPositive;
     ColorPalette IButtonConfig.NegativeButtonPalette => Palettes.ButtonNegative;
+
+    ResPath IIconConfig.HelpIconPath => new("_Carmine/help.png");
+    ResPath IIconConfig.CrossIconPath => new("_Carmine/cross.png");
+    ResPath IIconConfig.RefreshIconPath => new("circular_arrow.svg.96dpi.png");
+    ResPath IIconConfig.InvertedTriangleIconPath => new("inverted_triangle.svg.png");
 
     ResPath IChatBackgroundConfig.ChatBackgroundPath => new("_Carmine/chat_background.png");
     ResPath IPanelConfig.BasePanelBorderPath => new("_Carmine/panel_border.png");
