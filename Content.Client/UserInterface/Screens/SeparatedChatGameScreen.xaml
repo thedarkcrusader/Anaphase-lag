@@ -42,7 +42,7 @@
                 <widgets:GhostGui Name="Ghost" Access="Protected" />
             <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
             </LayoutContainer>
-            <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="PanelStyleDark1" MinWidth="100">
+            <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="PanelStyleDark3" MinWidth="100">
                 <BoxContainer Name="RighthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Stretch" HorizontalAlignment="Center">
                     <BoxContainer Name="RighthandGargoyleContentsTop" Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Center" VerticalExpand="True">
                         <actions:ActionsBar Name="Actions" Access="Protected" />
