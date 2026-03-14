@@ -8,7 +8,7 @@
     <BoxContainer Orientation="Vertical">
         <Control>
             <PanelContainer StyleClasses="PanelStyleGrey1" Name="WindowHeader" />
-            <BoxContainer Margin="15 15 10 25" Orientation="Horizontal">
+            <BoxContainer Margin="15 15 15 28" Orientation="Horizontal">
                 <Label Name="WindowTitle"
                        HorizontalExpand="True" VAlign="Center" StyleClasses="FancyWindowTitle" ClipText="true" />
                 <TextureButton Name="HelpButton" StyleClasses="windowHelpButton" VerticalAlignment="Center" Disabled="True" Visible="False" Access="Public" />
@@ -16,7 +16,6 @@
                                VerticalAlignment="Center" />
             </BoxContainer>
         </Control>
-        <PanelContainer StyleClasses="LowDivider" />
-        <Control Access="Public" Name="ContentsContainer" StyleClasses="WindowContentsContainer" RectClipContent="True" VerticalExpand="true" />
+        <Control Access="Public" Name="ContentsContainer" StyleClasses="WindowContentsContainer" RectClipContent="True" VerticalExpand="true"/>
     </BoxContainer>
 </controls:FancyWindow>

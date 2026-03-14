@@ -104,7 +104,7 @@ public sealed class WindowSheetlet<T> : Sheetlet<T>
             // Title
             E<Label>()
                 .Class("FancyWindowTitle") // TODO: hardcoding class name
-                .Font(ResCache.GetFont("/Fonts/FontStack/FontStack-Bold.ttf", 13)) // TODO: hardcoding font
+                .Font(ResCache.GetFont("/Fonts/FontStack/FontStack-Bold.ttf", 12)) // TODO: hardcoding font
                 .FontColor(sheet.HighlightPalette.Text),
 
             // Help Button
