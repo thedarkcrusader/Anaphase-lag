@@ -23,7 +23,7 @@ chat-manager-sender-announcement = Central Command
 chat-manager-sender-announcement-wrap-message = [font size=14][bold]{$sender} Announcement:[/font][font size=12]
                                                 {$message}[/bold][/font]
 chat-manager-entity-say-wrap-message = [BubbleHeader][bold][Name]{$entityName}[/Name][/bold][/BubbleHeader] [font="Default"]{$verb} [/font] [BubbleContent][font="{$fontType}" size={$fontSize}]"{$message}"[/font][/BubbleContent]
-chat-manager-entity-say-bold-wrap-message = [BubbleHeader][bold][Name]{$entityName}[/Name][/bold][/BubbleHeader] [font="Default"]{$verb} [/font] [BubbleContent][font="{$fontType}" size={$fontSize}]"[bold]{$message}[/bold]"[/font][/BubbleContent]
+chat-manager-entity-say-bold-wrap-message = [BubbleHeader][bold][Name]{$entityName}[/Name][/bold][/BubbleHeader] [font="Default"]{$verb} [/font] [BubbleContent][font="{$fontType}" size={$fontSize}][bold]"{$message}"[/bold][/font][/BubbleContent]
 
 chat-manager-entity-whisper-wrap-message = [font size=11][italic][BubbleHeader][Name]{$entityName}[/Name][/BubbleHeader] whispers, [/italic][/font][BubbleContent][font size=11][italic]"{$message}"[/italic][/font][/BubbleContent]"
 chat-manager-entity-whisper-unknown-wrap-message = [font size=11][italic][BubbleHeader]Someone[/BubbleHeader] whispers, [/italic][/font][BubbleContent][font size=11][italic]"{$message}"[/italic][/font][/BubbleContent]
