@@ -15,7 +15,7 @@ public sealed class ScrollbarSheetlet : Sheetlet<PalettedStylesheet>
         // TODO: hardcoded colors!!!
         var vScrollBarGrabberNormal = new StyleBoxFlat
         {
-            BackgroundColor = Color.Gray.WithAlpha(0.35f), ContentMarginLeftOverride = DefaultGrabberSize,
+            BackgroundColor = Color.Gray.WithAlpha(0.05f), ContentMarginLeftOverride = DefaultGrabberSize, //carmine -> 0.35f to 0.05f
             ContentMarginTopOverride = DefaultGrabberSize,
         };
         var vScrollBarGrabberHover = new StyleBoxFlat
@@ -32,7 +32,7 @@ public sealed class ScrollbarSheetlet : Sheetlet<PalettedStylesheet>
 
         var hScrollBarGrabberNormal = new StyleBoxFlat
         {
-            BackgroundColor = Color.Gray.WithAlpha(0.35f), ContentMarginTopOverride = DefaultGrabberSize,
+            BackgroundColor = Color.Gray.WithAlpha(0.05f), ContentMarginTopOverride = DefaultGrabberSize, //carmine -> 0.35f to 0.05f
         };
 
         var hScrollBarGrabberHover = new StyleBoxFlat

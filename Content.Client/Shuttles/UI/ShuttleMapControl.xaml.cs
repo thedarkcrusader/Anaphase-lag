@@ -111,7 +111,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         _physicsQuery = EntManager.GetEntityQuery<PhysicsComponent>();
 
-        _font = new VectorFont(cache.GetResource<FontResource>("/EngineFonts/NotoSans/NotoSans-Regular.ttf"), 10);
+        _font = new VectorFont(cache.GetResource<FontResource>("/Fonts/FontStack/FontStack-Regular.ttf"), 12); //carmine - we love hardcoded fonts
     }
 
     public void SetMap(MapId mapId, Vector2 offset, bool recentering = false)

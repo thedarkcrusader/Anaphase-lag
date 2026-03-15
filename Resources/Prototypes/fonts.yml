@@ -1,18 +1,21 @@
+# THESE FONTS ARE EXCLUSIVELY FOR THE CHAT!!!!!!!!!!!
+# IF YOU WANT TO MESS WITH UI FONTS, GO TO NOTOFONTFAMILYSTACK INSTEAD!!
 - type: font
   id: Default
-  path: /Fonts/NotoSans/NotoSans-Regular.ttf
+  path: /Fonts/NK57/NK57-Regular.otf
 
 - type: font
   id: DefaultItalic
-  path: /Fonts/NotoSans/NotoSans-Italic.ttf
+  path: /Fonts/NK57/NK57-Italic.otf
 
 - type: font
   id: DefaultBold
-  path: /Fonts/NotoSans/NotoSans-Bold.ttf
+  path: /Fonts/NK57/NK57-Bold.otf
 
 - type: font
   id: DefaultBoldItalic
-  path: /Fonts/NotoSans/NotoSans-BoldItalic.ttf
+  path: /Fonts/NK57/NK57-BoldItalic.otf
+#END OF CHAT FONTS!
 
 - type: font
   id: NotoSansDisplay

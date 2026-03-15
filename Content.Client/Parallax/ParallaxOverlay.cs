@@ -67,7 +67,7 @@ public sealed class ParallaxOverlay : Overlay
 
         if (parallax == null)
         {
-            Logger.Info("No parallax component found for player or map, drawing fallback parallax.");
+            //Logger.Info("No parallax component found for player or map, drawing fallback parallax.");
             DrawLayers(args, _parallax.GetParallaxLayers(ParallaxSystem.Fallback), 1);
             return;
         }
@@ -91,8 +91,8 @@ public sealed class ParallaxOverlay : Overlay
 
     private void DrawLayers(OverlayDrawArgs args, ParallaxLayerPrepared[] layers, float alpha)
     {
-        if (layers.Length == 0)
-            Logger.Debug("NO PARALLAX LAYERS FOUND");
+        // if (layers.Length == 0)
+        //     Logger.Debug("NO PARALLAX LAYERS FOUND");
         var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;
         var worldHandle = args.WorldHandle;
         var realTime = (float) _timing.RealTime.TotalSeconds;

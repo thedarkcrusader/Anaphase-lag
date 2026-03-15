@@ -265,25 +265,29 @@ public sealed partial class ChatUIController : UIController
 
     private void SetChatWindowOpacity(float opacity)
     {
-        var chatBox = UIManager.ActiveScreen?.GetWidget<ChatBox>() ?? UIManager.ActiveScreen?.GetWidget<ResizableChatBox>();
+        // THIS IS WHERE IT WAS FUCKING HARDCODED!!!!!!!!!!!!!!!!!!!!!!!!!!
+        // ive been searching for why i cant style the chatbar at all and this was why
+        // goodbye 1 hour of my life
+        // .2 | 2026a
+        // var chatBox = UIManager.ActiveScreen?.GetWidget<ChatBox>() ?? UIManager.ActiveScreen?.GetWidget<ResizableChatBox>();
 
-        var panel = chatBox?.ChatWindowPanel;
-        if (panel is null)
-            return;
+        // var panel = chatBox?.ChatWindowPanel;
+        // if (panel is null)
+        //     return;
 
-        Color color;
-        if (panel.PanelOverride is StyleBoxFlat styleBoxFlat)
-            color = styleBoxFlat.BackgroundColor;
-        else if (panel.TryGetStyleProperty<StyleBox>(PanelContainer.StylePropertyPanel, out var style)
-                 && style is StyleBoxFlat propStyleBoxFlat)
-            color = propStyleBoxFlat.BackgroundColor;
-        else
-            color = Color.FromHex("#25252ADD");
+        // Color color;
+        // if (panel.PanelOverride is StyleBoxFlat styleBoxFlat)
+        //     color = styleBoxFlat.BackgroundColor;
+        // else if (panel.TryGetStyleProperty<StyleBox>(PanelContainer.StylePropertyPanel, out var style)
+        //          && style is StyleBoxFlat propStyleBoxFlat)
+        //     color = propStyleBoxFlat.BackgroundColor;
+        // else
+        //     color = Color.FromHex("#25252ADD");
 
-        panel.PanelOverride = new StyleBoxFlat
-        {
-            BackgroundColor = color.WithAlpha(opacity)
-        };
+        // panel.PanelOverride = new StyleBoxFlat
+        // {
+        //     BackgroundColor = color.WithAlpha(opacity)
+        // };
     }
 
     public void SetMainChat(bool setting)

@@ -57,6 +57,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     public bool RotateWithEntity { get; set; } = true;
 
     public float MaximumIFFDistance { get; set; } = 3000f; // Frontier // Mono - 3000 by default to not gigaclutter
+    public float IFFTextSizePercent { get; set; } = 100; // Carmine
+
     public bool HideCoords { get; set; } = false; // Frontier
 
     private static Color _dockLabelColor = Color.White; // Frontier
@@ -528,7 +530,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                     var mainLabel = lines[0];
 
                     // Draw main ship label with company color if available
-                    handle.DrawString(Font, (uiPosition + labelOffset) * UIScale, mainLabel, UIScale * 0.9f, displayColor);
+                    handle.DrawString(Font, (uiPosition + labelOffset) * UIScale, mainLabel, UIScale * 0.9f * ((float)IFFTextSizePercent/100), displayColor);
 
                     // Draw company label if present
                     if (!hideLabel && lines.Length > 1)

@@ -26,6 +26,10 @@ namespace Content.Client.Shuttles.UI
             MaximumShuttleSpeedValue.GetChild(0).GetChild(1).Margin = new Thickness(8, 0, 0, 0);
             MaximumShuttleSpeedValue.OnValueChanged += args => OnMaxSpeedChanged(args);
 
+            // Carmine - IFF Text Size
+            IFFTextSizePercentValue.GetChild(0).GetChild(1).Margin = new Thickness(8, 0, 0, 0);
+            IFFTextSizePercentValue.OnValueChanged += args => OnIFFTextSizePercentChanged(args);
+
             DampenerOff.OnPressed += _ => SetDampenerMode(InertiaDampeningMode.Off);
             DampenerOn.OnPressed += _ => SetDampenerMode(InertiaDampeningMode.Dampen);
             AnchorOn.OnPressed += _ => SetDampenerMode(InertiaDampeningMode.Anchor);
@@ -104,6 +108,11 @@ namespace Content.Client.Shuttles.UI
             _entManager.TryGetNetEntity(_shuttleEntity, out var shuttle);
             OnMaxShuttleSpeedChanged?.Invoke(shuttle, value);
         }
+        // Carmine - IFF Text Size
+        private void OnIFFTextSizePercentChanged(int value)
+        {
+            NavRadar.IFFTextSizePercent = (float) value;
+        }
 
         private void NfAddShuttleDesignation(EntityUid? shuttle)
         {
@@ -111,11 +120,11 @@ namespace Content.Client.Shuttles.UI
             if (_entManager.TryGetComponent<MetaDataComponent>(shuttle, out var metadata))
             {
                 var shipName = metadata.EntityName;
-                
+
                 // Try to find a designation in the format XXX-### (like CIV-748)
                 // by checking each word in the ship name
                 var shipNameParts = shipName.Split(' ');
-                
+
                 foreach (var part in shipNameParts)
                 {
                     // Check if this part matches the designation format (e.g., CIV-748)
@@ -132,7 +141,7 @@ namespace Content.Client.Shuttles.UI
                         }
                     }
                 }
-                
+
                 // If we get here, no designation was found, so just show the full name
                 NavDisplayLabel.Text = shipName;
                 // Leave ShuttleDesignation.Text as "Unknown" (the default)

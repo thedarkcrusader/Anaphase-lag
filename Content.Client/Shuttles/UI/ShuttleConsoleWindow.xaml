@@ -31,19 +31,19 @@
                     HorizontalExpand="True"
                     VerticalExpand="True"
                     Text="NAV"
-                    StyleClasses="ButtonSquare"/>
+                    StyleClasses="ButtonStyle5"/>
             <Button Name="MapModeButton"
                     ToggleMode="True"
                     HorizontalExpand="True"
                     VerticalExpand="True"
                     Text="MAP"
-                    StyleClasses="ButtonSquare"/>
+                    StyleClasses="ButtonStyle5"/>
             <Button Name="DockModeButton"
                     ToggleMode="True"
                     HorizontalExpand="True"
                     VerticalExpand="True"
                     Text="DOCK"
-                    StyleClasses="ButtonSquare"/>
+                    StyleClasses="ButtonStyle5"/>
         </BoxContainer>
         </PanelContainer>
         <!-- Contents box -->
