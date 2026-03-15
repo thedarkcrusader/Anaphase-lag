@@ -17,11 +17,9 @@
     VerticalAlignment="Bottom"
     HorizontalAlignment="Center">
     <SplitContainer Name="ScreenContainer" HorizontalExpand="True" VerticalExpand="True" SplitWidth="0" StretchDirection="TopLeft">
-        <LayoutContainer Name="ViewportContainer" HorizontalExpand="True" VerticalExpand="True">
-            <controls:MainViewport Name="MainViewport"/>
-            <widgets:GhostGui Name="Ghost" Access="Protected" />
+        <BoxContainer Name="GargoyleSplitter" Orientation="Horizontal" HorizontalExpand="True">
             <PanelContainer Name="LefthandGargoyleMenu" StyleClasses="GargoylePanelLeft" MinWidth="258">
-                <TextureRect Name="LefthandGargoyleBackground" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left.png" MinWidth="256" MinHeight="1024" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextureRect Name="LefthandGargoyleBackground" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left_crunch.png" MinWidth="256" MinHeight="1024" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <BoxContainer Name="LefthandGargoyleTargetInfo" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top">
                         <!-- <TextureRect Name="LefthandGargoyleStats" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left_stats.png" MinWidth="256" MinHeight="128" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         <TextureRect Name="LefthandGargoyleTargetDoll" TexturePath="/Textures/Interface/Nano/_Carmine/gargoyle_left_doll.png" MinWidth="256" MinHeight="256" Stretch="KeepAspectCentered" HorizontalAlignment="Center" VerticalAlignment="Bottom"/> -->
@@ -39,7 +37,12 @@
                     </BoxContainer>
                 </TextureRect>
             </PanelContainer>
-            <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="GargoylePanelRight" MinWidth="100">
+            <LayoutContainer Name="ViewportContainer" HorizontalExpand="True" VerticalExpand="True">
+                <controls:MainViewport Name="MainViewport"/>
+                <widgets:GhostGui Name="Ghost" Access="Protected" />
+            <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
+            </LayoutContainer>
+            <PanelContainer Name="RighthandGargoyleMenu" StyleClasses="PanelStyleDark3" MinWidth="100">
                 <BoxContainer Name="RighthandGargoyleContents" Orientation="Vertical" VerticalAlignment="Stretch" HorizontalAlignment="Center">
                     <BoxContainer Name="RighthandGargoyleContentsTop" Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Center" VerticalExpand="True">
                         <actions:ActionsBar Name="Actions" Access="Protected" />
@@ -51,14 +54,13 @@
                     </BoxContainer>
                 </BoxContainer>
             </PanelContainer>
-        <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
-        </LayoutContainer>
-        <PanelContainer Name="SeparatedChatPanel" MinWidth="300" StyleClasses="BackgroundPanel">
+        </BoxContainer>
+        <PanelContainer Name="SeparatedChatPanel" MinWidth="300" StyleClasses="PanelStyleGrey1">
             <!-- <PanelContainer.PanelOverride>
                 <graphics:StyleBoxFlat BackgroundColor="#2B2C3B" />
             </PanelContainer.PanelOverride> -->
 
-            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="10" Margin="10">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="1" Margin="1 1 1 1">
                 <menuBar:GameTopMenuBar Name="TopBar" HorizontalExpand="True" Access="Public" />
                 <chat:ChatBox StyleClasses="ChatOutput" VerticalExpand="True" HorizontalExpand="True" Name="Chat" Access="Protected" MinSize="0 0"/>
             </BoxContainer>

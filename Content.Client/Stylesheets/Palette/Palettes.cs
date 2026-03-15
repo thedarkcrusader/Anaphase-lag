@@ -27,4 +27,16 @@ public static class Palettes
     // Intended to be used with `ModulateSelf` to darken / lighten something
     public static readonly ColorPalette AlphaModulate = ColorPalette.FromHexBase("#ffffff");
 
+    // CARMINE SECTION
+    //quick explanation:
+    public static readonly ColorPalette DontModifyColor = ColorPalette.FromHexBase("#ffffff"); //same as above but more readable
+    public static readonly ColorPalette ButtonStandard = ColorPalette.FromHexBase("#ffffff") with //white ends up looking best, but setting this here for easily changing later
+    {
+        HoveredElement = Color.LightGoldenrodYellow,
+        PressedElement = Color.DarkGoldenrod
+    };
+    public static readonly ColorPalette ButtonPositive = ColorPalette.FromHexBase("#4dfc93");
+    public static readonly ColorPalette ButtonNegative = ColorPalette.FromHexBase("#fc4d4d");
+
+
 }

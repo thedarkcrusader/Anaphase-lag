@@ -1,0 +1,15 @@
+
+- files:
+  - click.ogg
+  license: "N/A"
+  copyright: "Ripped from Deus Ex"
+  source: "Deus Ex - Switch3ClickOn"
+
+- files:
+  - hover.ogg
+  license: "N/A"
+  copyright: "Ripped From Deus Ex"
+  source: "Deus Ex - Switch4ClickOff"
+
+
+this needs to be .txt or it fails a stupid test

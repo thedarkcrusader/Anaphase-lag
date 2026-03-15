@@ -88,7 +88,9 @@ namespace Content.Client.Hands
                 screen.DrawEntity(handEntity.Value, halfSize, new Vector2(1f, 1f) * uiScale, Angle.Zero, Angle.Zero, Direction.South, sprite);
             }, Color.Transparent);
 
-            screen.DrawTexture(_renderBackbuffer.Texture, mousePos.Position - halfSize + offsetVec, Color.White.WithAlpha(0.75f));
+            screen.DrawTexture(_renderBackbuffer.Texture, mousePos.Position - halfSize + offsetVec
+                                                                                                + new Vector2(-260, 0), //carmine: evil hack for lefthand gargoyle menu offset
+                                                                                                Color.White.WithAlpha(0.75f));
         }
     }
 }

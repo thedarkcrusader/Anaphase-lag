@@ -13,12 +13,13 @@ public sealed class ChatGameScreenSheetlet : Sheetlet<PalettedStylesheet>
     {
         return
         [
-            E()
-                .Class(SeparatedChatGameScreen.StyleClassChatContainer)
-                .Panel(new StyleBoxFlat(sheet.SecondaryPalette.Background)),
-            E<OutputPanel>()
-                .Class(SeparatedChatGameScreen.StyleClassChatOutput)
-                .Panel(new StyleBoxFlat(sheet.SecondaryPalette.BackgroundDark)),
+            // carmine: moved to just using xaml to define the sheet
+            // E()
+            //     .Class(SeparatedChatGameScreen.StyleClassChatContainer)
+            //     .Panel(new StyleBoxFlat(sheet.SecondaryPalette.Background)),
+            // E<OutputPanel>()
+            //     .Class(SeparatedChatGameScreen.StyleClassChatOutput)
+            //     .Panel(new StyleBoxFlat(sheet.SecondaryPalette.BackgroundDark)),
         ];
     }
 }

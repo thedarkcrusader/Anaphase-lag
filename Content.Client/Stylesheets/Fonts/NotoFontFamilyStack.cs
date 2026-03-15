@@ -9,6 +9,9 @@ namespace Content.Client.Stylesheets.Fonts;
 ///     This class should have a base type. The whole font system is currently kind of bad and completely temporary.
 ///     This class is just here because it does sort of work.
 ///     TODO: fix (once engine support is added for font properties?)
+///     CARMINE:this is edited to support a different base font. i hate that this is called NotoFont in the name.
+///             the smart way to do it would be to copy this, but NotoFontFamilyStack is used in like 5 different places, so editing it here is easiest.
+///             .2 | 2026
 /// </summary>
 /// <param name="resCache"></param>
 /// <param name="variant"></param>
