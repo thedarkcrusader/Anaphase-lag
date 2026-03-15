@@ -9,3 +9,6 @@
 
 - type: Tag
   id: Cartridge70mm # debug slow-firing shipgun magazine
+
+- type: Tag
+  id: EdenProcgen # used for procgen markers for the consolidat station

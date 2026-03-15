@@ -1,7 +1,5 @@
 - type: lobbyBackground
-  id: Blueprint
-  background: /Textures/LobbyScreens/blueprint.webp
-  title: lobby-state-background-blueprint-title
-  artist: lobby-state-background-blueprint-artist
-
-#CARMINETODO get something cool
+  id: Poem
+  background: /Textures/LobbyScreens/poem.png
+  title: "BLANK"
+  artist: "BLANK"
