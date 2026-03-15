@@ -1,0 +1,8 @@
+ok so due to how the stupid notosansfontfamily structure works these have to be named this way. if we point NotoFontFamilyStack to another filepath then we get a yaml linter error that appears on github but doesn't appear on local
+how the fuck does that even happen
+.2 | 2026
+
+bold - /04B_11/04B_11.ttf
+bolditalic - /04B_09/04B_09.ttf
+italic - /04B_03/04B_03.ttf //nothing fits here honestly.
+regular - /04B_03/04B_03.ttf

@@ -1,3 +1,4 @@
+
 - files:
   - click.ogg
   license: "N/A"
@@ -9,3 +10,6 @@
   license: "N/A"
   copyright: "Ripped From Deus Ex"
   source: "Deus Ex - Switch4ClickOff"
+
+
+this needs to be .txt or it fails a stupid test
