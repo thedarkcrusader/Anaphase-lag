@@ -22,7 +22,7 @@ public sealed class CameraRecoilSystem : SharedCameraRecoilSystem
     private void OnCvarChanged(float value)
     {
         _intensity = value;
-        cameraRecoilIntensity = value;
+        cameraRecoilIntensity = value; //CARMINE - fix ES screenshake not affecting rotation
     }
 
     private void OnCameraKick(CameraKickEvent ev)

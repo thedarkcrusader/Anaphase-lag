@@ -33,7 +33,7 @@ public abstract class SharedCameraRecoilSystem : EntitySystem
     [Dependency] private readonly SharedContentEyeSystem _eye = default!;
     [Dependency] private readonly INetManager _net = default!;
 
-    public float cameraRecoilIntensity = 1f;
+    public float cameraRecoilIntensity = 1f; //CARMINE: modified by CameraRecoilSystem.cs to pass over
 
     public override void Initialize()
     {
