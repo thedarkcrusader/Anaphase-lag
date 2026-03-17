@@ -33,6 +33,8 @@ public abstract class SharedCameraRecoilSystem : EntitySystem
     [Dependency] private readonly SharedContentEyeSystem _eye = default!;
     [Dependency] private readonly INetManager _net = default!;
 
+    public float cameraRecoilIntensity = 1f;
+
     public override void Initialize()
     {
         SubscribeLocalEvent<CameraRecoilComponent, GetEyeOffsetEvent>(OnCameraRecoilGetEyeOffset);

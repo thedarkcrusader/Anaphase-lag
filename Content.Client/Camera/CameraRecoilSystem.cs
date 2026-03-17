@@ -9,7 +9,7 @@ public sealed class CameraRecoilSystem : SharedCameraRecoilSystem
 {
     [Dependency] private readonly IConfigurationManager _configManager = default!;
 
-    private float _intensity;
+    public float _intensity; //CARMINE private -> public
 
     public override void Initialize()
     {
@@ -22,6 +22,7 @@ public sealed class CameraRecoilSystem : SharedCameraRecoilSystem
     private void OnCvarChanged(float value)
     {
         _intensity = value;
+        cameraIntensity = value;
     }
 
     private void OnCameraKick(CameraKickEvent ev)
