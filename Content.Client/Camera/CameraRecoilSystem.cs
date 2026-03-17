@@ -22,7 +22,7 @@ public sealed class CameraRecoilSystem : SharedCameraRecoilSystem
     private void OnCvarChanged(float value)
     {
         _intensity = value;
-        cameraIntensity = value;
+        cameraRecoilIntensity = value;
     }
 
     private void OnCameraKick(CameraKickEvent ev)
