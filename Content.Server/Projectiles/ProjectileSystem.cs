@@ -8,6 +8,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Projectiles;
+using Content.Shared._ES.Camera;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
 
@@ -15,6 +16,9 @@ namespace Content.Server.Projectiles;
 
 public sealed class ProjectileSystem : SharedProjectileSystem
 {
+    // ES START
+    [Dependency] private readonly ESScreenshakeSystem _shake = default!;
+    // ES END
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly ColorFlashEffectSystem _color = default!;
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
@@ -112,9 +116,13 @@ public sealed class ProjectileSystem : SharedProjectileSystem
         if (!deleted)
         {
             _guns.PlayImpactSound(target, damage, component.SoundHit, component.ForceSound);
-
+            // ES START
+            // shake + lower recoil
+            var otherShakeTranslation = new ESScreenshakeParameters() { Trauma = 0.45f, DecayRate = 1.1f, Frequency = 0.04f };
             if (!args.OurBody.LinearVelocity.IsLengthZero())
-                _sharedCameraRecoil.KickCamera(target, args.OurBody.LinearVelocity.Normalized());
+                _sharedCameraRecoil.KickCamera(target, args.OurBody.LinearVelocity.Normalized() * 0.08f);
+            _shake.Screenshake(target, otherShakeTranslation, null);
+            // ES END
         }
 
         if (component.DeleteOnCollide && component.ProjectileSpent)
