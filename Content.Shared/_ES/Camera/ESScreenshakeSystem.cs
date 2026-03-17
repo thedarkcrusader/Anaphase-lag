@@ -20,6 +20,11 @@ public sealed class ESScreenshakeSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedCameraRecoilSystem _sharedCameraRecoilSystem = default!;
 
+    //CARMINE: move hardcoded values to const for easier modifying
+    private const float SCREENSHAKE_ANGLE_MAX = 20f;
+    public const float SCREENSHAKE_OFFSET_MAX = 2f; //LOOK IN CAMERARECOILSYSTEM.CS
+    private const float SCREENSHAKE_ANGLE_MULTIPLIER = 1f;
+    public const float SCREENSHAKE_OFFSET_MULTIPLIER = 1f; //LOOK IN CAMERARECOILSYSTEM.CS
 
     #region Internal
 
@@ -65,7 +70,7 @@ public sealed class ESScreenshakeSystem : EntitySystem
         noise.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2);
 
         var accumulatedOffset = Vector2.Zero;
-        var maxOffset = new Vector2(0.15f, 0.15f);
+        var maxOffset = new Vector2(SCREENSHAKE_OFFSET_MAX, SCREENSHAKE_OFFSET_MAX);
         foreach (var command in ent.Comp.Commands)
         {
             if (command.Translational == null)
@@ -87,7 +92,7 @@ public sealed class ESScreenshakeSystem : EntitySystem
             accumulatedOffset += new Vector2(offsetX, offsetY);
         }
 
-        args.Offset += accumulatedOffset;
+        args.Offset += accumulatedOffset * SCREENSHAKE_OFFSET_MULTIPLIER;
     }
 
     private void OnGetEyeRotation(Entity<ESScreenshakeComponent> ent, ref ESGetEyeRotationEvent args)
@@ -98,9 +103,8 @@ public sealed class ESScreenshakeSystem : EntitySystem
         var noise = new FastNoiseLite(67 + 420); // Epic bacon
         noise.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2);
 
-        // 20deg max
         var accumulatedAngle = Angle.Zero;
-        var maxAngleDegrees = 20f * _sharedCameraRecoilSystem.cameraRecoilIntensity; //CARMINE - fix intensity not affecting rotation
+        var maxAngleDegrees = SCREENSHAKE_ANGLE_MAX * _sharedCameraRecoilSystem.cameraRecoilIntensity; //CARMINE - fix intensity not affecting rotation
         foreach (var command in ent.Comp.Commands)
         {
             if (command.Rotational == null)
@@ -118,7 +122,7 @@ public sealed class ESScreenshakeSystem : EntitySystem
         }
 
         // TODO ughhh this shit breaks with something idk
-        args.Rotation += accumulatedAngle;
+        args.Rotation += accumulatedAngle * SCREENSHAKE_ANGLE_MULTIPLIER;
     }
 
     private void OnEntityUnpaused(Entity<ESScreenshakeComponent> ent, ref EntityUnpausedEvent args)

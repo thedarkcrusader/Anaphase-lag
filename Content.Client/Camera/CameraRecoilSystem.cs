@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._ES.Camera;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
@@ -38,15 +39,15 @@ public sealed class CameraRecoilSystem : SharedCameraRecoilSystem
         if (!Resolve(uid, ref component, false))
             return;
 
-        recoil *= _intensity;
+        recoil *= _intensity * ESScreenshakeSystem.SCREENSHAKE_OFFSET_MULTIPLIER;
 
         // Use really bad math to "dampen" kicks when we're already kicked.
         var existing = component.CurrentKick.Length();
-        var dampen = existing / KickMagnitudeMax;
+        var dampen = existing / ESScreenshakeSystem.SCREENSHAKE_OFFSET_MAX;
         component.CurrentKick += recoil * (1 - dampen);
 
-        if (component.CurrentKick.Length() > KickMagnitudeMax)
-            component.CurrentKick = component.CurrentKick.Normalized() * KickMagnitudeMax;
+        if (component.CurrentKick.Length() > ESScreenshakeSystem.SCREENSHAKE_OFFSET_MAX)
+            component.CurrentKick = component.CurrentKick.Normalized() * ESScreenshakeSystem.SCREENSHAKE_OFFSET_MAX;
 
         component.LastKickTime = 0;
     }

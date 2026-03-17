@@ -25,10 +25,11 @@ public abstract class SharedCameraRecoilSystem : EntitySystem
     /// </summary>
     private const float RestoreRateRamp = 4f;
 
-    /// <summary>
-    ///     The maximum magnitude of the kick applied to the camera at any point.
-    /// </summary>
-    protected const float KickMagnitudeMax = 1f;
+    // /// <summary>
+    // ///     The maximum magnitude of the kick applied to the camera at any point.
+    // ///     CARMINE: deprecated to ESCreenshakeSystem.SCREENSHAKE_OFFSET_MAX
+    // /// </summary>
+    // protected const float KickMagnitudeMax = 20f;
 
     [Dependency] private readonly SharedContentEyeSystem _eye = default!;
     [Dependency] private readonly INetManager _net = default!;
